@@ -1,0 +1,31 @@
+{
+  "time": 200.0,
+  "patches": {
+    "ground": {
+      "area_m2": 1099.8910785523321,
+      "min": 55.74511587406753,
+      "max": 22610.4328575343,
+      "area_weighted_mean": 4652.478286746735,
+      "area_fractions": {
+        "below_5": 0.0,
+        "5_to_30": 0.0,
+        "30_to_300": 0.0019111664223734417,
+        "above_300": 0.9980888335776266
+      }
+    },
+    "aurora": {
+      "area_m2": 46.40759468544249,
+      "min": 2.0512523496149893,
+      "max": 1874.704408384617,
+      "area_weighted_mean": 374.59361975251437,
+      "area_fractions": {
+        "below_5": 2.783029614140544e-05,
+        "5_to_30": 0.000572529623742549,
+        "30_to_300": 0.4396068610888746,
+        "above_300": 0.5597927789912416
+      }
+    }
+  },
+  "scope": "Descriptive y+ ranges, not a universal validity test for wall functions",
+  "physical_validation": false
+}

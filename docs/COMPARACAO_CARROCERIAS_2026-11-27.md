@@ -401,3 +401,13 @@ não uma regra universal de validade de funções de parede. O script
 analisar_parede_cfd.py lê os campos binários DP/Int32 e as áreas dos polígonos
 de parede em cada processador. O coletor arquiva yplus_por_area.json após a
 solução. Não confundir a área molhada das faces com a área frontal usada em Cd.
+
+Uma inspeção intermediária da nova malha sem camadas, no original sem painéis
+à iteração 200, deu y+ médio por área de 374,6 na carroceria: 44,0% da área
+entre 30 e 300 e 56,0% acima de 300. O solo inclui a grande região distante do
+veículo e não deve ser interpretado como resolução apenas sob a van. Esses
+valores ainda não são finais; reforçam a necessidade de examinar o tratamento
+de parede na fase refinada. O campo de velocidade/pressão do plano central na
+iteração 100 foi renderizado em diagnostico_plano_original_iter100.png/pdf,
+explicitamente identificado como não convergido. Nem esse corte nem y+ são
+usados para declarar um Cd final.
