@@ -1,0 +1,17 @@
+{
+  "case": "03_ajuste_oem_b_com_paineis",
+  "started_unix": 1795815831.0991375,
+  "blockMesh": {
+    "exit_code": 0,
+    "elapsed_s": 0.11601194785907865
+  },
+  "last_stage_passed": true,
+  "snappyHexMesh": {
+    "exit_code": 0,
+    "elapsed_s": 1106.6041205800138
+  },
+  "checkMesh_prepared": {
+    "exit_code": 0,
+    "elapsed_s": 10.348014364019036
+  }
+}

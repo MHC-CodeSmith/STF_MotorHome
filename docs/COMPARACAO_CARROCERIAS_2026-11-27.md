@@ -1,15 +1,17 @@
 # Comparação das três carrocerias — 27/11/2026
 
-## Estado vigente da execução — 19h10 BRT
+## Estado vigente da execução — 19h33 BRT
 
 As seis malhas iniciais de precision_v1_quality foram geradas e verificadas.
 Os dois casos originais estão em solução nas GPUs da Precision; nenhum
 coeficiente dessa campanha foi aceito como resultado final até este registro.
-A primeira malha fina está na adição de camadas. Os valores intermediários
+A primeira malha fina está sendo reconstruída com refinamento de corpo,
+assoalho e esteira, sem extrusão de camadas. Os valores intermediários
 mudam durante a solução e não permitem concluir o efeito dos painéis.
 O estado atualizado automaticamente fica em estado_campanha.json na entrega.
 As descrições posteriores de protocolos anteriores constituem histórico;
-o protocolo vigente é a revisão de qualidade seguida da transição SIMPLEC.
+o protocolo vigente é a revisão de qualidade, a transição SIMPLEC e a revisão
+da malha fina sem extrusão descrita no fim deste registro.
 
 ## Como interpretar os coeficientes
 
@@ -35,6 +37,16 @@ dimensões do CAD, integridade da superfície, qualidade da malha, convergência
 iterativa, sensibilidade ao refinamento e confronto com medição física.
 A campanha registra essas verificações separadamente. Um Mesh OK ou a
 concordância CPU/CUDA não substitui as demais.
+
+O resultado histórico equipado de Cd = 0,621536 usava A = 4,827840 m²,
+portanto CdA = 3,000678 m², conforme aero_equipado1540/familia_gci/resumo_gci.json.
+Se apenas o denominador fosse trocado pela nova área da carroceria modificada
+(5,014946 m²), mantendo exatamente a mesma força, o coeficiente seria 0,598347.
+Esse cálculo é somente uma ilustração da normalização, não um novo resultado
+CFD e não a previsão para a carroceria corrigida. Corrigir a área, isoladamente,
+explica poucos por cento dessa diferença; não autoriza reduzir Cd a um valor
+de catálogo. A força precisa ser calculada novamente com as superfícies,
+painéis separados, malha e solução atuais.
 
 Solicitação: simular a geometria original baixada, a adaptação existente e uma
 nova tentativa de aproximação da E-Ducato L3H2; executar cada uma com e sem
@@ -411,3 +423,41 @@ de parede na fase refinada. O campo de velocidade/pressão do plano central na
 iteração 100 foi renderizado em diagnostico_plano_original_iter100.png/pdf,
 explicitamente identificado como não convergido. Nem esse corte nem y+ são
 usados para declarar um Cd final.
+
+### Revisão da malha fina sem extrusão — 19h33 BRT
+
+Uma conferência independente do estado encaixado do piloto fino encontrou
+quatro faces com razão de volumes abaixo de 0,05. O checkMesh retornou código
+zero, mas escreveu Failed 1 mesh checks, sem Mesh OK: por isso código de saída
+isolado não aprova a malha. A tentativa de extrusão também removia a maior
+parte das camadas para respeitar os limites de qualidade. Foi interrompida
+antes de qualquer CFD e preservada integralmente em
+precision_v2_quality_rejected_layer_probe no cache. Logs comprimidos e o
+motivo ficam em rejeicao_piloto_fino_camadas.json na entrega.
+
+A fase precision_v2_quality foi recriada com o mesmo tratamento por funções
+de parede da malha inicial, sem extrusão. A base continua 77×28×14; o nível
+da superfície da carroceria passa a 6/6, com regiões adicionais sob o veículo
+(X −4 a 4 m, Y ±1,5 m, Z 0 a 0,8 m, nível 5) e na esteira próxima
+(X −8 a −2 m, Y ±1,5 m, Z 0 a 3,2 m, nível 4). O máximo continua sendo
+10 milhões de células, com rejeição de truncamento e as mesmas verificações
+estritas. O objetivo é resolver melhor as paredes e o escoamento sob a van
+com células de volume, evitando as transições de extrusão problemáticas.
+A nova cobertura de y+ e a solução ainda precisam ser verificadas; esta
+mudança não constitui prova antecipada de precisão.
+
+O script configurar_refinamento_corpo_cfd.py aplica essa revisão somente em
+casos novos, recusando malhas já geradas. Os arquivos efetivos dos seis casos
+finos foram atualizados em entradas_cfd. O mesmo coordenador aguarda esses
+casos nos caminhos originais, sem reiniciar as duas soluções iniciais.
+Sua quota passou a 600% de CPU e MemoryMax=64G para acomodar, na fase fina,
+quatro ranks de solução e duas gerações de malha no mesmo serviço. A geração
+do piloto fino tem quota separada de 100% e teto de 32G. Nenhum outro trabalho
+da máquina foi interrompido.
+
+O monitor agora identifica as fases históricas como superseded e apresenta
+contagem resumida dos doze casos atuais. O coletor foi corrigido para não
+interpretar o ponto final da linha de volume como parte de um número em
+notação científica. A comparação final verifica superfície, área, velocidade
+e presença dos painéis entre as duas malhas e gera resultado_comparacao.txt
+com tabela e limites, além dos CSVs, JSONs e gráficos.

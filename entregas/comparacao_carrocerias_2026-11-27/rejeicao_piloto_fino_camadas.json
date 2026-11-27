@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-27T22:30:25.783889+00:00",
+  "status": "rejected before CFD; preserved mesh and logs",
+  "reason": "Four faces failed the strict minVolRatio=.05 check in the snapped mesh; layer extrusion was being removed during iterative retries",
+  "checkMesh_exit_code": 0,
+  "checkMesh_passed": false,
+  "source_case": "/home/hipolito/stf-aero-cache/precision_v2_quality_rejected_layer_probe/01_original_a_sem_paineis",
+  "new_body_surface_levels": [
+    6,
+    6
+  ],
+  "new_added_layers": 0,
+  "physical_validation": false
+}

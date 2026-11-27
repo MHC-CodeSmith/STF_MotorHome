@@ -1,0 +1,5 @@
+{
+  "origin": "Same v6 geometry and physical inputs; stronger mesh quality, no layers on initial grid, all-or-none layers on finer grid",
+  "physical_validation": false,
+  "validated_cd": null
+}

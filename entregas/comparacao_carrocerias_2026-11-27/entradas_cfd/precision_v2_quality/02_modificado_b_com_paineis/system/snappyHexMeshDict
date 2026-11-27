@@ -1,7 +1,7 @@
 FoamFile {version 2.0; format ascii; class dictionary; object snappyHexMeshDict;}
 
-castellatedMesh true; snap true; addLayers true;
-geometry {pv.stl {type triSurfaceMesh; name pv;}moduleGap0 {type searchableBox; min (-2.4470075359344485 -.9 2.631999988555908); max (-2.3870075359344485 .9 2.7119999885559083);}
+castellatedMesh true; snap true; addLayers false;
+geometry {nearWakeRefinement {type searchableBox; min (-8 -1.5 0); max (-2 1.5 3.2);}underbodyRefinement {type searchableBox; min (-4 -1.5 0); max (4 1.5 0.8);}pv.stl {type triSurfaceMesh; name pv;}moduleGap0 {type searchableBox; min (-2.4470075359344485 -.9 2.631999988555908); max (-2.3870075359344485 .9 2.7119999885559083);}
 moduleGap1 {type searchableBox; min (-1.381007535934448 -.9 2.631999988555908); max (-1.321007535934448 .9 2.7119999885559083);}
 moduleGap2 {type searchableBox; min (-0.3150075359344482 -.9 2.631999988555908); max (-0.2550075359344482 .9 2.7119999885559083);}
  aurora.stl {type triSurfaceMesh; name aurora;}
@@ -10,9 +10,9 @@ moduleGap2 {type searchableBox; min (-0.3150075359344482 -.9 2.631999988555908);
 castellatedMeshControls {
  maxLocalCells 10000000; maxGlobalCells 10000000; minRefinementCells 10;
  maxLoadUnbalance .1; nCellsBetweenLevels 3; features ();
- refinementSurfaces {pv {level (5 6); patchInfo {type wall;}}aurora {level (5 6); patchInfo {type wall;}}}
+ refinementSurfaces {pv {level (6 6); patchInfo {type wall;}}aurora {level (6 6); patchInfo {type wall;}}}
  resolveFeatureAngle 30;
- refinementRegions {moduleGap0 {mode inside; levels ((1E15 8));}
+ refinementRegions {nearWakeRefinement {mode inside; levels ((1E15 4));}underbodyRefinement {mode inside; levels ((1E15 5));}moduleGap0 {mode inside; levels ((1E15 8));}
 moduleGap1 {mode inside; levels ((1E15 8));}
 moduleGap2 {mode inside; levels ((1E15 8));}wake {mode inside; levels ((1E15 3));}}
  locationInMesh (15.1 7.1 5.1); allowFreeStandingZoneFaces true;

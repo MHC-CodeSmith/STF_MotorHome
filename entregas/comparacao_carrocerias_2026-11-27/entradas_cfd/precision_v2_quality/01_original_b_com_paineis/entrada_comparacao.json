@@ -4,10 +4,10 @@
   "area_referencia_m2": 4.253907892076646,
   "velocity_m_s": 22.222222,
   "surface_levels": [
-    5,
+    6,
     6
   ],
-  "requested_layers": 5,
+  "requested_layers": 0,
   "hipoteses": [
     "nu=1.7e-5 e rho=1.1 s\u00e3o valores piloto a revisar",
     "Camadas solicitadas n\u00e3o garantem cobertura; conferir malha e y+",
@@ -57,13 +57,41 @@
   ],
   "maximum_cells": 10000000,
   "mesh_shrinker": "displacementMotionSolver/displacementLaplacian",
-  "minimum_layer_stack_relative": 0.1,
-  "wall_layer_protocol": "relative layers; nGrow=1; minimum thickness=.2; normal truncation disabled with buffer=-1; achieved layers must be inspected",
+  "minimum_layer_stack_relative": null,
+  "wall_layer_protocol": "No extrusion; finer body/underbody/near-wake cells with wall functions",
   "mesh_max_skewness": 2,
   "mesh_min_face_weight": 0.1,
   "mesh_max_nonorthogonality_deg": 60,
   "pressure_relaxation": 1.0,
   "U_k_omega_relaxation": 0.5,
   "pressure_velocity_coupling": "SIMPLEC",
-  "pressure_velocity_algorithm": "SIMPLEC"
+  "fine_revision": "77x28x14 background, body 6/6, underbody 5, near wake 4; strict mesh checks unchanged",
+  "additional_refinement_regions": {
+    "underbodyRefinement": {
+      "min": [
+        -4,
+        -1.5,
+        0
+      ],
+      "max": [
+        4,
+        1.5,
+        0.8
+      ],
+      "level": 5
+    },
+    "nearWakeRefinement": {
+      "min": [
+        -8,
+        -1.5,
+        0
+      ],
+      "max": [
+        -2,
+        1.5,
+        3.2
+      ],
+      "level": 4
+    }
+  }
 }

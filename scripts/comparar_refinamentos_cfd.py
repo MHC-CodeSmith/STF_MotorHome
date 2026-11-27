@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 
 
@@ -19,6 +20,15 @@ def main():
     rows = []
     for c in coarse["cases"]:
         f = next(r for r in fine["cases"] if r["case"] == c["case"])
+        if (
+            c.get("body_surface_sha256") != f.get("body_surface_sha256")
+            or not math.isclose(c["area_ref_m2"], f["area_ref_m2"], rel_tol=1e-12)
+            or c.get("velocity_m_s") != f.get("velocity_m_s")
+            or c["panel_present"] != f["panel_present"]
+        ):
+            raise ValueError(
+                f"Geometry or physical inputs changed across grids: {c['case']}"
+            )
         rows.append(
             {
                 "case": c["case"],
@@ -65,6 +75,46 @@ def main():
         )
         + "\n"
     )
+    accepted = (
+        coarse["all_iterative_checks_passed"] and fine["all_iterative_checks_passed"]
+    )
+    lines = [
+        "COMPARAÇÃO CFD DAS TRÊS CARROCERIAS, COM E SEM PAINÉIS",
+        "12 soluções aprovadas nos critérios iterativos."
+        if accepted
+        else "ATENÇÃO: há soluções que não cumpriram os critérios iterativos.",
+        "Os coeficientes simulados não têm validação física da van real.",
+        "",
+        "Cd = D/(rho*U^2*A/2); CdA tem unidade m²; D tem unidade N.",
+        "A área é fixa no par com/sem painéis e difere entre carrocerias.",
+        "Comparar CdA e força ao comparar tamanhos diferentes.",
+        "",
+        "Caso | Cd inicial | Cd refinado | CdA refinado (m²) | Arrasto refinado (N) | Mudança CdA entre malhas (%)",
+    ]
+    for row in rows:
+        f = next(r for r in fine["cases"] if r["case"] == row["case"])
+        lines.append(
+            f"{row['case']} | {row['coarse_cd']:.6f} | {row['fine_cd']:.6f} | "
+            f"{row['fine_cda_m2']:.6f} | {f['drag_n']:.2f} | {row['cda_change_percent']:+.2f}"
+        )
+    lines.extend(["", "Efeito dos painéis na malha refinada:"])
+    for pair in fine["panel_comparisons"]:
+        lines.append(
+            f"{pair['geometry']}: delta CdA = {pair['delta_cda_m2']:+.6f} m²; "
+            f"delta D = {pair['delta_drag_n']:+.2f} N; variação do arrasto = {pair['drag_change_percent']:+.2f}%."
+        )
+    lines.extend(
+        [
+            "",
+            "O CAD baixado tem aproximadamente 5,00 m de comprimento. A adaptação e o novo ajuste têm 5,998 m.",
+            "O novo ajuste aproxima cotas publicadas da E-Ducato L3H2, sem reconstrução certificada das superfícies OEM.",
+            "A montagem dos quatro painéis é uma hipótese comum; encaixe físico e suportes não foram validados.",
+            "Rodas estacionárias, preparação geométrica, cobertura das camadas e y+ limitam a interpretação.",
+            "Dois níveis de malha não demonstram GCI, independência de malha ou precisão física.",
+            "Configurações, logs, pressão/atrito e análise de parede estão nos diretórios v1 e v2_refined.",
+        ]
+    )
+    (a.destino / "resultado_comparacao.txt").write_text("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":

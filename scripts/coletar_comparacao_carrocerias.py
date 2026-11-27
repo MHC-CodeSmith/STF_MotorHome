@@ -10,12 +10,15 @@ import re
 import shutil
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+NUMBER = r"[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?"
 
 
 def main():
@@ -59,7 +62,13 @@ def main():
         cda = cd * area if cd is not None else None
         rho = 1.1
         speed = spec["velocity_m_s"]
-        mesh_ok = r.get("mesh_ok", False)
+        mesh_log = case / "log.checkMesh"
+        if not mesh_log.exists():
+            mesh_log = case / "log.checkMesh_prepared"
+        mesh_text = mesh_log.read_text(errors="replace") if mesh_log.exists() else ""
+        mesh_ok = r.get("mesh_ok", "Mesh OK." in mesh_text)
+        cell_match = re.search(r"cells:\s+(\d+)", mesh_text)
+        cells = r.get("cells", int(cell_match[1]) if cell_match else None)
         solver_converged = "SIMPLE solution converged" in text
         finished = bool(re.search(r"^End\s*$", text, re.MULTILINE))
         completed = finished and r.get("simpleFoam", {}).get("exit_code") == 0
@@ -73,17 +82,15 @@ def main():
             and span < 0.01
             and not r.get("refinement_truncated", False)
         )
-        mesh_log = case / "log.checkMesh"
-        mesh_text = mesh_log.read_text(errors="replace") if mesh_log.exists() else ""
         quality = {}
         for key, pattern in [
             (
                 "max_nonorthogonality_deg",
-                r"Mesh non-orthogonality Max:\s+([0-9.eE+-]+)",
+                rf"Mesh non-orthogonality Max:\s+({NUMBER})",
             ),
-            ("max_skewness", r"Max skewness =\s+([0-9.eE+-]+)"),
-            ("max_aspect_ratio", r"Max aspect ratio =\s+([0-9.eE+-]+)"),
-            ("min_volume_m3", r"Min volume =\s+([0-9.eE+-]+)"),
+            ("max_skewness", rf"Max skewness =\s+({NUMBER})"),
+            ("max_aspect_ratio", rf"Max aspect ratio =\s+({NUMBER})"),
+            ("min_volume_m3", rf"Min volume =\s+({NUMBER})"),
         ]:
             match = re.search(pattern, mesh_text)
             quality[key] = float(match[1]) if match else None
@@ -126,8 +133,10 @@ def main():
         row = {
             "case": case.name,
             "panel_present": spec["panel_present"],
+            "body_surface_sha256": spec["superficie_sha256"],
+            "velocity_m_s": speed,
             "area_ref_m2": area,
-            "cells": r.get("cells"),
+            "cells": cells,
             "cd_diagnostic": cd,
             "cd_pressure": float(components[-1][1]) if components else None,
             "cd_viscous": float(components[-1][2]) if components else None,
@@ -212,6 +221,10 @@ def main():
             and bare["cda_m2"] is not None
             and panel["cda_m2"] is not None
         ):
+            if not math.isclose(
+                bare["area_ref_m2"], panel["area_ref_m2"], rel_tol=1e-12
+            ):
+                raise ValueError(f"Panel pair has different reference areas: {prefix}")
             pairs.append(
                 {
                     "geometry": prefix,
@@ -224,6 +237,7 @@ def main():
                 }
             )
     result = {
+        "collected_utc": datetime.now(timezone.utc).isoformat(),
         "cases": cases,
         "panel_comparisons": pairs,
         "complete_six_cases": len(cases) == 6 and all(r["completed"] for r in cases),
@@ -250,6 +264,8 @@ def main():
         title="Matched conditions — force coefficient histories",
     )
     ax.grid(alpha=0.2)
+    if not result["all_iterative_checks_passed"]:
+        fig.suptitle("Diagnostic only — acceptance checks not passed", color="darkred")
     if any(r["iterations"] is not None for r in cases):
         ax.legend(fontsize=7)
     fig.savefig(a.destino / "historicos_cd.png", dpi=160)

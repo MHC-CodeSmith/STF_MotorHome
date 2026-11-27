@@ -26,14 +26,19 @@ def main():
         "--phases",
         nargs="+",
         default=[
-            "precision_v1",
             "precision_v1_quality",
             "precision_v2_quality",
+            "precision_v1",
             "precision_v1_recovery",
             "precision_v2_refined",
             "precision_v2_refined_recovery",
             "stability_diagnostic",
         ],
+    )
+    parser.add_argument(
+        "--current-phases",
+        nargs="+",
+        default=["precision_v1_quality", "precision_v2_quality"],
     )
     parser.add_argument(
         "--units",
@@ -53,7 +58,17 @@ def main():
     args.destino.mkdir(parents=True, exist_ok=True)
     while True:
         now = datetime.now(timezone.utc).isoformat()
-        state = {"updated_utc": now, "validated_cd": None, "phases": {}}
+        state = {
+            "updated_utc": now,
+            "validated_cd": None,
+            "current_phases": args.current_phases,
+            "phase_scope": {
+                phase: "current" if phase in args.current_phases else "superseded"
+                for phase in args.phases
+            },
+            "current_campaign_summary": {},
+            "phases": {},
+        }
         for phase in args.phases:
             cases = []
             if not (args.cache / phase).exists():
@@ -94,8 +109,33 @@ def main():
                     if len(cds) >= 50
                     else None
                 )
+                execution = row.get("resultado_execucao.json", {})
+                row["iterative_checks_passed"] = bool(
+                    row["solver_converged"]
+                    and row["solver_end"]
+                    and row["cd_span_last50"] is not None
+                    and row["cd_span_last50"] < 0.01
+                    and execution.get("mesh_ok")
+                    and execution.get("simpleFoam", {}).get("exit_code") == 0
+                )
                 cases.append(row)
             state["phases"][phase] = cases
+        current_cases = [
+            row
+            for phase in args.current_phases
+            for row in state["phases"].get(phase, [])
+        ]
+        state["current_campaign_summary"] = {
+            "total_cases": len(current_cases),
+            "meshes_verified": sum(row["mesh_verified"] for row in current_cases),
+            "solver_runs_with_end_marker": sum(
+                row["solver_end"] for row in current_cases
+            ),
+            "solver_runs_accepted": sum(
+                row["iterative_checks_passed"] for row in current_cases
+            ),
+            "diagnostic_cd_values_are_final_results": False,
+        }
         sample = subprocess.run(
             [
                 "nvidia-smi",

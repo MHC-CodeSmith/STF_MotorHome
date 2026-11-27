@@ -1,0 +1,43 @@
+{
+  "case": "01_original_b_com_paineis",
+  "started_unix": 1795815846.0796573,
+  "validated_cd": null,
+  "backend": "OGL CUDA",
+  "mpi_binding_policy": "none; OS scheduling within campaign CPU quota",
+  "cuda_visible_devices": "1",
+  "reused_mesh": {
+    "check_mesh_log": "log.checkMesh_prepared",
+    "verified_unix": 1795815837.05258,
+    "mesh_sha256": {
+      "boundary": "994cfdfd8d08761a970810d13655e80b97ae7928db90ab9c5384992da20baaad",
+      "cellLevel": "26fdf9324fdfab307a004bba4f2922187331cca509657415e759324f41c63d94",
+      "cellZones": "0a1ae85b868235be40517ee2a6113a9501c5415c905a5ecbbb0e0679f61442d5",
+      "faceZones": "68d5715ea9b4d426cc6d425639c036a4b8f0fd4b0e2c826b1d0cb8c22149f0ec",
+      "faces": "dff96b6987a0116de44f39afd61ccb7155b8029edcd301d5c05c1086e49b0c20",
+      "level0Edge": "1ca478c30bca863d670f7bc4df84c155307b0ac6d90fc21036a33fe71d1e8a8a",
+      "neighbour": "44046549aa0c4e4ea186ec414c2206f10bbafd3ac1b4d699e58da64695286451",
+      "owner": "454aadc0473bc85c9f32b0b8efddee5a39a0c0c27c4c489ccca0903f3a9c1498",
+      "pointLevel": "45c7d8ab7bfdfa51e894b41124efe0eefa336245b49d705c25b10cc1da0a73d6",
+      "pointZones": "bf8707b8f7790afbe530d4d8bc58ea13ccfa9214923baa41092bed1f719caf60",
+      "points": "7d7c32461a80980c70bef9662e4c91597488e69d8cb0e879e2b75d190ddac695",
+      "surfaceIndex": "4c542980df89a06fb71322c1a96fb1748d924e1b05155aec826ee6a7011ff71d"
+    }
+  },
+  "checkMesh": {
+    "exit_code": 0,
+    "elapsed_s": 15.014451265335083,
+    "stop_reason": null
+  },
+  "mesh_ok": true,
+  "cells": 1420189,
+  "potentialFoam": {
+    "exit_code": 0,
+    "elapsed_s": 40.03822684288025,
+    "stop_reason": null
+  },
+  "decomposePar": {
+    "exit_code": 0,
+    "elapsed_s": 5.0059874057769775,
+    "stop_reason": null
+  }
+}

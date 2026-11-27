@@ -57,13 +57,12 @@
   ],
   "maximum_cells": 3000000,
   "mesh_shrinker": "displacementMotionSolver/displacementLaplacian",
-  "minimum_layer_stack_relative": 0.1,
+  "minimum_layer_stack_relative": null,
   "wall_layer_protocol": "none: initial wall-function comparison",
   "mesh_max_skewness": 2,
   "mesh_min_face_weight": 0.1,
   "mesh_max_nonorthogonality_deg": 60,
   "pressure_relaxation": 1.0,
   "U_k_omega_relaxation": 0.5,
-  "pressure_velocity_coupling": "SIMPLEC",
-  "pressure_velocity_algorithm": "SIMPLEC"
+  "pressure_velocity_coupling": "SIMPLEC"
 }

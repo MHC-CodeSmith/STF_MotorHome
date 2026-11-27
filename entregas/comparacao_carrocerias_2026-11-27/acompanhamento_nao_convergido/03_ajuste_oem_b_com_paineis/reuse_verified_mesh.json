@@ -1,0 +1,18 @@
+{
+  "check_mesh_log": "log.checkMesh_prepared",
+  "verified_unix": 1795816948.1735904,
+  "mesh_sha256": {
+    "boundary": "6be876526fc9dccdcecbaa5070079a35fd8578d0e9307d35d5ad3f29ce336c1a",
+    "cellLevel": "0fb48fe12ab150416ec563beb21c463178801e57628806b029048bc234ad10bb",
+    "cellZones": "0a1ae85b868235be40517ee2a6113a9501c5415c905a5ecbbb0e0679f61442d5",
+    "faceZones": "68d5715ea9b4d426cc6d425639c036a4b8f0fd4b0e2c826b1d0cb8c22149f0ec",
+    "faces": "59c29f573431c22125263a3f73937a26e7d9bc7b5720ba6bda0352457af69d65",
+    "level0Edge": "1ca478c30bca863d670f7bc4df84c155307b0ac6d90fc21036a33fe71d1e8a8a",
+    "neighbour": "e4b69dfd4543329b0251ba4a47666314bc3de04c71f81bce42773775b98ddcb9",
+    "owner": "6bdb2ed60280859ca52db07a8737b90643953a5ba2540ea3c4626a6bcebdba02",
+    "pointLevel": "d0c3aff79167ccc30bafab2bb110ad36f9b4860a43a3d529632db84cd6c93d3c",
+    "pointZones": "bf8707b8f7790afbe530d4d8bc58ea13ccfa9214923baa41092bed1f719caf60",
+    "points": "2d7dab26c71fde3da9202d95ca517404dec409cd95d3c9d13f9889bde84f4ffe",
+    "surfaceIndex": "3db6edaab3c525a7883046a122df34984a117a2b7ca96b7d1b88a30b3a5582b9"
+  }
+}
