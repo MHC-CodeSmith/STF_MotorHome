@@ -41,6 +41,8 @@ def main():
         stages.append(("checkMesh_prepared", []))
         for label, args in stages:
             tool = "checkMesh" if label.startswith("checkMesh") else label
+            if tool == "checkMesh" and (case / "system/meshQualityDict").exists():
+                args = [*args, "-meshQuality"]
             log = case / ("log." + label)
             if log.exists():
                 raise FileExistsError(log)

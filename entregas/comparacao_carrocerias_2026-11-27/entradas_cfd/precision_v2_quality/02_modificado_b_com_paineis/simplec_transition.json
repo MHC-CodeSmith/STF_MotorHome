@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-27T21:52:18.246110+00:00",
+  "last_observed_iteration": null,
+  "method": "SIMPLEC",
+  "pressure_relaxation": 1.0,
+  "U_k_omega_relaxation": 0.5,
+  "physical_inputs_changed": false,
+  "previous_settings_saved": "system/fvSolution.SIMPLE",
+  "reason": "Use consistent pressure-velocity coupling to reduce unnecessary steady iterations; unchanged RANS fixed-point equations",
+  "source": "https://www.openfoam.com/documentation/user-guide/6-solving/6.3-solution-and-algorithm-control"
+}

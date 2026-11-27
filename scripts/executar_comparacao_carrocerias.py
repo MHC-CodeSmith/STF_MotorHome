@@ -31,6 +31,8 @@ def main():
     p.add_argument("--timeout-s", type=int, default=21600)
     a = p.parse_args()
     env = ambiente(a.prefixo)
+    # Separate mpirun jobs otherwise bind their first two ranks to the same cores.
+    env["OMPI_MCA_hwloc_base_binding_policy"] = "none"
     if a.gpu_lib:
         if a.mpi < 2:
             raise ValueError(
@@ -81,6 +83,7 @@ def main():
             configure(case)
         result = {"case": case.name, "started_unix": time.time(), "validated_cd": None}
         result["backend"] = "OGL CUDA" if a.gpu_lib else "OpenFOAM CPU"
+        result["mpi_binding_policy"] = "none; OS scheduling within campaign CPU quota"
         result["cuda_visible_devices"] = case_env.get("CUDA_VISIBLE_DEVICES")
         stages = [
             ("blockMesh", []),
@@ -126,6 +129,8 @@ def main():
         stages.append(("simpleFoam", []))
         for tool, args in stages:
             binary = "checkMesh" if tool == "checkMesh_snapped" else tool
+            if binary == "checkMesh" and (case / "system/meshQualityDict").exists():
+                args = [*args, "-meshQuality"]
             command = [binary, "-case", str(case.resolve()), *args]
             if tool == "simpleFoam" and a.mpi > 1:
                 command = ["mpirun", "-np", str(a.mpi), *command, "-parallel"]

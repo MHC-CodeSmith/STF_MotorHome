@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "phase": "precision_v1_quality",
+      "case": "01_original_a_sem_paineis",
+      "status": "prepared; results pending",
+      "validated_cd": null
+    },
+    {
+      "phase": "precision_v1_quality",
+      "case": "01_original_b_com_paineis",
+      "status": "prepared; results pending",
+      "validated_cd": null
+    },
+    {
+      "phase": "precision_v1_quality",
+      "case": "02_modificado_a_sem_paineis",
+      "status": "prepared; results pending",
+      "validated_cd": null
+    },
+    {
+      "phase": "precision_v1_quality",
+      "case": "02_modificado_b_com_paineis",
+      "status": "prepared; results pending",
+      "validated_cd": null
+    },
+    {
+      "phase": "precision_v1_quality",
+      "case": "03_ajuste_oem_a_sem_paineis",
+      "status": "prepared; results pending",
+      "validated_cd": null
+    },
+    {
+      "phase": "precision_v1_quality",
+      "case": "03_ajuste_oem_b_com_paineis",
+      "status": "prepared; results pending",
+      "validated_cd": null
+    },
+    {
+      "phase": "precision_v2_quality",
+      "case": "01_original_a_sem_paineis",
+      "status": "prepared; results pending",
+      "validated_cd": null
+    },
+    {
+      "phase": "precision_v2_quality",
+      "case": "01_original_b_com_paineis",
+      "status": "prepared; results pending",
+      "validated_cd": null
+    },
+    {
+      "phase": "precision_v2_quality",
+      "case": "02_modificado_a_sem_paineis",
+      "status": "prepared; results pending",
+      "validated_cd": null
+    },
+    {
+      "phase": "precision_v2_quality",
+      "case": "02_modificado_b_com_paineis",
+      "status": "prepared; results pending",
+      "validated_cd": null
+    },
+    {
+      "phase": "precision_v2_quality",
+      "case": "03_ajuste_oem_a_sem_paineis",
+      "status": "prepared; results pending",
+      "validated_cd": null
+    },
+    {
+      "phase": "precision_v2_quality",
+      "case": "03_ajuste_oem_b_com_paineis",
+      "status": "prepared; results pending",
+      "validated_cd": null
+    }
+  ],
+  "mpi_binding": "none for CFD children only",
+  "baseline_benchmark_timing_confounded_by_shared_default_bindings": true,
+  "physical_validation": false
+}

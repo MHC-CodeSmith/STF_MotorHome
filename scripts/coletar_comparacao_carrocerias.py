@@ -8,6 +8,8 @@ import json
 import math
 import re
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -71,6 +73,56 @@ def main():
             and span < 0.01
             and not r.get("refinement_truncated", False)
         )
+        mesh_log = case / "log.checkMesh"
+        mesh_text = mesh_log.read_text(errors="replace") if mesh_log.exists() else ""
+        quality = {}
+        for key, pattern in [
+            (
+                "max_nonorthogonality_deg",
+                r"Mesh non-orthogonality Max:\s+([0-9.eE+-]+)",
+            ),
+            ("max_skewness", r"Max skewness =\s+([0-9.eE+-]+)"),
+            ("max_aspect_ratio", r"Max aspect ratio =\s+([0-9.eE+-]+)"),
+            ("min_volume_m3", r"Min volume =\s+([0-9.eE+-]+)"),
+        ]:
+            match = re.search(pattern, mesh_text)
+            quality[key] = float(match[1]) if match else None
+        snappy_path = case / "log.snappyHexMesh"
+        snappy_text = (
+            snappy_path.read_text(errors="replace") if snappy_path.exists() else ""
+        )
+        layer_stats = {}
+        for patch, faces, target, actual, thickness, percent in re.findall(
+            r"^(\w+)\s+(\d+)\s+(\d+)\s+([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)\s*$",
+            snappy_text,
+            re.MULTILINE,
+        ):
+            layer_stats[patch] = {
+                "faces": int(faces),
+                "requested_layers": int(target),
+                "mean_layers": float(actual),
+                "mean_total_thickness_m": float(thickness),
+                "thickness_fraction_percent": float(percent),
+            }
+        wall_by_area = None
+        if completed and r.get("yplus_exit_code") == 0:
+            wall_analysis = subprocess.run(
+                [
+                    sys.executable,
+                    str(Path(__file__).with_name("analisar_parede_cfd.py")),
+                    "--caso",
+                    str(case),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=300,
+            )
+            (case / "log.yPlusArea").write_text(
+                wall_analysis.stdout + wall_analysis.stderr
+            )
+            if wall_analysis.returncode == 0:
+                wall_by_area = json.loads((case / "yplus_por_area.json").read_text())
         row = {
             "case": case.name,
             "panel_present": spec["panel_present"],
@@ -96,6 +148,9 @@ def main():
             "physical_validation": False,
             "validated_cd": None,
             "yplus": r.get("yplus", {}),
+            "mesh_quality": quality,
+            "layers": layer_stats,
+            "yplus_by_area": wall_by_area,
         }
         cases.append(row)
         if history:
@@ -112,8 +167,11 @@ def main():
             shutil.copy2(path, d / path.name)
         for name in [
             "recovery_protocol.json",
+            "quality_recovery_protocol.json",
+            "simplec_transition.json",
             "resultado_malha.json",
             "reuse_verified_mesh.json",
+            "yplus_por_area.json",
         ]:
             if (case / name).exists():
                 shutil.copy2(case / name, d / name)
@@ -129,7 +187,15 @@ def main():
             w = csv.writer(f, lineterminator="\n")
             w.writerow(["iteration", "cd"])
             w.writerows(history)
-    fields = [k for k in cases[0] if k != "yplus"] if cases else []
+    fields = (
+        [
+            k
+            for k in cases[0]
+            if k not in ["yplus", "mesh_quality", "layers", "yplus_by_area"]
+        ]
+        if cases
+        else []
+    )
     with (a.destino / "comparacao.csv").open("w") as f:
         w = csv.DictWriter(f, fields, lineterminator="\n", extrasaction="ignore")
         w.writeheader()

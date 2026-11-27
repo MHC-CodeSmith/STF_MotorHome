@@ -27,6 +27,8 @@ def main():
         nargs="+",
         default=[
             "precision_v1",
+            "precision_v1_quality",
+            "precision_v2_quality",
             "precision_v1_recovery",
             "precision_v2_refined",
             "precision_v2_refined_recovery",
@@ -38,6 +40,9 @@ def main():
         nargs="+",
         default=[
             "stf-aero-gpu-campaign-20261127",
+            "stf-aero-quality-campaign-20261127",
+            "stf-aero-quality-mesh-v1-20261127",
+            "stf-aero-quality-mesh-v2-probe-20261127",
             "stf-aero-recovery-campaign-20261127",
             "stf-aero-stability-diagnostic-20261127",
             "stf-aero-recovery-original-panels-20261127",
@@ -73,6 +78,22 @@ def main():
                 ]:
                     values = re.findall(pattern, tail(case / logfile), re.MULTILINE)
                     row[key] = float(values[-1]) if values else None
+                solver_text = tail(case / "log.simpleFoam", 500000)
+                cds = [
+                    float(v)
+                    for v in re.findall(r"^\s*Cd:\s+(\S+)", solver_text, re.MULTILINE)
+                ]
+                row["cd_diagnostic"] = cds[-1] if cds else None
+                row["solver_converged"] = "SIMPLE solution converged" in solver_text
+                row["solver_end"] = bool(
+                    re.search(r"^End\s*$", solver_text, re.MULTILINE)
+                )
+                row["cd_span_last50"] = (
+                    (max(cds[-50:]) - min(cds[-50:]))
+                    / max(abs(sum(cds[-50:]) / 50), 1e-12)
+                    if len(cds) >= 50
+                    else None
+                )
                 cases.append(row)
             state["phases"][phase] = cases
         sample = subprocess.run(

@@ -34,6 +34,13 @@ def run(command, env, log, timeout_s, guard=False):
                     elif times and float(times[-1]) > 100 and abs(value) > 10:
                         # A broad failure guard, never a target Cd or convergence test.
                         reason = "gross_force_divergence_after_startup"
+                if times and float(times[-1]) > 100:
+                    maxima = re.findall(r"max\(mag\(U\)\) = ([0-9.eE+-]+)", text)
+                    pressure_minima = re.findall(r"min\(p\) = ([0-9.eE+-]+)", text)
+                    if maxima and float(maxima[-1]) > 100:
+                        reason = "extreme_local_velocity_after_startup"
+                    if pressure_minima and float(pressure_minima[-1]) < -20000:
+                        reason = "extreme_local_pressure_after_startup"
             if reason:
                 import os
                 import signal

@@ -21,6 +21,7 @@ def main():
     p.add_argument("--mpi", type=int, default=1)
     a = p.parse_args()
     env = ambiente(a.prefixo)
+    env["OMPI_MCA_hwloc_base_binding_policy"] = "none"
     mpi_tmp = a.caso.resolve() / ".mpi-tmp"
     mpi_tmp.mkdir(exist_ok=True)
     env["OMPI_MCA_orte_tmpdir_base"] = str(mpi_tmp)

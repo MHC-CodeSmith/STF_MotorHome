@@ -1,5 +1,41 @@
 # Comparação das três carrocerias — 27/11/2026
 
+## Estado vigente da execução — 19h10 BRT
+
+As seis malhas iniciais de precision_v1_quality foram geradas e verificadas.
+Os dois casos originais estão em solução nas GPUs da Precision; nenhum
+coeficiente dessa campanha foi aceito como resultado final até este registro.
+A primeira malha fina está na adição de camadas. Os valores intermediários
+mudam durante a solução e não permitem concluir o efeito dos painéis.
+O estado atualizado automaticamente fica em estado_campanha.json na entrega.
+As descrições posteriores de protocolos anteriores constituem histórico;
+o protocolo vigente é a revisão de qualidade seguida da transição SIMPLEC.
+
+## Como interpretar os coeficientes
+
+O coeficiente de arrasto é adimensional: Cd = D/(q A), com q = ρU²/2.
+Ele contém a contribuição das pressões na superfície e do atrito viscoso;
+o coletor preserva as duas parcelas separadas, além do total. A área A é a
+projeção frontal da superfície preparada sem painéis, incluindo os espelhos,
+e permanece fixa dentro de cada par. CdA = D/q tem unidade m²: ao comparar
+carrocerias de tamanhos diferentes, essa grandeza permite interpretar a
+força de arrasto sem esconder a mudança do denominador de Cd.
+
+Nas condições comuns desta comparação, q = 271,60 Pa e a potência mecânica
+para vencer apenas o arrasto é P = DU. Portanto, cada aumento de 0,01 m² em
+CdA representa aproximadamente 2,72 N e 60,4 W a 80 km/h. Essa conversão é
+algébrica; não é uma previsão CFD de aumento real. Não inclui rolamento,
+perdas elétricas ou auxiliares, nem altera o consumo canônico do projeto.
+O coeficiente de sustentação Cl usa a mesma pressão dinâmica e área, com
+força positiva em +Z; não mede diretamente o efeito sobre cada eixo.
+
+O Cd da van real não pode ser obtido simplesmente escolhendo um valor
+publicado para outra versão e corrigindo a saída. São verificações distintas:
+dimensões do CAD, integridade da superfície, qualidade da malha, convergência
+iterativa, sensibilidade ao refinamento e confronto com medição física.
+A campanha registra essas verificações separadamente. Um Mesh OK ou a
+concordância CPU/CUDA não substitui as demais.
+
 Solicitação: simular a geometria original baixada, a adaptação existente e uma
 nova tentativa de aproximação da E-Ducato L3H2; executar cada uma com e sem
 painéis. São seis casos independentes por nível de malha. O usuário autorizou
@@ -291,3 +327,77 @@ casos recuperados e os compara com o CPU antes de liberar os demais quatro e,
 por fim, os seis casos refinados recuperados. Script copiado na entrega em
 software_patches/run-recovery-campaign.py. O monitor foi estendido para registrar
 todos esses serviços e casos. Não reiniciar a campanha inicial antiga.
+
+### Revisão seguinte da qualidade da malha — 18h30 BRT
+
+A tentativa de amortecer a solução não foi aceita. CPU e CUDA reproduziram
+picos locais superiores a 130 m/s e pressão cinemática abaixo de −33 mil m²/s²
+junto a células estreitas da camada. O caso modificado da primeira execução
+já tinha velocidades acima de 120 m/s no checkpoint de 400 iterações. Em
+contraste, a referência salva sem camadas, em 40 iterações, tinha máximo de
+aproximadamente 38 m/s e pressão mínima de −897 m²/s². As inicializações e os
+instantes não são iguais: essa comparação indica a construção da malha como
+suspeita, sem isolar causalidade ou provar convergência da referência.
+A inspeção local das duas células aparece em diagnostico_celulas_camadas.json.
+Todos os serviços anteriores de recuperação e de malha foram interrompidos,
+com logs/campos preservados, antes de gastar mais tempo nos demais casos.
+
+A execução agora é precision_v1_quality, seguida de precision_v2_quality:
+mesma geometria, áreas, painéis e condições físicas. A primeira usa funções
+de parede sem extrusão de camadas; a segunda tenta cinco camadas relativas,
+com crescimento de região sem extrusão nGrow=1, truncamento de camadas
+desabilitado (buffer=−1) e mínimo de espessura relativa de 0,2. Isso não garante
+cinco camadas completas: cobertura e tipos de célula continuam sujeitos à
+inspeção. Ambas são geradas novamente com não ortogonalidade máxima de 60°,
+skewness máxima 2, peso mínimo de interpolação 0,1, razão mínima de volume
+0,05 e determinante mínimo 0,01. A relaxação de U/k/omega é 0,5 e a de p, 0,2.
+As metas residuais e de estabilização de Cd permanecem as anteriores.
+
+A guarda de falha também verifica, depois de 100 iterações, velocidade local
+acima de 100 m/s ou pressão cinemática inferior a −20 mil m²/s². São limites
+amplos para detectar os artefatos encontrados; não constituem validação física.
+O piloto fino original sem painéis deve passar antes de liberar as outras
+soluções finas. A comparação de malhas inclui mudança da distribuição junto
+à parede e precisa ser interpretada com esse limite, sem GCI ou afirmação de
+refinamento uniforme. Scripts exatos configure-quality.py e
+run-quality-campaign.py foram copiados para software_patches na entrega.
+
+Serviços ativos desta revisão: stf-aero-quality-mesh-v1-20261127,
+stf-aero-quality-mesh-v2-probe-20261127, stf-aero-quality-campaign-20261127
+e stf-aero-campaign-monitor-20261127. A campanha usa as duas GPUs quando
+suas reservas estão confirmadas, com no máximo quatro processos MPI de CFD,
+CPUQuota=400% e MemoryMax=48G. Os outros trabalhos da Precision são preservados.
+
+Foi identificado também um problema de desempenho: o OpenMPI local vincula
+por padrão os dois primeiros ranks aos mesmos núcleos físicos 0 e 1 em cada
+mpirun independente. O comando --report-bindings confirmou esse comportamento.
+Os casos concorrentes, incluindo os benchmarks anteriores, portanto podiam
+competir nesse mesmo par de núcleos. Os tempos de 337/449/453 s continuam sendo
+os tempos observados, mas não são um ensaio isolado de aceleração por hardware.
+O executor atual define OMPI_MCA_hwloc_base_binding_policy=none apenas no
+ambiente de seus próprios filhos, mantendo a quota da campanha e permitindo
+escalonamento pelo sistema. Não modifica a configuração global do MPI.
+Aceleração quantitativa após essa correção continua não demonstrada.
+
+A verificação anterior de checkMesh é complementada por -meshQuality quando
+existe system/meshQualityDict: os limites mais estritos são conferidos antes
+da inicialização e da solução. Um novo Mesh OK sem essa conferência adicional
+não seria evidência suficiente de cumprimento dos novos limites.
+
+Nas malhas saudáveis, a execução passou para SIMPLEC (consistent yes), com
+relaxação de pressão 1 e U/k/omega 0,5. As equações RANS de ponto fixo e as
+condições físicas não mudam; a alteração busca reduzir a quantidade de
+iterações do acoplamento pressão–velocidade. As primeiras iterações dos dois
+casos originais foram preservadas, com instante de transição explícito em
+simplec_transition.json e configuração anterior em fvSolution.SIMPLE.
+Os casos seguintes começam diretamente com esse algoritmo. Referência:
+[controle do algoritmo OpenFOAM](https://www.openfoam.com/documentation/user-guide/6-solving/6.3-solution-and-algorithm-control).
+A aceitação continua exigindo as metas residuais e a estabilização das forças.
+
+A análise de parede passou a calcular também a média de y+ ponderada por
+área e as frações de área nos intervalos <5, 5–30, 30–300 e >300, além dos
+mínimos/máximos e médias por face do OpenFOAM. Esses intervalos são descritivos,
+não uma regra universal de validade de funções de parede. O script
+analisar_parede_cfd.py lê os campos binários DP/Int32 e as áreas dos polígonos
+de parede em cada processador. O coletor arquiva yplus_por_area.json após a
+solução. Não confundir a área molhada das faces com a área frontal usada em Cd.
