@@ -1,5 +1,5 @@
 {
-  "origin": "Same v6 geometry and physical inputs; stronger mesh quality, no layers on initial grid, all-or-none layers on finer grid",
+  "origin": "Same v6 geometry and physical inputs; stronger mesh quality, no layers on initial grid, finer body/underbody/near-wake cells without extrusion after rejected fine layer probe",
   "physical_validation": false,
   "validated_cd": null
 }

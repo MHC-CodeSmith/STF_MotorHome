@@ -9,6 +9,9 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--casos", type=Path, required=True)
+    parser.add_argument(
+        "--origem", type=Path, help="Accepted initial-grid cases for field continuation"
+    )
     args = parser.parse_args()
     regions = {
         "underbodyRefinement": {"min": [-4, -1.5, 0], "max": [4, 1.5, 0.8], "level": 5},
@@ -54,6 +57,9 @@ def main():
                 "fine_revision": "77x28x14 background, body 6/6, underbody 5, near wake 4; strict mesh checks unchanged",
                 "additional_refinement_regions": regions,
             }
+        )
+        spec["warm_start_source_case"] = str(
+            (args.origem or args.casos.parent / "precision_v1_quality") / case.name
         )
         config.write_text(json.dumps(spec, indent=2) + "\n")
 

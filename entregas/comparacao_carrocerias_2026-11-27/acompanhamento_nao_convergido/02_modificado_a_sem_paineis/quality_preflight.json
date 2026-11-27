@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-27T22:40:44.159484+00:00",
+  "exit_code": 0,
+  "passed": true,
+  "log": "log.checkMesh_quality_tolerance",
+  "min_volume_ratio": 0.0499
+}

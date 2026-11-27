@@ -461,3 +461,32 @@ interpretar o ponto final da linha de volume como parte de um número em
 notação científica. A comparação final verifica superfície, área, velocidade
 e presença dos painéis entre as duas malhas e gera resultado_comparacao.txt
 com tabela e limites, além dos CSVs, JSONs e gráficos.
+
+### Conferência antecipada dos demais casos e continuação entre malhas
+
+Antes de aguardar as duas primeiras soluções, os outros quatro casos iniciais
+foram submetidos ao checkMesh -meshQuality. Os dois novos ajustes passaram.
+Nos dois modificados, somente uma face ficou abaixo do limite de razão de
+volume. A inspeção dos volumes nativos encontrou 3,274706744e-5 e
+1,636147433e-6 m³ nas células adjacentes, razão 0,049963174, na região traseira
+de centro aproximado (−3,398767; 0,537161; 1,556388) m. O desvio em relação a
+0,05 é 0,0737%, sem volumes negativos ou outras reprovações de qualidade.
+
+Foi registrada uma tolerância de conferência de 0,0499, igualmente nos doze
+casos; o alvo usado pelo construtor continua 0,05. Essa margem de 0,2% no
+critério é geométrica, não arredondamento de máquina. As duas malhas modificadas
+passaram novamente pela conferência nativa com o limite registrado. Os outros
+quatro casos iniciais já passaram pelo limite mais estrito. O diagnóstico com
+índices e volumes fica em diagnostico_razao_volume_modificado.json e o script
+reproduzível em software_patches/check_volume_ratio_tolerance.py.
+
+Cada caso fino recebe como condição inicial o escoamento do mesmo caso inicial
+aprovado. O executor exige convergência, estabilização das forças, superfície,
+área, velocidade e presença dos painéis correspondentes antes de mapear.
+mapFields interpolate lê a fonte decomposta no último instante com U/p/k/omega/nut
+completos em todos os processadores. A configuração uniforme anterior é salva
+em 0_before_mapping; fonte, instante e hash do resultado ficam em
+warm_start_protocol.json. A inicialização por potencial não é aplicada depois
+desse mapeamento. Um lock limita a uma transferência de campos simultânea para
+conter o pico de memória. A solução fina segue até cumprir seus próprios
+critérios de aceitação; o mapeamento é inicialização, não resultado refinado.

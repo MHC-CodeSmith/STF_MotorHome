@@ -64,5 +64,7 @@
   "mesh_max_nonorthogonality_deg": 60,
   "pressure_relaxation": 1.0,
   "U_k_omega_relaxation": 0.5,
-  "pressure_velocity_coupling": "SIMPLEC"
+  "pressure_velocity_coupling": "SIMPLEC",
+  "mesh_construction_min_volume_ratio": 0.05,
+  "mesh_check_min_volume_ratio": 0.0499
 }

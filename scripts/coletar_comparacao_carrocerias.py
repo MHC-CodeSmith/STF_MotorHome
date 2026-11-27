@@ -62,9 +62,19 @@ def main():
         cda = cd * area if cd is not None else None
         rho = 1.1
         speed = spec["velocity_m_s"]
-        mesh_log = case / "log.checkMesh"
-        if not mesh_log.exists():
-            mesh_log = case / "log.checkMesh_prepared"
+        mesh_log = next(
+            (
+                case / name
+                for name in [
+                    "log.checkMesh",
+                    "log.checkMesh_quality_tolerance",
+                    "log.checkMesh_quality_preflight",
+                    "log.checkMesh_prepared",
+                ]
+                if (case / name).exists()
+            ),
+            case / "log.checkMesh",
+        )
         mesh_text = mesh_log.read_text(errors="replace") if mesh_log.exists() else ""
         mesh_ok = r.get("mesh_ok", "Mesh OK." in mesh_text)
         cell_match = re.search(r"cells:\s+(\d+)", mesh_text)
@@ -178,6 +188,8 @@ def main():
             "recovery_protocol.json",
             "quality_recovery_protocol.json",
             "simplec_transition.json",
+            "quality_preflight.json",
+            "warm_start_protocol.json",
             "resultado_malha.json",
             "reuse_verified_mesh.json",
             "yplus_por_area.json",

@@ -1,10 +1,12 @@
 """Run matched cases with bounded workers/MPI; retain failures and raw logs."""
 
 import argparse
+import fcntl
 import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -117,7 +119,76 @@ def main():
                 (case / "resume_snapped.json").read_text()
             )
             stages = [("checkMesh_snapped", []), *stages[1:]]
-        if a.potential:
+        spec = json.loads((case / "entrada_comparacao.json").read_text())
+        warm_source = spec.get("warm_start_source_case")
+        if warm_source:
+            source = Path(warm_source).resolve()
+            previous_path = source / "resultado_execucao.json"
+            previous = json.loads(previous_path.read_text())
+            source_spec = json.loads((source / "entrada_comparacao.json").read_text())
+            if not (
+                previous.get("mesh_ok")
+                and previous.get("solver_converged")
+                and previous.get("simpleFoam", {}).get("exit_code") == 0
+                and previous.get("cd_span_last50", float("inf")) < 0.01
+                and source_spec["superficie_sha256"] == spec["superficie_sha256"]
+                and source_spec["panel_present"] == spec["panel_present"]
+                and source_spec["area_referencia_m2"] == spec["area_referencia_m2"]
+                and source_spec["velocity_m_s"] == spec["velocity_m_s"]
+            ):
+                raise RuntimeError(
+                    f"Warm start requires an accepted matching source: {source}"
+                )
+            fields = ["U", "p", "k", "omega", "nut"]
+            common_times = None
+            for processor in sorted(source.glob("processor[0-9]*")):
+                complete = set()
+                for directory in processor.iterdir():
+                    try:
+                        value = float(directory.name)
+                    except ValueError:
+                        continue
+                    if value > 0 and all(
+                        (directory / name).exists() for name in fields
+                    ):
+                        complete.add(value)
+                common_times = (
+                    complete if common_times is None else common_times & complete
+                )
+            if not common_times:
+                raise RuntimeError(f"No complete decomposed source fields: {source}")
+            source_time = max(common_times)
+            (case / "0_before_mapping").mkdir()
+            for name in fields:
+                shutil.copy2(case / "0" / name, case / "0_before_mapping" / name)
+            mapping = {
+                "source_case": str(source),
+                "source_time": source_time,
+                "source_result_sha256": hashlib.sha256(
+                    previous_path.read_bytes()
+                ).hexdigest(),
+                "method": "mapFields interpolate, consistent geometry, decomposed source",
+                "purpose": "Initial field continuation only; fine-grid acceptance remains independent",
+            }
+            (case / "warm_start_protocol.json").write_text(
+                json.dumps(mapping, indent=2) + "\n"
+            )
+            result["warm_start"] = mapping
+            stages.append(
+                (
+                    "mapFields",
+                    [
+                        str(source),
+                        "-parallelSource",
+                        "-sourceTime",
+                        f"{source_time:g}",
+                        "-consistent",
+                        "-mapMethod",
+                        "interpolate",
+                    ],
+                )
+            )
+        elif a.potential:
             stages.append(("potentialFoam", ["-initialiseUBCs"]))
         if a.mpi > 1:
             (case / "system/decomposeParDict").write_text(
@@ -138,9 +209,14 @@ def main():
             if log.exists():
                 raise FileExistsError(log)
             start = time.time()
-            stage_result = run_monitored(
-                command, case_env, log, a.timeout_s, guard=tool == "simpleFoam"
-            )
+            if tool == "mapFields":
+                with (case.parent.parent / ".stf-field-mapping.lock").open("a") as lock:
+                    fcntl.flock(lock, fcntl.LOCK_EX)
+                    stage_result = run_monitored(command, case_env, log, a.timeout_s)
+            else:
+                stage_result = run_monitored(
+                    command, case_env, log, a.timeout_s, guard=tool == "simpleFoam"
+                )
             code = stage_result["exit_code"]
             text = log.read_text(errors="replace")
             result[tool] = {**stage_result, "elapsed_s": time.time() - start}

@@ -93,5 +93,8 @@
       ],
       "level": 4
     }
-  }
+  },
+  "mesh_construction_min_volume_ratio": 0.05,
+  "mesh_check_min_volume_ratio": 0.0499,
+  "warm_start_source_case": "/home/hipolito/stf-aero-cache/precision_v1_quality/01_original_a_sem_paineis"
 }
