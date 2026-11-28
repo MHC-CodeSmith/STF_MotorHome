@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,6 +23,7 @@ def main():
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--destino", type=Path, required=True)
     parser.add_argument("--intervalo", type=int, default=30)
+    parser.add_argument("--publicar-fases-finalizadas", action="store_true")
     parser.add_argument(
         "--phases",
         nargs="+",
@@ -56,8 +58,10 @@ def main():
     )
     args = parser.parse_args()
     args.destino.mkdir(parents=True, exist_ok=True)
+    published = {}
+    compared = False
     while True:
-        now = datetime.now(timezone.utc).isoformat()
+        now = datetime.now(timezone.utc).isoformat()  # noqa: UP017 -- Python 3.10 runtime
         state = {
             "updated_utc": now,
             "validated_cd": None,
@@ -192,6 +196,68 @@ def main():
             if any(value in ["active", "activating"] for value in services.values())
             else "inactive"
         )
+        if args.publicar_fases_finalizadas:
+            for phase in args.current_phases:
+                rows = state["phases"].get(phase, [])
+                finished = len(rows) == 6 and all(
+                    row.get("resultado_execucao.json", {}).get("finished_unix")
+                    for row in rows
+                )
+                if phase not in published and (
+                    finished or state["campaign_service"] == "inactive"
+                ):
+                    destination = args.destino / "resultados_disponiveis" / phase
+                    destination.mkdir(parents=True, exist_ok=True)
+                    with (destination / "collection.log").open("a") as stream:
+                        process = subprocess.run(
+                            [
+                                sys.executable,
+                                str(
+                                    Path(__file__).with_name(
+                                        "coletar_comparacao_carrocerias.py"
+                                    )
+                                ),
+                                "--casos",
+                                str(args.cache / phase),
+                                "--destino",
+                                str(destination),
+                            ],
+                            stdout=stream,
+                            stderr=subprocess.STDOUT,
+                            check=False,
+                        )
+                    if process.returncode == 0:
+                        published[phase] = str(destination)
+        state["published_phase_collections"] = published
+        if args.publicar_fases_finalizadas and len(published) == 2 and not compared:
+            summaries = [
+                Path(published[phase]) / "resumo.json" for phase in args.current_phases
+            ]
+            if all(
+                json.loads(path.read_text()).get("complete_six_cases")
+                for path in summaries
+            ):
+                destination = args.destino / "resultados_disponiveis"
+                with (destination / "grid_comparison.log").open("a") as stream:
+                    process = subprocess.run(
+                        [
+                            sys.executable,
+                            str(
+                                Path(__file__).with_name("comparar_refinamentos_cfd.py")
+                            ),
+                            "--inicial",
+                            str(summaries[0]),
+                            "--refinada",
+                            str(summaries[1]),
+                            "--destino",
+                            str(destination),
+                        ],
+                        stdout=stream,
+                        stderr=subprocess.STDOUT,
+                        check=False,
+                    )
+                compared = process.returncode == 0
+        state["two_grid_comparison_written"] = compared
         pending = args.destino / "estado_campanha.tmp"
         pending.write_text(json.dumps(state, indent=2) + "\n")
         pending.replace(args.destino / "estado_campanha.json")

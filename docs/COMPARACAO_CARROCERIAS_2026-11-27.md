@@ -1,17 +1,39 @@
 # Comparação das três carrocerias — 27/11/2026
 
-## Estado vigente da execução — 19h33 BRT
+## Estado vigente da execução — reinício paralelo em 28/11/2026
 
-As seis malhas iniciais de precision_v1_quality foram geradas e verificadas.
-Os dois casos originais estão em solução nas GPUs da Precision; nenhum
-coeficiente dessa campanha foi aceito como resultado final até este registro.
-A primeira malha fina está sendo reconstruída com refinamento de corpo,
-assoalho e esteira, sem extrusão de camadas. Os valores intermediários
-mudam durante a solução e não permitem concluir o efeito dos painéis.
-O estado atualizado automaticamente fica em estado_campanha.json na entrega.
-As descrições posteriores de protocolos anteriores constituem histórico;
-o protocolo vigente é a revisão de qualidade, a transição SIMPLEC e a revisão
-da malha fina sem extrusão descrita no fim deste registro.
+A campanha anterior encerrou os dois casos originais em 3.000 iterações,
+sem convergência aceita, e o coordenador cancelou os demais casos. Os últimos
+Cd foram 0,39596882 sem painéis e 0,51116373 com painéis: são diagnósticos,
+não resultados finais. O histórico integral, as parcelas de pressão/atrito,
+as verificações e os registros comprimidos estão em
+`entregas/comparacao_carrocerias_2026-11-27/fechamento_execucao_2026-11-28/`.
+
+Por instrução do usuário, a nova campanha executa simultaneamente os seis
+casos iniciais: original, modificado e ajuste dimensional OEM, cada qual com
+e sem painéis. O par original continua dos campos de 3.000 iterações; os outros
+quatro começam dos campos iniciais. Duas construções de malha fina trabalham
+em paralelo na CPU. Os seis casos finos têm tarefas independentes; cada GPU
+admite três casos iniciais ou um fino, respeitando a capacidade de memória.
+Uma rejeição de convergência deixa de cancelar as outras geometrias. A fonte
+reexecutável é `scripts/retomar_campanha_paralela_cfd.py`, unidade persistente
+`stf-aero-parallel-20261128.service` na Precision, nunca no Lenovo.
+
+As entradas e malhas antigas permanecem preservadas. As novas pastas são
+`precision_parallel_v1_20261128` e `precision_parallel_v2_20261128` no cache
+externo ao Git. A sub-relaxação U/k/omega passa de 0,5 para 0,3 nos doze casos,
+com limite de 6.000 iterações; critérios de convergência, contornos, geometria,
+área de referência e discretização espacial permanecem registrados. Essa
+tentativa de estabilização não garante convergência. Os finos começam
+independentemente, sem exigir aceitação do caso inicial ou mapear campos
+rejeitados. As fontes e os resultados anteriores não são reclassificados.
+
+O estado de cada tarefa fica em `reinicio_paralelo_2026-11-28/scheduler.json`
+na entrega. `estado_campanha.json` é atualizado pelo monitor persistente a
+cada 30 segundos, com iterações, Cd diagnóstico e processos CUDA reais.
+O coletor conserva as rejeições e exporta tabelas/históricos ao encerrar as
+tarefas. Ainda não há comparação final aceita nem independência de malha;
+as seções posteriores registram o histórico das tentativas.
 
 ## Como interpretar os coeficientes
 

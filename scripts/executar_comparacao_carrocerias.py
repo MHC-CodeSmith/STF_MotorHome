@@ -29,6 +29,7 @@ def main():
     p.add_argument("--inicio", type=int, default=0)
     p.add_argument("--fim", type=int)
     p.add_argument("--potential", action="store_true")
+    p.add_argument("--resume-latest", action="store_true")
     p.add_argument("--aguardar-malha", action="store_true")
     p.add_argument("--timeout-s", type=int, default=21600)
     a = p.parse_args()
@@ -120,8 +121,49 @@ def main():
             )
             stages = [("checkMesh_snapped", []), *stages[1:]]
         spec = json.loads((case / "entrada_comparacao.json").read_text())
+        resume = a.resume_latest
+        if resume:
+            common_times = None
+            processors = sorted(case.glob("processor[0-9]*"))
+            if len(processors) != a.mpi:
+                raise RuntimeError("Resume requires the original MPI decomposition")
+            for processor in processors:
+                complete = set()
+                for directory in processor.iterdir():
+                    try:
+                        value = float(directory.name)
+                    except ValueError:
+                        continue
+                    if value > 0 and all(
+                        (directory / name).is_file()
+                        for name in ["U", "p", "k", "omega", "nut"]
+                    ):
+                        complete.add(value)
+                common_times = (
+                    complete if common_times is None else common_times & complete
+                )
+            if not common_times:
+                raise RuntimeError("No complete common checkpoint for resume")
+            latest = max(common_times)
+            if any(
+                max(
+                    float(d.name)
+                    for d in processor.iterdir()
+                    if d.is_dir() and re.fullmatch(r"[0-9.eE+-]+", d.name)
+                )
+                != latest
+                for processor in processors
+            ):
+                raise RuntimeError("Processor latest times do not match")
+            control = case / "system/controlDict"
+            control.write_text(
+                re.sub(
+                    r"startFrom\s+\w+;", "startFrom latestTime;", control.read_text()
+                )
+            )
+            result["resumed_from_iteration"] = latest
         warm_source = spec.get("warm_start_source_case")
-        if warm_source:
+        if warm_source and not resume:
             source = Path(warm_source).resolve()
             previous_path = source / "resultado_execucao.json"
             previous = json.loads(previous_path.read_text())
@@ -188,9 +230,9 @@ def main():
                     ],
                 )
             )
-        elif a.potential:
+        elif a.potential and not resume:
             stages.append(("potentialFoam", ["-initialiseUBCs"]))
-        if a.mpi > 1:
+        if a.mpi > 1 and not resume:
             (case / "system/decomposeParDict").write_text(
                 "FoamFile {version 2.0; format ascii; class dictionary; object decomposeParDict;}\n"
                 f"numberOfSubdomains {a.mpi}; method simple; simpleCoeffs {{n ({a.mpi} 1 1); delta 0.001;}}\n"
