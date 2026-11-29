@@ -1,5 +1,51 @@
 # Comparação das três carrocerias — 27/11/2026
 
+## Resultado disponível e investigação em tempo físico — 29/11, 19h38 BRT
+
+O par modificado encerrou a recuperação na malha inicial sem convergência
+estacionária aceita. Na última verificação, as médias das últimas 500
+iterações são Cd=0,40409224 sem painéis e Cd=0,46733584 com painéis
+(ver dados_relatorio.json para os valores calculados a partir dos logs).
+Esses valores são preliminares. Não são médias de tempo físico, não têm
+independência de malha e não substituem silenciosamente os parâmetros de
+energia do memorial principal.
+
+O relatório técnico de três páginas está em
+`entregas/comparacao_carrocerias_2026-11-27/relatorio_modificado_2026-11-29/relatorio_cfd_modificado.pdf`,
+gerado por `scripts/gerar_relatorio_cfd_modificado.py`, com coeficientes,
+CdA, força, potência, históricos, falhas de convergência e limitações.
+Os dois casos modificados finos permanecem em execução.
+
+O ensaio de 20 iterações da malha fina levou 371 s no intervalo 1–20 com
+OpenFOAM nativo/MPI4 e 622 s com OGL/CUDA/MPI2: fator observado 1,68.
+A diferença máxima de Cd foi 1,77%, acima da triagem escolhida de 0,5%;
+isso não aprova uma substituição equivalente da cadeia numérica nem prova
+erro do backend. Decomposição e carga compartilhada também mudaram.
+
+Como SIMPLE e localEuler não eliminaram o patamar, uma investigação
+URANS de tempo físico foi iniciada em pastas novas, sem interromper os
+dois finos. Os campos estacionários de 7.700 iterações são usados somente
+como condição inicial. PIMPLE/backward usa passo adaptativo, Courant-alvo
+2, duração-alvo 2,7 s e descarte antes de 0,54 s. Pressão usa GAMG nativo;
+velocidade e turbulência continuam em CUDA nas duas A2000. Esse arranjo
+híbrido está sendo avaliado, sem alegação de aceleração medida.
+
+`scripts/executar_transiente_modificado.py` executa o par;
+`scripts/acompanhar_transiente_modificado.py` exporta históricos e médias
+ponderadas pelos passos físicos. A média só existe após o descarte; a
+triagem de quatro blocos só é calculada após a janela completa. Não se
+transformam resíduos transientes pequenos em alegação de convergência
+SIMPLE. Comparações de malha e passo de tempo continuam pendentes.
+O método transiente é uma investigação da hipótese de escoamento variável,
+não uma conclusão de que essa seja a causa isolada do patamar.
+
+Serviços `stf-aero-physical-time-20261129` e
+`stf-aero-physical-monitor-20261129`; estados em
+`transiente_fisico_2026-11-29/physical_status.json` na entrega.
+Fonte primária da média temporal:
+[OpenFOAM fieldAverage](https://doc.openfoam.com/2306/tools/post-processing/function-objects/field/fieldAverage/).
+Os resultados iniciais ainda não completaram uma janela estatística.
+
 ## Decisão vigente — somente a carroceria modificada, 29/11/2026
 
 O usuário escolheu manter a carroceria modificada, que já compõe o motorhome

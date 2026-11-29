@@ -6,7 +6,7 @@ import subprocess
 import time
 
 
-def run(command, env, log, timeout_s, guard=False):
+def run(command, env, log, timeout_s, guard=False, guard_after_time=100):
     started = time.monotonic()
     reason = None
     with log.open("x") as stream:
@@ -31,10 +31,14 @@ def run(command, env, log, timeout_s, guard=False):
                     value = float(cds[-1])
                     if not math.isfinite(value):
                         reason = "nonfinite_force_coefficient"
-                    elif times and float(times[-1]) > 100 and abs(value) > 10:
+                    elif (
+                        times
+                        and float(times[-1]) > guard_after_time
+                        and abs(value) > 10
+                    ):
                         # A broad failure guard, never a target Cd or convergence test.
                         reason = "gross_force_divergence_after_startup"
-                if times and float(times[-1]) > 100:
+                if times and float(times[-1]) > guard_after_time:
                     maxima = re.findall(r"max\(mag\(U\)\) = ([0-9.eE+-]+)", text)
                     pressure_minima = re.findall(r"min\(p\) = ([0-9.eE+-]+)", text)
                     if maxima and float(maxima[-1]) > 100:

@@ -1,0 +1,34 @@
+{
+  "generated": "29/11/2026 19:38 BRT",
+  "status": "PRELIMINARY_NOT_CONVERGED",
+  "physical_validation": false,
+  "grid_independence": false,
+  "records": [
+    {
+      "case": "02_modificado_a_sem_paineis",
+      "panels": false,
+      "cd_mean_500": 0.40409224362000024,
+      "cd_min_500": 0.39849804,
+      "cd_max_500": 0.41124357,
+      "cda_m2": 2.026500917648819,
+      "drag_n": 550.4076456372052,
+      "aero_power_kw": 12.231280891847303,
+      "pressure_cd_mean_500": 0.3890355081200003,
+      "viscous_cd_mean_500": 0.015056735594000005,
+      "steady_converged": false
+    },
+    {
+      "case": "02_modificado_b_com_paineis",
+      "panels": true,
+      "cd_mean_500": 0.4673358360600002,
+      "cd_min_500": 0.46101026,
+      "cd_max_500": 0.4787877,
+      "cda_m2": 2.343664140003539,
+      "drag_n": 636.5507413440203,
+      "aero_power_kw": 14.145571888411396,
+      "pressure_cd_mean_500": 0.4438839905999998,
+      "viscous_cd_mean_500": 0.023451845549999996,
+      "steady_converged": false
+    }
+  ]
+}
