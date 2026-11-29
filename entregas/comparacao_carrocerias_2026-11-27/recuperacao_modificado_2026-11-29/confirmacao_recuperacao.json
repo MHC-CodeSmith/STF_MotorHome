@@ -1,0 +1,71 @@
+{
+  "observed_unix": 1795963822.8467705,
+  "selected_body": "modified",
+  "solar_conditions": [
+    false,
+    true
+  ],
+  "superseded_campaign_stopped": true,
+  "mesh_levels": 2,
+  "planned_solutions": 4,
+  "residual_targets": {
+    "p": 1e-05,
+    "U": 1e-06,
+    "k": 1e-06,
+    "omega": 1e-06
+  },
+  "force_span_last50_limit": 0.01,
+  "stages": [
+    "standard SIMPLE 400",
+    "PIMPLE localEuler 500 if not accepted",
+    "steady SIMPLE verification 800"
+  ],
+  "no_physical_time_in_localEuler": true,
+  "geometry_and_boundary_conditions_preserved": true,
+  "baseline_diagnostics": [
+    {
+      "case": "02_modificado_a_sem_paineis",
+      "prior_cd_mean_last1000": 0.4146203857999993,
+      "prior_residuals_last_solve": {
+        "Ux": 8.0984303e-05,
+        "Uy": 0.0014927296,
+        "Uz": 0.00051496727,
+        "p": 0.00019227254,
+        "omega": 2.5284378e-05,
+        "k": 0.00013242208
+      },
+      "new_iteration": "6021",
+      "cuda_seen": true,
+      "new_converged": false,
+      "new_fatal": false,
+      "planned_pimple_dictionary_parse_exit": 0
+    },
+    {
+      "case": "02_modificado_b_com_paineis",
+      "prior_cd_mean_last1000": 0.48838057146000025,
+      "prior_residuals_last_solve": {
+        "Ux": 7.6783988e-05,
+        "Uy": 0.0010724752,
+        "Uz": 0.00044760494,
+        "p": 0.00017128992,
+        "omega": 1.2540482e-05,
+        "k": 0.00016115761
+      },
+      "new_iteration": "6019",
+      "cuda_seen": true,
+      "new_converged": false,
+      "new_fatal": false,
+      "planned_pimple_dictionary_parse_exit": 0
+    }
+  ],
+  "sources": [
+    "https://doc.openfoam.com/2312/tools/processing/numerics/schemes/time/rtm/localEuler/",
+    "https://doc.openfoam.com/2212/tools/processing/numerics/solvers/case-termination/"
+  ],
+  "source_sha256": {
+    "recuperar_convergencia_modificado.py": "58d484498ba92568165bd97163aef869cf58085d21611f62405027eea869837a",
+    "acompanhar_campanha_cfd.py": "396f72d2d4dc0894ab0b54e2b9a1625d921c04a83e61a122701e1fb9717fbf15",
+    "coletar_comparacao_carrocerias.py": "a019fc134e5e6a2e2ec8c4f4e0890c6b1733a330d82da2474e315d063baca316",
+    "comparar_refinamentos_cfd.py": "fe3ac35b49bd15a1a4091d88f58be3b1ff8a569c271fb34a51b0337731a2de70"
+  }
+}

@@ -12,10 +12,25 @@ def main():
     p.add_argument("--inicial", type=Path, required=True)
     p.add_argument("--refinada", type=Path, required=True)
     p.add_argument("--destino", type=Path, required=True)
+    p.add_argument("--modified-pair", action="store_true")
     a = p.parse_args()
     coarse = json.loads(a.inicial.read_text())
     fine = json.loads(a.refinada.read_text())
-    if not coarse["complete_six_cases"] or not fine["complete_six_cases"]:
+    if a.modified_pair:
+        for summary in [coarse, fine]:
+            cases = summary["cases"]
+            if not (
+                len(cases) == 2
+                and all(
+                    c["case"].startswith("02_modificado_") and c["completed"]
+                    for c in cases
+                )
+                and {c["panel_present"] for c in cases} == {True, False}
+            ):
+                raise RuntimeError(
+                    "Both modified-body solar pairs must finish before comparing grids"
+                )
+    elif not coarse["complete_six_cases"] or not fine["complete_six_cases"]:
         raise RuntimeError("Both six-case phases must finish before comparing grids")
     rows = []
     for c in coarse["cases"]:
@@ -79,8 +94,10 @@ def main():
         coarse["all_iterative_checks_passed"] and fine["all_iterative_checks_passed"]
     )
     lines = [
-        "COMPARAÇÃO CFD DAS TRÊS CARROCERIAS, COM E SEM PAINÉIS",
-        "12 soluções aprovadas nos critérios iterativos."
+        "COMPARAÇÃO CFD DA CARROCERIA MODIFICADA, COM E SEM PAINÉIS"
+        if a.modified_pair
+        else "COMPARAÇÃO CFD DAS TRÊS CARROCERIAS, COM E SEM PAINÉIS",
+        f"{len(rows) * 2} soluções aprovadas nos critérios iterativos."
         if accepted
         else "ATENÇÃO: há soluções que não cumpriram os critérios iterativos.",
         "Os coeficientes simulados não têm validação física da van real.",

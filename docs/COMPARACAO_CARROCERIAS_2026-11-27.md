@@ -1,5 +1,55 @@
 # Comparação das três carrocerias — 27/11/2026
 
+## Decisão vigente — somente a carroceria modificada, 29/11/2026
+
+O usuário escolheu manter a carroceria modificada, que já compõe o motorhome
+equipado do relatório. A recuperação CFD passa a estudar apenas esse modelo,
+com e sem painéis, nas duas malhas verificadas. A campanha de doze casos foi
+interrompida de forma controlada na unidade systemd: os seis iniciais haviam
+encerrado em 6.000 iterações sem aceitação, dois finos originais estavam em
+andamento e quatro finos aguardavam. Seus arquivos e resultados permanecem
+preservados; não serão apresentados como convergidos.
+
+A média das últimas 1.000 iterações do modificado foi Cd=0,4146203858 sem
+painéis e Cd=0,4883805715 com painéis; isso é diagnóstico, não validação.
+Nos dois casos houve oscilação de força e patamar de resíduos. Os resíduos
+finais dos sistemas lineares eram pequenos, mas os resíduos iniciais das
+equações não cumpriam os limites do laço SIMPLE. São critérios diferentes.
+A causa do patamar não está isolada e não é atribuída exclusivamente à GPU.
+
+`scripts/recuperar_convergencia_modificado.py` executa a recuperação em
+pastas novas, com uma GPU para cada condição solar. As duas soluções iniciais
+continuam dos campos completos de 6.000 iterações apenas como aproximação
+inicial. O primeiro estágio usa SIMPLE padrão, pressão relaxada em 0,3 e
+U/k/omega em 0,7 por até 400 iterações. Se não houver aceitação, seguem até
+500 passos de continuação pseudo-transiente PIMPLE/localEuler e até 800
+iterações de verificação SIMPLE com discretização espacial de maior ordem.
+O tempo local desse estágio é artificial: não representa segundos físicos,
+nem estabelece convergência estatística de uma simulação transiente real.
+
+O estágio localEuler só prepara campos: a aceitação exige uma solução
+SIMPLE posterior com os mesmos limites p<1e-5, U/k/omega<1e-6 e variação
+relativa de Cd menor que 1% nas últimas 50 iterações. Um bom resíduo PIMPLE
+não será rotulado como convergência da solução estacionária. Nenhum Cd foi
+escolhido como alvo, e não se alteraram geometria, contornos ou área.
+
+Depois de cada condição inicial, a respectiva malha fina do modificado é
+executada independentemente com o mesmo protocolo. A aceitação da inicial
+não garante a da fina; as funções de parede sem camadas extrudadas e as
+limitações geométricas permanecem. Se o patamar persistir, aumentar o limite
+de iterações novamente não será evidência de uma correção; será necessário
+avaliar uma formulação transiente física e suas médias temporais.
+
+Unidade `stf-aero-modified-recovery-20261129.service` na Precision. Casos em
+`modified_recovery_v1_20261129` e `modified_recovery_v2_20261129` no cache.
+Estado e resultados em `recuperacao_modificado_2026-11-29` na entrega;
+o monitor `stf-aero-modified-publisher-20261129.service` atualiza o estado vivo
+e exporta a comparação do par nas duas malhas quando as quatro soluções
+terminarem. Os critérios individuais continuam explícitos mesmo se houver rejeição.
+Referências do método: [localEuler](https://doc.openfoam.com/2312/tools/processing/numerics/schemes/time/rtm/localEuler/)
+e [controle de resíduos SIMPLE](https://doc.openfoam.com/2212/tools/processing/numerics/solvers/case-termination/).
+As seções abaixo mantêm o histórico, sem substituir esta decisão.
+
 ## Estado vigente da execução — reinício paralelo em 28/11/2026
 
 A campanha anterior encerrou os dois casos originais em 3.000 iterações,

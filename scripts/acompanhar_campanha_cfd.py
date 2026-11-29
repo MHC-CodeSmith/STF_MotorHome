@@ -61,7 +61,7 @@ def main():
     published = {}
     compared = False
     while True:
-        now = datetime.now(timezone.utc).isoformat()  # noqa: UP017 -- Python 3.10 runtime
+        now = datetime.now(timezone.utc).isoformat()
         state = {
             "updated_utc": now,
             "validated_cd": None,
@@ -87,17 +87,34 @@ def main():
                         row[filename] = json.loads((case / filename).read_text())
                     except (FileNotFoundError, json.JSONDecodeError):
                         pass
+                live_logs = [
+                    case / name
+                    for name in [
+                        "log.simpleFoam",
+                        "log.standard_simple",
+                        "log.pseudo_transient_lts",
+                        "log.steady_verification",
+                    ]
+                    if (case / name).exists()
+                ]
+                live_log = (
+                    max(live_logs, key=lambda path: path.stat().st_mtime).name
+                    if live_logs
+                    else "log.simpleFoam"
+                )
+                row["live_solver_log"] = live_log
+                row["pseudo_time_not_physical"] = live_log == "log.pseudo_transient_lts"
                 for logfile, pattern, key in [
                     (
                         "log.snappyHexMesh",
                         r"Layer addition iteration (\d+)",
                         "layer_iteration",
                     ),
-                    ("log.simpleFoam", r"^Time = ([0-9.eE+-]+)", "solver_iteration"),
+                    (live_log, r"^Time = ([0-9.eE+-]+)", "solver_iteration"),
                 ]:
                     values = re.findall(pattern, tail(case / logfile), re.MULTILINE)
                     row[key] = float(values[-1]) if values else None
-                solver_text = tail(case / "log.simpleFoam", 500000)
+                solver_text = tail(case / live_log, 500000)
                 cds = [
                     float(v)
                     for v in re.findall(r"^\s*Cd:\s+(\S+)", solver_text, re.MULTILINE)
@@ -199,7 +216,11 @@ def main():
         if args.publicar_fases_finalizadas:
             for phase in args.current_phases:
                 rows = state["phases"].get(phase, [])
-                finished = len(rows) == 6 and all(
+                valid_scope = len(rows) == 6 or (
+                    len(rows) == 2
+                    and all(row["case"].startswith("02_modificado_") for row in rows)
+                )
+                finished = valid_scope and all(
                     row.get("resultado_execucao.json", {}).get("finished_unix")
                     for row in rows
                 )
@@ -233,9 +254,14 @@ def main():
             summaries = [
                 Path(published[phase]) / "resumo.json" for phase in args.current_phases
             ]
+            data = [json.loads(path.read_text()) for path in summaries]
+            modified_pair = all(
+                summary.get("scope") == "modified_pair" for summary in data
+            )
             if all(
-                json.loads(path.read_text()).get("complete_six_cases")
-                for path in summaries
+                summary.get("complete_six_cases")
+                or (modified_pair and all(row["completed"] for row in summary["cases"]))
+                for summary in data
             ):
                 destination = args.destino / "resultados_disponiveis"
                 with (destination / "grid_comparison.log").open("a") as stream:
@@ -251,6 +277,7 @@ def main():
                             str(summaries[1]),
                             "--destino",
                             str(destination),
+                            *(["--modified-pair"] if modified_pair else []),
                         ],
                         stdout=stream,
                         stderr=subprocess.STDOUT,

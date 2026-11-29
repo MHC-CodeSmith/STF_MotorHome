@@ -253,7 +253,22 @@ def main():
         "cases": cases,
         "panel_comparisons": pairs,
         "complete_six_cases": len(cases) == 6 and all(r["completed"] for r in cases),
-        "all_iterative_checks_passed": len(cases) == 6
+        "expected_cases": 2
+        if len(cases) == 2
+        and all(r["case"].startswith("02_modificado_") for r in cases)
+        else 6,
+        "scope": "modified_pair"
+        if len(cases) == 2
+        and all(r["case"].startswith("02_modificado_") for r in cases)
+        else "three_bodies",
+        "all_iterative_checks_passed": (
+            len(cases) == 6
+            or (
+                len(cases) == 2
+                and all(r["case"].startswith("02_modificado_") for r in cases)
+                and {r["panel_present"] for r in cases} == {True, False}
+            )
+        )
         and all(r["iterative_check_passed"] for r in cases),
         "validated_cd": None,
         "physical_validation": False,
