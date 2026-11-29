@@ -1,0 +1,48 @@
+{
+  "snapshot_unix": 1795990200.2785811,
+  "status": "PRELIMINARY_SIMULATED_DRAG_NOT_CONVERGED",
+  "acceptance_criteria_changed": false,
+  "physical_validation": false,
+  "grid_independence": false,
+  "iteration_range_is_confidence_interval": false,
+  "iteration_average_is_physical_time_average": false,
+  "purpose": "Report actual drag magnitudes and iteration variability; do not tune Cd or relabel failed residual checks",
+  "cases": [
+    {
+      "case": "02_modificado_a_sem_paineis",
+      "panels": false,
+      "first_iteration": 7201.0,
+      "last_iteration": 7700.0,
+      "cd_iteration_mean_500": 0.40409224362000024,
+      "cd_iteration_min_500": 0.39849804,
+      "cd_iteration_max_500": 0.41124357,
+      "half_window_mean_change_percent": 0.47000145944666727,
+      "area_ref_m2": 5.014946338723832,
+      "cda_iteration_mean_m2": 2.026500917648819,
+      "drag_iteration_mean_n": 550.4076456372052,
+      "solver_end_marker": true,
+      "steady_solver_converged": false,
+      "source_log": "/home/hipolito/stf-aero-cache/modified_recovery_v1_20261129/02_modificado_a_sem_paineis/log.steady_verification",
+      "source_snapshot_sha256": "66d057eca12a85f12fdf98e4ae9aa2e9bf15203abae516c8ddd82f77decce084",
+      "source_snapshot_bytes": 1418254
+    },
+    {
+      "case": "02_modificado_b_com_paineis",
+      "panels": true,
+      "first_iteration": 7155.0,
+      "last_iteration": 7654.0,
+      "cd_iteration_mean_500": 0.4676059950800003,
+      "cd_iteration_min_500": 0.46101026,
+      "cd_iteration_max_500": 0.4787877,
+      "half_window_mean_change_percent": -0.2356236919130783,
+      "area_ref_m2": 5.014946338723832,
+      "cda_iteration_mean_m2": 2.345018972991762,
+      "drag_iteration_mean_n": 636.9187206667953,
+      "solver_end_marker": false,
+      "steady_solver_converged": false,
+      "source_log": "/home/hipolito/stf-aero-cache/modified_recovery_v1_20261129/02_modificado_b_com_paineis/log.steady_verification",
+      "source_snapshot_sha256": "f081f380c8e10e0dbc88e4c6a3b544d68ce047c8d266f87a218dfce1d6161217",
+      "source_snapshot_bytes": 1334649
+    }
+  ]
+}
