@@ -1,45 +1,183 @@
-\subsection*{Listagens}
-As listagens abaixo são os módulos de cálculo dos itens com simulação multidimensional ou
-otimização e os scripts de fechamento deste memorial. Os demais scripts estão no repositório.
+\appendix
+\clearpage\section{Códigos utilizados nas simulações}\label{anexo:codigos}
+Este anexo atende à exigência do enunciado de incluir os códigos no próprio
+relatório. As listagens são lidas diretamente dos arquivos utilizados; cada
+entrada informa seu caminho e o início do SHA-256. O pacote de fontes acompanha
+também a configuração completa, dados, dependências e históricos, permitindo
+copiar os arquivos sem depender da extração do PDF.
 
-\subsubsection*{A.1 Campo térmico $r$--$\theta$ do cabo (item 30)}
-\noindent\path{src/motorhome/cabos_polares.py}\par
-\lstinputlisting[language=Python]{../src/motorhome/cabos_polares.py}
-\subsubsection*{A.2 Cabo na potência máxima (item 30)}
-\noindent\path{scripts/fechar_i30_corrente_maxima.py}\par
-\lstinputlisting[language=Python]{../scripts/fechar_i30_corrente_maxima.py}
-\subsubsection*{A.3 Disco de freio $r$--$z$ (item 33)}
-\noindent\path{src/motorhome/freios_axisimetricos.py}\par
-\lstinputlisting[language=Python]{../src/motorhome/freios_axisimetricos.py}
-\subsubsection*{A.4 Bateria em carga (item 34)}
-\noindent\path{src/motorhome/bateria_carga.py}\par
-\lstinputlisting[language=Python]{../src/motorhome/bateria_carga.py}
-\subsubsection*{A.5 Radiador de fluxo cruzado (item 35)}
-\noindent\path{src/motorhome/radiador_cruzado.py}\par
-\lstinputlisting[language=Python]{../src/motorhome/radiador_cruzado.py}
-\subsubsection*{A.6 Geração solar (item 8)}
+O cenário é \texttt{maxeon1560\_cfd\_modificado\_20261130}; as entradas
+resolvidas estão em \path{entregas/integrado_maxeon1560_cfd_modificado/parametros_resolvidos.json}.
+A cadeia de recálculo é executada com Python e \texttt{PYTHONPATH=src}.
+O solver CFD é o OpenFOAM v2412: os dicionários definem sua configuração;
+não se atribui ao grupo a autoria do código do solver. A auditoria de forças
+executa somente pós-processamento dos campos salvos. Nos demais itens,
+os módulos definem os balanços e os executores fixam contornos e estudos.
+
+\begin{table}[htbp]\centering\small
+\caption{Guia das listagens por resultado.}
+\begin{tabularx}{\linewidth}{lX}\toprule
+Item & Modelo e arquivos principais \\\midrule
+19 & OpenFOAM: \texttt{controlDict}, \texttt{fvSchemes}, \texttt{fvSolution}; integração e médias \\
+25--27 & \texttt{solar.py}, \texttt{reconciliacao.py}, \texttt{despacho\_diario.py}; política diária em \texttt{revisar\_calculos.py} \\
+28--29 & envelope mecânico, \texttt{fechar\_i29\_velocidade.py}, replay geográfico \\
+30 & \texttt{cabo\_hv.py}, \texttt{cabos\_polares.py}; corrente de fase e contornos \\
+31--32 & rede da cabine, executores CFD e proteção solar \\
+33 & \texttt{freios\_axisimetricos.py} e executor com massa/arrasto atuais \\
+34--35 & bateria em carga, perdas hidráulicas, fluxo cruzado e executores \\
+\bottomrule\end{tabularx}\end{table}
+\input{listings_caracteres}
+
+\clearpage\subsection{Referência e reprodução}
+\subsubsection*{Caminho único dos resultados}
+\noindent\path{relatorio/referencia_atual.py}\par
+\noindent{\footnotesize SHA-256: \texttt{92143981ac3e2939} (prefixo).}\par
+\lstinputlisting[language=Python]{../relatorio/referencia_atual.py}
+\subsubsection*{Cadeia dos recálculos}
+\noindent\path{scripts/recalcular_referencia_unica.py}\par
+\noindent{\footnotesize SHA-256: \texttt{9c82b715cb1de0c5} (prefixo).}\par
+\lstinputlisting[language=Python]{../scripts/recalcular_referencia_unica.py}
+\subsubsection*{Resolução do cenário canônico}
+\noindent\path{src/motorhome/cenarios.py}\par
+\noindent{\footnotesize SHA-256: \texttt{1af61461548eb75d} (prefixo).}\par
+\lstinputlisting[language=Python]{../src/motorhome/cenarios.py}
+\subsubsection*{Ambiente local do OpenFOAM}
+\noindent\path{scripts/executar_openfoam.py}\par
+\noindent{\footnotesize SHA-256: \texttt{6dd98c1beb0c4998} (prefixo).}\par
+\lstinputlisting[language=Python]{../scripts/executar_openfoam.py}
+
+\clearpage\subsection{Aerodinâmica — item 19}
+\subsubsection*{controlDict}
+\noindent\path{relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/controlDict}\par
+\noindent{\footnotesize SHA-256: \texttt{654f3dcde89aefda} (prefixo).}\par
+\lstinputlisting[language={}]{../relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/controlDict}
+\subsubsection*{fvSchemes}
+\noindent\path{relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/fvSchemes}\par
+\noindent{\footnotesize SHA-256: \texttt{e77b511554a01e7c} (prefixo).}\par
+\lstinputlisting[language={}]{../relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/fvSchemes}
+\subsubsection*{fvSolution}
+\noindent\path{relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/fvSolution}\par
+\noindent{\footnotesize SHA-256: \texttt{13f611af400dfc72} (prefixo).}\par
+\lstinputlisting[language={}]{../relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/fvSolution}
+\subsubsection*{Integração independente das superfícies}
+\noindent\path{relatorio/auditar_forcas_cfd.py}\par
+\noindent{\footnotesize SHA-256: \texttt{0b7ccc1289237190} (prefixo).}\par
+\lstinputlisting[language=Python]{../relatorio/auditar_forcas_cfd.py}
+\subsubsection*{Médias e critérios de verificação}
+\noindent\path{relatorio/revisar_cfd_preliminar.py}\par
+\noindent{\footnotesize SHA-256: \texttt{ebab2913063b9dc9} (prefixo).}\par
+\lstinputlisting[language=Python]{../relatorio/revisar_cfd_preliminar.py}
+
+\clearpage\subsection{Solar, consumo, despacho e viagem — itens 25 a 29}
+\subsubsection*{solar}
 \noindent\path{src/motorhome/solar.py}\par
+\noindent{\footnotesize SHA-256: \texttt{fc3ec7ead5d0e7ba} (prefixo).}\par
 \lstinputlisting[language=Python]{../src/motorhome/solar.py}
-\subsubsection*{A.7 Missão e consumo (itens 26 e 29)}
+\subsubsection*{reconciliacao}
 \noindent\path{src/motorhome/reconciliacao.py}\par
+\noindent{\footnotesize SHA-256: \texttt{2ba4cab46d02bd2a} (prefixo).}\par
 \lstinputlisting[language=Python]{../src/motorhome/reconciliacao.py}
-\subsubsection*{A.8 Velocidade ótima em 7000 km (item 29)}
+\subsubsection*{despacho\_diario}
+\noindent\path{src/motorhome/despacho_diario.py}\par
+\noindent{\footnotesize SHA-256: \texttt{10cd0122a1e41f47} (prefixo).}\par
+\lstinputlisting[language=Python]{../src/motorhome/despacho_diario.py}
+\subsubsection*{desenvolver\_energia\_sistemas}
+\noindent\path{scripts/desenvolver_energia_sistemas.py}\par
+\noindent{\footnotesize SHA-256: \texttt{78c873b2820792ad} (prefixo).}\par
+\lstinputlisting[language=Python]{../scripts/desenvolver_energia_sistemas.py}
+\subsubsection*{desenvolver\_despacho\_i25}
+\noindent\path{scripts/desenvolver_despacho_i25.py}\par
+\noindent{\footnotesize SHA-256: \texttt{9af76492e0dcbce8} (prefixo).}\par
+\lstinputlisting[language=Python]{../scripts/desenvolver_despacho_i25.py}
+\subsubsection*{fechar\_i29\_velocidade}
 \noindent\path{scripts/fechar_i29_velocidade.py}\par
+\noindent{\footnotesize SHA-256: \texttt{eed0f7950e4c87d8} (prefixo).}\par
 \lstinputlisting[language=Python]{../scripts/fechar_i29_velocidade.py}
-\subsubsection*{A.9 Pós-processamento dos históricos de arrasto (item 19) — \path{scripts/calcular_gci_aero.py}}
-\lstinputlisting[language=Python]{../scripts/calcular_gci_aero.py}
-\subsubsection*{A.10 Custo com impostos (item 24)}
-\noindent\path{scripts/calcular_custo_brl_i24.py}\par
-\lstinputlisting[language=Python]{../scripts/calcular_custo_brl_i24.py}
+\subsubsection*{desenvolver\_mecanica\_termica}
+\noindent\path{scripts/desenvolver_mecanica_termica.py}\par
+\noindent{\footnotesize SHA-256: \texttt{c8235ea535ceb363} (prefixo).}\par
+\lstinputlisting[language=Python]{../scripts/desenvolver_mecanica_termica.py}
+\subsubsection*{Reconstituição geográfica}
+\noindent\path{relatorio/revisar_viagem.py}\par
+\noindent{\footnotesize SHA-256: \texttt{4282a41b8b45c191} (prefixo).}\par
+\lstinputlisting[language=Python]{../relatorio/revisar_viagem.py}
+\subsubsection*{Hipóteses integradas e política diária com solar}
+\noindent\path{relatorio/revisar_calculos.py}\par
+\noindent{\footnotesize SHA-256: \texttt{2e177c651d3c7a01} (prefixo).}\par
+\lstinputlisting[language=Python]{../relatorio/revisar_calculos.py}
 
-\subsubsection*{A.11 Execução do caso de arrasto (item 19)}
-Listagem original de \path{scripts/executar_aero_malha_adicional.py}, versão \texttt{5144702}. O executor usa o caso-base, o ambiente OpenFOAM 2412 e o cache local indicados no próprio código. Nesta revisão, os resultados foram conferidos a partir dos históricos arquivados das três corridas.
-\lstinputlisting[language=Python,lineskip=-0.35pt]{../scripts/executar_aero_malha_adicional.py}
-\subsubsection*{A.12 Cortina do para-brisa (item 32)}
+\clearpage\subsection{Cabos — item 30}
+\subsubsection*{cabos\_polares}
+\noindent\path{src/motorhome/cabos_polares.py}\par
+\noindent{\footnotesize SHA-256: \texttt{58f5f3033573be55} (prefixo).}\par
+\lstinputlisting[language=Python]{../src/motorhome/cabos_polares.py}
+\subsubsection*{cabo\_hv}
+\noindent\path{src/motorhome/cabo_hv.py}\par
+\noindent{\footnotesize SHA-256: \texttt{77d018889286b23e} (prefixo).}\par
+\lstinputlisting[language=Python]{../src/motorhome/cabo_hv.py}
+\subsubsection*{Execução na corrente de pico}
+\noindent\path{scripts/fechar_i30_corrente_maxima.py}\par
+\noindent{\footnotesize SHA-256: \texttt{a333b4cf6bad5fa5} (prefixo).}\par
+\lstinputlisting[language=Python]{../scripts/fechar_i30_corrente_maxima.py}
+
+\clearpage\subsection{Cabine e climatização — itens 31 e 32}
+\subsubsection*{cabine}
+\noindent\path{src/motorhome/cabine.py}\par
+\noindent{\footnotesize SHA-256: \texttt{00106dd8167b8163} (prefixo).}\par
+\lstinputlisting[language=Python]{../src/motorhome/cabine.py}
+\subsubsection*{sistemas\_termicos}
+\noindent\path{src/motorhome/sistemas_termicos.py}\par
+\noindent{\footnotesize SHA-256: \texttt{76910e081b74fd9d} (prefixo).}\par
+\lstinputlisting[language=Python]{../src/motorhome/sistemas_termicos.py}
+\subsubsection*{calcular\_cabine}
+\noindent\path{scripts/calcular_cabine.py}\par
+\noindent{\footnotesize SHA-256: \texttt{1e05c811d3f043c3} (prefixo).}\par
+\lstinputlisting[language=Python]{../scripts/calcular_cabine.py}
+\subsubsection*{desenvolver\_cabine\_cfd}
+\noindent\path{scripts/desenvolver_cabine_cfd.py}\par
+\noindent{\footnotesize SHA-256: \texttt{0a51b90d02600a6d} (prefixo).}\par
+\lstinputlisting[language=Python]{../scripts/desenvolver_cabine_cfd.py}
+\subsubsection*{refinar\_cabine\_transiente}
+\noindent\path{scripts/refinar_cabine_transiente.py}\par
+\noindent{\footnotesize SHA-256: \texttt{325c33e9e2cee14d} (prefixo).}\par
+\lstinputlisting[language=Python]{../scripts/refinar_cabine_transiente.py}
+\subsubsection*{calcular\_i32\_protecao\_parabrisa}
 \noindent\path{scripts/calcular_i32_protecao_parabrisa.py}\par
+\noindent{\footnotesize SHA-256: \texttt{c579f926d84d0551} (prefixo).}\par
 \lstinputlisting[language=Python]{../scripts/calcular_i32_protecao_parabrisa.py}
 
-\subsubsection*{A.13 Verificação da cama (itens 13 e 17)}
-\lstinputlisting[language=Python]{../scripts/verificar_estrutura_cama.py}
-\subsubsection*{A.14 Perfil horário da habitação (item 13)}
-\lstinputlisting[language=Python]{../scripts/gerar_perfil_habitacao_p5.py}
+\clearpage\subsection{Freios — item 33}
+\subsubsection*{Modelo de condução r--z}
+\noindent\path{src/motorhome/freios_axisimetricos.py}\par
+\noindent{\footnotesize SHA-256: \texttt{35594cc44165416b} (prefixo).}\par
+\lstinputlisting[language=Python]{../src/motorhome/freios_axisimetricos.py}
+\subsubsection*{Massa, forças e estudos de malha}
+\noindent\path{scripts/integrar_freios_massa.py}\par
+\noindent{\footnotesize SHA-256: \texttt{5ca347d34e638a2a} (prefixo).}\par
+\lstinputlisting[language=Python]{../scripts/integrar_freios_massa.py}
+
+\clearpage\subsection{Bateria, bomba e radiador — itens 34 e 35}
+\subsubsection*{bateria\_carga}
+\noindent\path{src/motorhome/bateria_carga.py}\par
+\noindent{\footnotesize SHA-256: \texttt{d00b26a51b06eec8} (prefixo).}\par
+\lstinputlisting[language=Python]{../src/motorhome/bateria_carga.py}
+\subsubsection*{hidraulica}
+\noindent\path{src/motorhome/hidraulica.py}\par
+\noindent{\footnotesize SHA-256: \texttt{39053d195cb81dc1} (prefixo).}\par
+\lstinputlisting[language=Python]{../src/motorhome/hidraulica.py}
+\subsubsection*{radiador\_cruzado}
+\noindent\path{src/motorhome/radiador_cruzado.py}\par
+\noindent{\footnotesize SHA-256: \texttt{d390f45f8a74f2a3} (prefixo).}\par
+\lstinputlisting[language=Python]{../src/motorhome/radiador_cruzado.py}
+\subsubsection*{Execução das cargas}
+\noindent\path{scripts/calcular_bateria_carga.py}\par
+\noindent{\footnotesize SHA-256: \texttt{1abcc3d0b3b661b3} (prefixo).}\par
+\lstinputlisting[language=Python]{../scripts/calcular_bateria_carga.py}
+\subsubsection*{Execução do radiador}
+\noindent\path{scripts/calcular_radiador_cruzado.py}\par
+\noindent{\footnotesize SHA-256: \texttt{f04835adadcb51bd} (prefixo).}\par
+\lstinputlisting[language=Python]{../scripts/calcular_radiador_cruzado.py}
+\subsubsection*{Campos e comparações térmicas}
+\noindent\path{relatorio/gerar_complementos_termicos.py}\par
+\noindent{\footnotesize SHA-256: \texttt{b90e4e6922674d3e} (prefixo).}\par
+\lstinputlisting[language=Python,basicstyle={\ttfamily\fontsize{7}{8}\selectfont}]{../relatorio/gerar_complementos_termicos.py}

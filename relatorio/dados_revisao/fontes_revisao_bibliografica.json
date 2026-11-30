@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Arrow ONE — plataforma comercial",
+    "url": "https://arrowmobility.com.br/arrow-one/",
+    "note": "Dimensões/PBT/carga útil; autonomia de catálogo não transferida ao Aurora.",
+    "accessed": "2026-11-30"
+  },
+  {
+    "title": "Vegini — motorhome 100% elétrico",
+    "url": "https://vegini.com.br/produto/motorhome-100-eletrico/",
+    "note": "Referência funcional de habitação; sem inferir autonomia solar.",
+    "accessed": "2026-11-30"
+  },
+  {
+    "title": "Stella Vita — Solar Team Eindhoven",
+    "url": "https://solarteameindhoven.nl/stella-family",
+    "note": "Uso solar em propulsão e habitação; comparação de conceito.",
+    "accessed": "2026-11-30"
+  },
+  {
+    "title": "TU/e — Stella Vita, registro77404",
+    "url": "https://tueinbeeld.tue.nl/search.pp?page=1&pictureid=77404&pos=3",
+    "note": "17,5m² abertos; 3000km demonstração;730km combinam bateria cheia e sol. Imagem não copiada.",
+    "accessed": "2026-11-30"
+  },
+  {
+    "title": "IEA PVPS Task17 — VIPV Status and Perspectives",
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/08/Fact-Sheet-Task-17-PV-Powered-Vehicles.pdf",
+    "note": "Eficiência, massa e arquitetura de transferência LV/HV; não é validação do circuito Aurora.",
+    "accessed": "2026-11-30"
+  }
+]

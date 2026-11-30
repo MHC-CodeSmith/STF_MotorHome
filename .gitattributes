@@ -5,3 +5,6 @@
 *.csv text eol=lf
 # HTML gerado inclui shaders Three.js com espaços de fim de linha originais.
 entregas/**/visualizador.html whitespace=-blank-at-eol
+# Recibos e evidências de cálculo mantêm os bytes originais usados nos hashes.
+relatorio/dados_revisao/cfd_preliminar_2026-11-30/** -text whitespace=-blank-at-eol,-blank-at-eof
+entregas/integrado_maxeon1560_cfd_modificado/** -text whitespace=-blank-at-eol,-blank-at-eof

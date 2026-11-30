@@ -1,0 +1,1 @@
+{"cases": 2430, "flat_mu_0_2_g_range": [0.08231376237071857, 0.10823571737858398], "flat_mu_0_9_g_range": [0.31602974870110223, 0.4276524384041604], "uphill_6pct_cases_unable_to_hold": 0, "max_force_residual_n": 7.275957614183426e-12, "plot": "entregas/integrado_maxeon1560_cfd_modificado/integracao/limite_aderencia_tracao_dianteira/envelope_aderencia.png"}

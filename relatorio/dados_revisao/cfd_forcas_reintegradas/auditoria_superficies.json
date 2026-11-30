@@ -1,0 +1,10 @@
+{
+  "iteration": 8500,
+  "physical_time_average": false,
+  "force_monitor_includes_panels": true,
+  "total_cd": 0.46911129,
+  "original_monitor_final_cd": 0.469111294,
+  "surface_sum_error": 4.999999969612645e-09,
+  "pressure_share": 0.9489453984362644,
+  "direct_panel_share": 0.05217803434234124
+}

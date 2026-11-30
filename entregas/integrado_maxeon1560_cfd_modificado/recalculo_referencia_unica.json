@@ -1,0 +1,71 @@
+{
+  "config_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
+  "started_utc": "2026-11-30T16:47:31.178680+00:00",
+  "invariant_source": "entregas/integrado_maxeon1560",
+  "commands": [
+    {
+      "command": [
+        "/tmp/tibira_review/review-venv/bin/python",
+        "scripts/desenvolver_mecanica_termica.py"
+      ],
+      "returncode": 0,
+      "log": "entregas/integrado_maxeon1560_cfd_modificado/logs_referencia_unica/desenvolver_mecanica_termica.log",
+      "preserved_previous_success": true
+    },
+    {
+      "command": [
+        "/tmp/tibira_review/review-venv/bin/python",
+        "scripts/integrar_freios_massa.py"
+      ],
+      "returncode": 0,
+      "log": "entregas/integrado_maxeon1560_cfd_modificado/logs_referencia_unica/integrar_freios_massa.log",
+      "preserved_previous_success": true
+    },
+    {
+      "command": [
+        "/tmp/tibira_review/review-venv/bin/python",
+        "scripts/desenvolver_despacho_i25.py"
+      ],
+      "returncode": 0,
+      "log": "entregas/integrado_maxeon1560_cfd_modificado/logs_referencia_unica/desenvolver_despacho_i25.log",
+      "preserved_previous_success": true
+    },
+    {
+      "command": [
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/tibira_review/STF_MotorHome/scripts/desenvolver_energia_sistemas.py"
+      ],
+      "returncode": 0,
+      "log": "entregas/integrado_maxeon1560_cfd_modificado/logs_referencia_unica/desenvolver_energia_sistemas.log"
+    },
+    {
+      "command": [
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/tibira_review/STF_MotorHome/scripts/fechar_i29_velocidade.py",
+        "--workers",
+        "4"
+      ],
+      "returncode": 0,
+      "log": "entregas/integrado_maxeon1560_cfd_modificado/logs_referencia_unica/fechar_i29_velocidade.log"
+    },
+    {
+      "command": [
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/tibira_review/STF_MotorHome/scripts/fechar_i29_velocidade.py",
+        "--figura"
+      ],
+      "returncode": 0,
+      "log": "entregas/integrado_maxeon1560_cfd_modificado/logs_referencia_unica/fechar_i29_velocidade.log"
+    },
+    {
+      "command": [
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/tibira_review/STF_MotorHome/scripts/sensibilizar_cenario_integrado.py"
+      ],
+      "returncode": 0,
+      "log": "entregas/integrado_maxeon1560_cfd_modificado/logs_referencia_unica/sensibilizar_cenario_integrado.log"
+    }
+  ],
+  "complete": true,
+  "finished_utc": "2026-11-30T16:54:49.939782+00:00"
+}

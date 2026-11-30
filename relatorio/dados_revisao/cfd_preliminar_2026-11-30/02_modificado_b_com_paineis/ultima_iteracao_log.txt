@@ -1,0 +1,44 @@
+Time = 8500
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00042151908, Final residual = 2.6297896e-06, No Iterations 4
+smoothSolver:  Solving for Uy, Initial residual = 0.0055319691, Final residual = 3.2361738e-05, No Iterations 4
+smoothSolver:  Solving for Uz, Initial residual = 0.0021242503, Final residual = 1.2696813e-05, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.003523827, Final residual = 1.5441277e-05, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.00053496782, Final residual = 2.99788e-06, No Iterations 3
+time step continuity errors : sum local = 1.7963022e-06, global = -2.9401275e-08, cumulative = -3.9119295e-06
+smoothSolver:  Solving for omega, Initial residual = 5.3265657e-05, Final residual = 1.4890007e-07, No Iterations 4
+smoothSolver:  Solving for k, Initial residual = 0.0010658053, Final residual = 4.7356447e-06, No Iterations 4
+ExecutionTime = 4679.67 s  ClockTime = 4885 s
+
+fieldMinMax fieldExtrema write:
+    min(mag(U)) = 0 in cell 27553 at location (-3.3046876 -0.69531262 2.6919999) on processor 0
+    max(mag(U)) = 42.785649 in cell 44913 at location (1.1178036 -0.88838654 2.1965691) on processor 1
+    min(k) = 0.00082836088 in cell 132587 at location (2.4233252 0.04696612 0.61926875) on processor 1
+    max(k) = 425.70391 in cell 150989 at location (1.3056103 1.0365841 1.3513705) on processor 1
+    min(nut) = 0 in cell 704978 at location (-1.3059072 0.0097234666 2.6919999) on processor 1
+    max(nut) = 0.39023752 in cell 738457 at location (-5.9374964 -0.68749993 1.5624999) on processor 0
+    min(omega) = 1.9276222 in cell 0 at location (-34.5 -9.5 0.5) on processor 0
+    max(omega) = 44392.228 in cell 150989 at location (1.3056103 1.0365841 1.3513705) on processor 1
+    min(p) = -1227.0185 in cell 206063 at location (1.1028142 0.90072628 2.1962541) on processor 1
+    max(p) = 274.12779 in cell 613562 at location (1.6310236 0.89859851 0.0050529402) on processor 1
+
+forceCoeffs forces1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.46911129	0.445161	0.023950296	0
+    Cd(f):	0.23655314	0.22450153	0.012051603	0
+    Cd(r):	0.23255816	0.22065946	0.011898692	0
+    Cl:	-0.25331699	-0.25549483	0.0021778438	0
+    Cl(f):	-0.15651894	-0.16416259	0.0076436443	0
+    Cl(r):	-0.096798044	-0.091332244	-0.0054658005	0
+    CmPitch:	-0.02986045	-0.036415172	0.0065547224	0
+    CmRoll:	0.0019974906	0.0019210351	7.6455465e-05	0
+    CmYaw:	-0.0021666547	-0.0021748995	8.244809e-06	0
+    Cs:	-0.0098678499	-0.009809406	-5.8443878e-05	0
+    Cs(f):	-0.0071005797	-0.0070796025	-2.097713e-05	0
+    Cs(r):	-0.0027672703	-0.0027298035	-3.7466748e-05	0
+
+    writing force and moment coefficient files.
+
+End
+
+Finalising parallel run

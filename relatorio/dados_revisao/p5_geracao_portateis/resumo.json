@@ -1,0 +1,75 @@
+{
+  "execution": {
+    "scenario": "maxeon1560_cfd_modificado_20261130",
+    "source_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
+    "output_directory": "entregas/integrado_maxeon1560_cfd_modificado",
+    "physical_validation": false,
+    "note": "Referência única do relatório adotada pelo usuário em30/11. Mesma conversão/massa/FV; Cd0.47023473324 eAref5.014946338723832m² da campanha modificada com painéis. Média iterativa preliminar não convergida. FaixaCd±10% é sensibilidade assumida, não intervalo estatístico ou GCI. InterfaceCC0.38kW continua hipótese separada.",
+    "resolved_sha256": "cd17ce731961be7b257cd3ee333dbd5fd8b32935eebd3a8f3dab2a2ad35bc0bf"
+  },
+  "dia": "2026-06-21",
+  "passo_min": 15,
+  "montagem_h": 0.5,
+  "recolhimento_h": 0.5,
+  "casos": {
+    "so_teto": {
+      "janela_conducao_h": null,
+      "teto_kwh": 5.939912190425816,
+      "portateis_kwh": 0.0,
+      "total_kwh": 5.939912190425816,
+      "portateis_tilt_deg": null,
+      "portateis_azimute_deg": null,
+      "horas_portateis_abertos": 0.0
+    },
+    "parado_dia_todo": {
+      "janela_conducao_h": [
+        0,
+        0
+      ],
+      "teto_kwh": 5.939912190425816,
+      "portateis_kwh": 8.546857028566691,
+      "total_kwh": 14.486769218992507,
+      "portateis_tilt_deg": 45,
+      "portateis_azimute_deg": 0,
+      "horas_portateis_abertos": 24.0
+    },
+    "conducao_08_16": {
+      "janela_conducao_h": [
+        8,
+        16
+      ],
+      "teto_kwh": 5.939912190425816,
+      "portateis_kwh": 0.2694555158290967,
+      "total_kwh": 6.209367706254913,
+      "portateis_tilt_deg": 45,
+      "portateis_azimute_deg": 0,
+      "horas_portateis_abertos": 15.0
+    },
+    "conducao_18_02": {
+      "janela_conducao_h": [
+        18,
+        2
+      ],
+      "teto_kwh": 5.939912190425816,
+      "portateis_kwh": 8.545980394871831,
+      "total_kwh": 14.485892585297647,
+      "portateis_tilt_deg": 45,
+      "portateis_azimute_deg": 0,
+      "horas_portateis_abertos": 15.0
+    }
+  },
+  "candidatos": 4,
+  "elevacao_solar_9h_deg": 24.730991565268795,
+  "melhor_inclinacao_teto": {
+    "inclinacao_deg": 20,
+    "azimute_face_deg": 0,
+    "teto_kwh_dia": 7.6516517533324215,
+    "ganho_vs_plano_kwh": 1.7117395629066054
+  },
+  "limites": [
+    "Fichas de fabricante/revenda; nenhum portátil ensaiado; coeficiente térmico do cenário quando a ficha não publica.",
+    "Guarda conferida por envelope (dobrado x 4 unidades) contra o espaço das bolsas atuais, não por modelo CAD de cada produto.",
+    "Tempo de montagem igual para todos (0,5 h + 0,5 h), hipótese do cenário.",
+    "Inclinação do teto: rolagem rígida do deck, sem sombreamento próprio nem mudança de arrasto."
+  ]
+}

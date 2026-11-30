@@ -1,0 +1,293 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _b8cf4d35-20260127 OPENFOAM=2412 patch=260127 version=2412
+Arch   : "LSB;label=32;scalar=64"
+Exec   : simpleFoam -case /tmp/tibira_review/cfd_posprocessamento/02_modificado_b_com_paineis -parallel -postProcess -time 8450,8500
+Date   : Nov 30 2026
+Time   : 13:44:43
+Host   : hipolito-Precision-5860-Tower
+PID    : 1752427
+I/O    : uncollated
+Case   : /tmp/tibira_review/cfd_posprocessamento/02_modificado_b_com_paineis
+nProcs : 2
+Hosts  :
+(
+    (hipolito-Precision-5860-Tower 2)
+)
+Pstream initialized with:
+    floatTransfer      : false
+    maxCommsSize       : 0
+    nProcsSimpleSum    : 0
+    nonBlockingExchange: 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 8450
+
+
+SIMPLE: convergence criteria
+    field p	 tolerance 1e-05
+    field U	 tolerance 1e-06
+    field "(k|omega)"	 tolerance 1e-06
+
+forceCoeffs corpo:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.1
+    Not including porosity effects
+    magUInf: 22.222222
+    lRef   : 5.998
+    Aref   : 5.0149463
+    rhoInf : 1.1
+    Selecting all coefficients
+    - Drag force: Cd
+    - Drag force front: Cd(f)
+    - Drag force rear: Cd(r)
+    - Lift force: Cl
+    - Lift force front: Cl(f)
+    - Lift force rear: Cl(r)
+    - Pitch moment: CmPitch
+    - Roll moment: CmRoll
+    - Yaw moment: CmYaw
+    - Side force: Cs
+    - Side force front: Cs(f)
+    - Side force rear: Cs(r)
+
+
+forceCoeffs total:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.1
+    Not including porosity effects
+    magUInf: 22.222222
+    lRef   : 5.998
+    Aref   : 5.0149463
+    rhoInf : 1.1
+    Selecting all coefficients
+    - Drag force: Cd
+    - Drag force front: Cd(f)
+    - Drag force rear: Cd(r)
+    - Lift force: Cl
+    - Lift force front: Cl(f)
+    - Lift force rear: Cl(r)
+    - Pitch moment: CmPitch
+    - Roll moment: CmRoll
+    - Yaw moment: CmYaw
+    - Side force: Cs
+    - Side force front: Cs(f)
+    - Side force rear: Cs(r)
+
+
+forceCoeffs paineis:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.1
+    Not including porosity effects
+    magUInf: 22.222222
+    lRef   : 5.998
+    Aref   : 5.0149463
+    rhoInf : 1.1
+    Selecting all coefficients
+    - Drag force: Cd
+    - Drag force front: Cd(f)
+    - Drag force rear: Cd(r)
+    - Lift force: Cl
+    - Lift force front: Cl(f)
+    - Lift force rear: Cl(r)
+    - Pitch moment: CmPitch
+    - Roll moment: CmRoll
+    - Yaw moment: CmYaw
+    - Side force: Cs
+    - Side force front: Cs(f)
+    - Side force rear: Cs(r)
+
+
+Time = 8450
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type RAS
+Selecting RAS turbulence model kOmegaSST
+Selecting patchDistMethod meshWave
+RAS
+{
+    RASModel        kOmegaSST;
+    turbulence      on;
+    printCoeffs     on;
+    alphaK1         0.85;
+    alphaK2         1;
+    alphaOmega1     0.5;
+    alphaOmega2     0.856;
+    gamma1          0.55555556;
+    gamma2          0.44;
+    beta1           0.075;
+    beta2           0.0828;
+    betaStar        0.09;
+    a1              0.31;
+    b1              1;
+    c1              10;
+    F3              false;
+    decayControl    false;
+    kInf            0;
+    omegaInf        0;
+}
+
+No MRF models present
+
+No finite volume options present
+forceCoeffs corpo write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.44487738	0.42852026	0.016357115	0
+    Cd(f):	0.22207564	0.21385128	0.0082243574	0
+    Cd(r):	0.22280174	0.21466899	0.0081327578	0
+    Cl:	-0.23328594	-0.23537679	0.0020908541	0
+    Cl(f):	-0.18824408	-0.19251773	0.004273653	0
+    Cl(r):	-0.04504186	-0.042859061	-0.002182799	0
+    CmPitch:	-0.07160111	-0.074829336	0.003228226	0
+    CmRoll:	-0.00036305373	-0.0004088535	4.5799772e-05	0
+    CmYaw:	-0.0016543669	-0.0016229548	-3.1412161e-05	0
+    Cs:	-0.010593291	-0.010571657	-2.1634241e-05	0
+    Cs(f):	-0.0069510127	-0.0069087834	-4.2229281e-05	0
+    Cs(r):	-0.0036422788	-0.0036628738	2.059504e-05	0
+
+    writing force and moment coefficient files.
+
+forceCoeffs total write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.46900843	0.44533811	0.023670313	0
+    Cd(f):	0.23535011	0.2234282	0.01192191	0
+    Cd(r):	0.23365831	0.22190991	0.011748403	0
+    Cl:	-0.24893732	-0.25100698	0.0020696614	0
+    Cl(f):	-0.15545315	-0.16297255	0.0075194004	0
+    Cl(r):	-0.093484165	-0.088034426	-0.005449739	0
+    CmPitch:	-0.030984493	-0.037469063	0.0064845697	0
+    CmRoll:	0.00084590083	0.00075914733	8.6753504e-05	0
+    CmYaw:	-0.0018381546	-0.0017759474	-6.2207203e-05	0
+    Cs:	-0.010629214	-0.010516914	-0.00011229964	0
+    Cs(f):	-0.0071527615	-0.0070344045	-0.00011835702	0
+    Cs(r):	-0.0034764523	-0.0034825097	6.0573821e-06	0
+
+    writing force and moment coefficient files.
+
+forceCoeffs paineis write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.024131047	0.016817849	0.0073131977	0
+    Cd(f):	0.013274478	0.0095769255	0.0036975526	0
+    Cd(r):	0.010856569	0.0072409238	0.0036156451	0
+    Cl:	-0.015651378	-0.015630185	-2.1192681e-05	0
+    Cl(f):	0.032790927	0.02954518	0.0032457473	0
+    Cl(r):	-0.048442305	-0.045175365	-0.00326694	0
+    CmPitch:	0.040616616	0.037360273	0.0032563437	0
+    CmRoll:	0.0012089546	0.0011680008	4.0953732e-05	0
+    CmYaw:	-0.00018378768	-0.00015299264	-3.0795042e-05	0
+    Cs:	-3.5922355e-05	5.4743046e-05	-9.06654e-05	0
+    Cs(f):	-0.00020174886	-0.00012562112	-7.6127742e-05	0
+    Cs(r):	0.00016582651	0.00018036417	-1.4537658e-05	0
+
+    writing force and moment coefficient files.
+
+
+Time = 8500
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type RAS
+Selecting RAS turbulence model kOmegaSST
+RAS
+{
+    RASModel        kOmegaSST;
+    turbulence      on;
+    printCoeffs     on;
+    alphaK1         0.85;
+    alphaK2         1;
+    alphaOmega1     0.5;
+    alphaOmega2     0.856;
+    gamma1          0.55555556;
+    gamma2          0.44;
+    beta1           0.075;
+    beta2           0.0828;
+    betaStar        0.09;
+    a1              0.31;
+    b1              1;
+    c1              10;
+    F3              false;
+    decayControl    false;
+    kInf            0;
+    omegaInf        0;
+}
+
+No MRF models present
+
+No finite volume options present
+forceCoeffs corpo write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.44463399	0.42804771	0.016586282	0
+    Cd(f):	0.2237021	0.21538203	0.0083200672	0
+    Cd(r):	0.22093189	0.21266567	0.0082662148	0
+    Cl:	-0.23790273	-0.24009961	0.0021968826	0
+    Cl(f):	-0.19098581	-0.19535998	0.0043741751	0
+    Cl(r):	-0.04691692	-0.044739628	-0.0021772926	0
+    CmPitch:	-0.072034443	-0.075310177	0.0032757338	0
+    CmRoll:	0.0013851068	0.0013581806	2.6926184e-05	0
+    CmYaw:	-0.0019272541	-0.001972651	4.539694e-05	0
+    Cs:	-0.0095330609	-0.0095842996	5.1238771e-05	0
+    Cs(f):	-0.0066937845	-0.0067648008	7.1016326e-05	0
+    Cs(r):	-0.0028392764	-0.0028194988	-1.9777555e-05	0
+
+    writing force and moment coefficient files.
+
+forceCoeffs total write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.46911129	0.445161	0.023950296	0
+    Cd(f):	0.23655314	0.22450153	0.012051603	0
+    Cd(r):	0.23255816	0.22065946	0.011898692	0
+    Cl:	-0.25331699	-0.25549483	0.0021778438	0
+    Cl(f):	-0.15651894	-0.16416259	0.0076436443	0
+    Cl(r):	-0.096798044	-0.091332244	-0.0054658005	0
+    CmPitch:	-0.02986045	-0.036415172	0.0065547224	0
+    CmRoll:	0.0019974906	0.0019210351	7.6455465e-05	0
+    CmYaw:	-0.0021666547	-0.0021748995	8.244809e-06	0
+    Cs:	-0.0098678499	-0.009809406	-5.8443878e-05	0
+    Cs(f):	-0.0071005797	-0.0070796025	-2.097713e-05	0
+    Cs(r):	-0.0027672703	-0.0027298035	-3.7466748e-05	0
+
+    writing force and moment coefficient files.
+
+forceCoeffs paineis write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.024477305	0.017113291	0.0073640135	0
+    Cd(f):	0.012851036	0.0091195001	0.003731536	0
+    Cd(r):	0.011626269	0.0079937911	0.0036324775	0
+    Cl:	-0.015414262	-0.015395223	-1.9038791e-05	0
+    Cl(f):	0.034466863	0.031197393	0.0032694692	0
+    Cl(r):	-0.049881124	-0.046592616	-0.003288508	0
+    CmPitch:	0.042173993	0.038895005	0.0032789886	0
+    CmRoll:	0.00061238375	0.00056285447	4.952928e-05	0
+    CmYaw:	-0.00023940063	-0.0002022485	-3.7152131e-05	0
+    Cs:	-0.00033478904	-0.00022510639	-0.00010968265	0
+    Cs(f):	-0.00040679515	-0.0003148017	-9.1993455e-05	0
+    Cs(r):	7.2006113e-05	8.9695307e-05	-1.7689193e-05	0
+
+    writing force and moment coefficient files.
+
+
+End
+
+Finalising parallel run

@@ -1,0 +1,276 @@
+\FloatBarrier\clearpage
+\section{Viagem de Belém a Chuí: estratégia para 7000 km}
+\label{item:29}\label{sec:viagem}
+\subsection{Percurso e condições do problema}
+O item 29 pede o menor tempo para percorrer 7000 km pelo litoral brasileiro,
+partindo de Belém e chegando a Chuí, com apenas a carga inicial das baterias,
+geração solar e no máximo oito horas diárias de condução. O objetivo é minimizar
+o tempo de calendário, incluindo as paradas para captar energia; não basta
+dividir a distância pela velocidade de cruzeiro.
+
+A resposta principal conserva o dia claro prescrito de 21 de junho em São Carlos,
+repetido a cada dia, pista plana, 25 °C e vento nulo. Em seguida, testa-se a
+mesma arquitetura com posição, calendário e radiação variáveis. Essa comparação
+geográfica complementa a resposta do enunciado e não muda os contornos dos
+outros itens.
+
+O percurso rodoviário adotado liga Belém, São Luís, Parnaíba, Fortaleza, Natal,
+João Pessoa, Recife, Maceió, Aracaju, Salvador, Ilhéus, Porto Seguro, Vitória,
+Rio de Janeiro, Paraty, Ubatuba, Santos, Florianópolis, Porto Alegre, Rio Grande
+e Chuí. O roteamento OSRM sobre OpenStreetMap \cite{osrm,osm} resulta em 7511,3 km, e não
+exatamente 7000 km. Por isso são mantidos dois eventos: o marco de 7000 km,
+que responde à distância numérica do enunciado, e a chegada efetiva a Chuí,
+511,3 km depois. As coordenadas e os comprimentos não foram reescalados.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.64\linewidth]{rota_belem_chui.png}
+\caption{Percurso adotado, amostrado a cada 5 km a partir do traçado OSRM.
+Dados © OpenStreetMap contributors, ODbL: \url{https://www.openstreetmap.org/copyright}.
+O marco de 7000 km fica antes de Chuí; o mapa identifica o caminho, sem impor
+seus desníveis ou limites de via ao modelo plano de referência.}
+\label{fig:rota7000}
+\end{figure}
+
+\subsection{Balanço e política de operação}
+Os bancos começam cheios: 98 kWh úteis na tração e 14,4 kWh nominais nos serviços.
+As reservas de 10\% e 20\%, respectivamente, são hipóteses de operação do projeto;
+o limite de 30\% ao final do dia pertence ao item 27 e não foi transplantado
+para esta missão. A habitação permanece atendida durante as paradas, com
+consumo médio de 7,2288 kWh/dia na fronteira do banco. Não há recarga externa
+nem retirada de energia da habitação para criar autonomia adicional na tração.
+
+Em cada intervalo, a energia solar atende prioritariamente os serviços e a
+reposição de seu banco até 100\%. O excedente pode recarregar a tração somente
+parado, com rendimento CC de 90\% e potência mínima de saída de 0,38 kW.
+Esse piso representa a interface idealizada já discutida na especificação;
+não é característica comprovada de um carregador CCS2 comercial. Os painéis
+portáteis ficam recolhidos em movimento, com meia hora para montagem e meia
+hora para recolhimento. O teto pode gerar para os serviços durante o movimento,
+mas não há recarga solar da tração enquanto se dirige.
+
+Com $u_k$ representando a fração do intervalo em movimento ($0\le u_k\le1$),
+os estados são a distância acumulada
+$x_k$ e as energias armazenadas $E_{t,k}$ e $E_{s,k}$:
+\begin{align}
+ x_{k+1}&=x_k+v_k u_k\Delta t,\\
+ E_{t,k+1}&=E_{t,k}+E_{CC,k}-e(v_k)\Delta x_k,\\
+ E_{s,k+1}&=E_{s,k}+E_{FV\to s,k}-E_{hab,k}.
+\end{align}
+$E_{CC}$ e $E_{FV\to s}$ já são energias entregues aos respectivos bancos,
+após as conversões. O consumo específico $e(v)$ vem do item 26 e inclui os
+700 W auxiliares de tração durante o movimento. As restrições são
+\[
+ 9{,}8\le E_t\le98\ \mathrm{kWh},\qquad
+ 2{,}88\le E_s\le14{,}4\ \mathrm{kWh},\qquad
+ \sum_{k\in\text{dia}}u_k\Delta t\le8\ \mathrm{h}.
+\]
+A condução é reduzida ou interrompida ao atingir a reserva; uma demanda
+habitável não atendida torna a política inviável. O tempo final é o primeiro
+instante em que $x\ge7000$ km. O fluxograma da Figura~\ref{fig:fluxo_viagem}
+mostra a atualização desses estados.
+
+\subsection{Busca da velocidade e do horário}
+A busca varia a velocidade durante o movimento e o início de uma janela diária
+de até oito horas. Na etapa ampla foram avaliadas velocidades de 12 a 40 km/h,
+a cada 1 km/h, e partidas de 0 a 23h30, a cada meia hora, para duas combinações
+de reservas: 2784 casos com integração de cinco minutos. O refino considera
+$\pm1$ km/h a cada 0,1 km/h e $\pm45$ min a cada 15 min em torno dos líderes,
+com 294 casos e integração de um minuto. A orientação dos portáteis também é
+selecionada entre as alternativas do modelo solar; a solução escolhida usa 45°
+de inclinação, voltada ao norte.
+
+Entre as políticas avaliadas, a melhor combinação é \textbf{\MissaoV\ km/h em movimento,
+janela 18--02h e prazo de \MissaoDias\ dias}, para reservas 10/20\%.
+Com reservas 20/30\%, obtêm-se \MissaoVConservadora\ km/h e \MissaoDiasConservadora\ dias.
+O refino muda em aproximadamente \MissaoRefinoDelta\ dia o líder nominal; isso verifica a
+resolução dessa busca, sem provar um ótimo global entre todas as possíveis
+agendas e velocidades variáveis. Nesta formulação, ``velocidade ótima'' significa
+o menor tempo encontrado na família de políticas declarada.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{i29_busca_velocidade.png}
+\caption{Comparação de prazos calculados na janela 18--02h. O refino identifica
+\MissaoV\ km/h; os pontos são resultados do simulador, não uma curva ajustada a um
+prazo desejado.}
+\label{fig:busca7000}
+\end{figure}
+
+O compromisso físico pode ser conferido pelo consumo em pista plana:
+\[
+ e(v)=\frac{C_rmg+\tfrac12\rho C_dA v^2}{\eta}\,
+       \frac{1000}{3{,}6\times10^6}
+       +\frac{P_{aux}}{v_{\mathrm{km/h}}},
+\]
+com $v$ em m/s na primeira parcela, $P_{aux}$ em kW e $e$ em kWh/km.
+O mínimo analítico fica próximo de \MissaoVanalitica\ km/h. Velocidades menores
+prolongam o consumo dos auxiliares por quilômetro; velocidades maiores aumentam
+as perdas aerodinâmicas. O horário de partida ainda precisa ser verificado,
+pois dirigir durante o sol reduz o uso dos portáteis. O valor analítico orienta
+a busca, mas sozinho não fornece o menor tempo da missão.
+
+\subsection{Quanto uma redução de arrasto altera o prazo}
+Para medir o benefício possível da aerodinâmica, repetiu-se a missão alterando
+somente $C_dA$. A referência histórica de aproximadamente 3,017 m² foi comparada
+ao valor de 2,358 m² da CFD com painéis agora adotada como referência nominal. Isso representa uma redução de
+\ArrastoNovoReducao\% do produto, mas o resultado CFD continua preliminar e não
+convergido. Massa, geração, serviços, conversões, reservas e janela de condução
+foram mantidos, de modo que a comparação isola o efeito da resistência.
+
+Também foram testadas metas de 10 e 20\% abaixo desse novo $C_dA$, sem afirmar
+que uma geometria já as alcança. Para cada hipótese, velocidades próximas ao
+mínimo analítico foram comparadas a cada 0,1 km/h, com integração de um minuto
+e partida fixa às 18h. A tabela apresenta o melhor prazo dessa busca local e,
+separadamente, os prazos a 40 e 80 km/h.
+\input{tabela_sensibilidade_arrasto}
+
+Com o $C_dA$ preliminar, o menor prazo local é \ArrastoNovoPrazo\ dias a
+\ArrastoNovoV\ km/h, ganho de aproximadamente \ArrastoNovoGanhoDias\ dias
+em relação aos 214,8 dias da configuração histórica arquivada. Mesmo a meta adicional de 20\% resulta em
+\ArrastoMetaVintePrazo\ dias, a \ArrastoMetaVinteV\ km/h.
+A 20,5 km/h, a base histórica tinha cerca de 54 N de arrasto e 476 N de
+rolamento: a parcela aerodinâmica é aproximadamente 10\% da resistência total,
+antes de incluir os auxiliares. Por isso, reduzir o arrasto ajuda, mas tem
+efeito limitado no regime de baixo consumo que determina o menor calendário.
+A diferença cresce nas velocidades mais altas, como mostra a tabela.
+
+O estudo indica examinar o perfil elevado da cabine adaptada e as transições
+entre teto, suportes e painéis como candidatos de projeto. Não se presume a
+economia de uma alteração ainda não calculada. Retirar os painéis também
+retiraria sua geração e exigiria outra comparação energética; não equivaleria
+a manter o FV e usar o coeficiente do veículo sem painéis. A nova CFD já substitui o arrasto nominal nos cálculos. As metas adicionais
+não representam alterações comprovadas na carroceria nem autonomia real: identificam a ordem de grandeza do benefício a perseguir.
+
+\subsection{Como a viagem transcorre e por que dura meses}
+A janela 18--02h é uma oportunidade de condução, não uma obrigação de rodar oito
+horas todas as noites. A velocidade ao longo do dia é \MissaoV\ km/h quando há
+energia e a janela está aberta; no restante do tempo é zero. Durante o movimento,
+o modelo fornece cerca de \MissaoMotor\ kW no eixo do motor e \MissaoBat\ kW
+retirados da bateria, já incluindo os auxiliares. Partir ao fim da tarde permite
+deixar os portáteis abertos durante praticamente todo o período de sol.
+
+O relógio começa à meia-noite do primeiro dia e a primeira partida ocorre às
+18h; o intervalo 00--02h anterior não é contado como condução de uma noite que
+ainda não começou. A tração chega pela primeira vez à reserva após \MissaoPrimeiraReservaDias\ dias,
+com \MissaoPrimeiraReservaKm\ km acumulados. Esse trecho combina a carga inicial com cerca de
+\MissaoPrimeiraSolar\ kWh solares já recebidos: os 88,2 kWh iniciais acima da reserva,
+isoladamente, sustentariam aproximadamente \MissaoBateriaSomenteKm\ km nessa velocidade.
+
+Depois da descarga inicial, o ritmo fica limitado à energia reposta a cada dia:
+cerca de \MissaoRegimeKm\ km em \MissaoRegimeHoras\ h de condução. Assim, os 7000 km somam
+\MissaoVolante\ h ao volante, mas o calendário inclui aproximadamente
+\MissaoEspera\ dias equivalentes parado. A média da missão é
+\MissaoMediaKm\ km/dia e \MissaoMediaVolante\ h de condução/dia.
+O limite de oito horas é respeitado; a disponibilidade energética, e não esse
+limite, determina a maior parte do prazo.
+\IbComparacao
+A comparação com 40 e 80 km/h conserva os demais parâmetros. Nessas velocidades
+o veículo passa menos horas ao volante, mas espera mais dias pela energia
+consumida por quilômetro, elevando os prazos para aproximadamente \MissaoQuarentaDias\ e
+\MissaoOitentaDias\ dias. Não se deve interpretar uma velocidade maior como uma chegada
+mais rápida quando a única reposição admitida é a solar.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{i29_missao.png}
+\caption{Missão de referência: distância e SOC da tração ao longo dos dias,
+e perfil diário de geração e velocidade. As paradas se prolongam quando a
+tração atinge a reserva, mesmo dentro da janela permitida.}
+\label{fig:viagem_lider}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Memorial do balanço de energia da missão nominal até 7000 km.}
+\label{tab:balanco7000}
+\begin{tabularx}{\linewidth}{Xr}\toprule
+Termo na fronteira dos bancos e conversores & Energia [kWh] \\
+\midrule
+Armazenamento inicial (98 + 14,4) & 112,40 \\
+Geração FV recebida & \MissaoPV \\
+Consumo da tração & \MissaoUsoTracao \\
+Consumo dos serviços & \MissaoUsoServicos \\
+Perdas de conversão & \MissaoPerdas \\
+Energia não aproveitada por limites e cortes & \MissaoCortes \\
+Armazenamento final dos dois bancos & \MissaoEnergiaFinal \\
+\bottomrule\end{tabularx}
+\end{table}
+Ao longo da viagem, \MissaoSolarTracao\ kWh solares são entregues à tração e
+\MissaoSolarServicos\ kWh aos serviços; esses valores são destinações da
+geração, não entradas adicionais na tabela. A soma das energias iniciais e da
+geração iguala consumos, perdas, cortes e armazenamento final, com resíduo
+inferior a $10^{-7}$ kWh antes do arredondamento. Esse fechamento verifica a
+contabilidade energética e não elimina as hipóteses dos componentes.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{revisao_missao_balanco.png}
+\caption{Energia e tempo na missão nominal de 7000 km. As duas barras
+superiores fecham o mesmo balanço da Tabela~\ref{tab:balanco7000}; serviços e
+tração consomem parcelas comparáveis. A barra inferior soma todas as horas
+em movimento e parado, expressas em dias equivalentes, sem representar uma
+sequência contínua de condução seguida por uma única parada.}
+\label{fig:missao_balanco}\end{figure}
+
+Foram comparadas também seis políticas com condução diurna a 40/80 km/h e
+zero, um ou dois dias parados para acumular energia, mantendo janela 08--16h,
+reservas 10/20\% e serviços. Nos dias de pausa, os portáteis ficam abertos o
+dia inteiro; nos dias de condução, mantém-se a agenda fixa de montagem.
+\input{tabela_acumulacao}
+Rodar diariamente de dia leva o banco de serviços à reserva em 7,2 dias.
+As pausas recuperam a captação, mas alongam a missão; a condução noturna
+aproveita melhor o período solar nas condições comparadas.
+
+\subsection{Viagem com posição, data e radiação variáveis}
+Para examinar quanto a repetição de São Carlos influencia a resposta,
+reconstitui-se o percurso de 7511,3 km começando em 21/06/2025. A data permite
+usar radiação histórica arquivada; não é previsão de uma expedição futura.
+Interpolam-se as potências solares entre 14 nós geográficos do percurso,
+conforme a posição atingida em cada intervalo de cinco minutos. Comparam-se
+céu limpo calculado pelo pvlib e irradiâncias GHI/DNI/DHI horárias ERA5 via
+Open-Meteo, até 26/10/2026 \cite{openmeteo,pvlibref}.
+
+As médias horárias são associadas à hora precedente; passos de cinco minutos
+não significam resolução de nuvens nessa escala. Permanecem pista plana,
+25 °C, vento nulo, orientação dos portáteis, janela 18--02h e reservas 10/20\%.
+Essa comparação isola a radiação e não acrescenta relevo, tráfego, limites
+locais de velocidade ou disponibilidade real de estacionamento. Um único
+período histórico também não representa todos os anos possíveis.
+
+As velocidades de \MissaoV, 40 e 80 km/h são comparadas com a mesma política.
+A lavanderia pode ser distribuída na carga média ou concentrada entre 12--15h
+do sétimo dia, mantendo a mesma energia semanal. A tabela usa o ciclo semanal,
+para não ocultar seu efeito no SOC dentro de uma média diária.
+\input{tabela_viagem_geografica}
+
+Com céu limpo variável, a política de \MissaoV\ km/h alcança o marco de 7000 km em
+\GeoClearDias\ dias e Chuí em \GeoClearChui\ dias. O ganho em relação aos
+\MissaoDias\ dias vem da posição e do calendário solar variáveis, não de uma nova
+bateria ou de energia externa. Sob ERA5, a mesma política é interrompida
+em \GeoEraDias\ dias, após \GeoEraKm\ km, por insuficiência dos serviços;
+com lavanderia rateada, são \GeoEraMediaDias\ dias e \GeoEraMediaKm\ km.
+Esses são eventos de falha, não prazos de chegada. O despacho para na primeira
+demanda não atendida e não continua com SOC negativo ou exclusão silenciosa
+da carga habitável.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{revisao_viagem_geografica.png}
+\caption{Mesma política de \MissaoV\ km/h e ciclo semanal: distância e menor SOC
+horário de cada dia, com céu limpo variável e radiação histórica. A curva
+interrompida não representa uma chegada a Chuí.}
+\label{fig:viagem_geo}
+\end{figure}
+
+O ciclo semanal é uma sensibilidade de energia; a compatibilidade elétrica e
+a parada sanitária da lavanderia são examinadas nas respectivas especificações.
+Reservas e limite de oito horas diárias foram conferidos no executor, e o
+resíduo global dos casos geográficos fica abaixo de $10^{-7}$ kWh.
+Os 18 W em vazio do inversor já estão incluídos no consumo. Como comparação
+controlada, acrescentar 25/50 W contínuos aos serviços eleva o prazo do dia
+repetido de \MissaoDias\ para \MissaoExtraVinteCinco/\MissaoExtraCinquenta\ dias, mostrando a importância das cargas
+permanentes em uma missão de meses.
+
+\subsection{Resposta do item 29}
+No modelo prescrito, a estratégia selecionada é \textbf{\MissaoV\ km/h quando em
+movimento, com condução permitida entre 18--02h, completando 7000 km em
+\MissaoDias\ dias}. O prazo inclui espera por geração, e a política respeita o máximo
+de oito horas ao volante por dia. A rota geográfica adotada totaliza
+\textbf{7511,3 km até Chuí}; sob céu limpo variável, a mesma política chega
+em \GeoClearChui\ dias. A radiação histórica mostra que essa agenda com a
+carga habitável assumida não completa a missão sem outra gestão.
+Portanto, a resposta é uma otimização numérica declarada e uma análise de
+sensibilidade da viagem, não uma promessa de autossuficiência em qualquer clima
+nem prova de ótimo global. O atendimento depende da interface solar de tração
+idealizada; sem ela, a bateria inicial não sustenta os 7000 km.

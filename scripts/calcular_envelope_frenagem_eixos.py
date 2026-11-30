@@ -17,8 +17,14 @@ import matplotlib.pyplot as plt
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUT = ROOT / "entregas/integrado_maxeon1560/integracao/massa_cg_eixos_sensibilidade.csv"
-OUT = ROOT / "entregas/integrado_maxeon1560/integracao/envelope_frenagem_eixos"
+import os
+import sys
+sys.path.insert(0,str(ROOT/"src"))
+import yaml
+os.environ.setdefault("MOTORHOME_SCENARIO", "maxeon1560_independente")
+INTEGRATED = ROOT / yaml.safe_load((ROOT/"config/parametros_globais.yaml").read_text())["development"]["integrated_scenarios"][os.environ["MOTORHOME_SCENARIO"]]["output_directory"]
+INPUT = INTEGRATED / "integracao/massa_cg_eixos_sensibilidade.csv"
+OUT = INTEGRATED / "integracao/envelope_frenagem_eixos"
 G = 9.80665
 DECEL_G = (0.0, 0.1, 0.2, 0.3, 0.4, 0.5)
 # UK MY25.5 L3 comparator; not established for the studied Slovakia MY25 van.

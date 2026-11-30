@@ -54,8 +54,12 @@ def main():
         hydraulic.append({'component_factor':factor,'flow_l_min':r['flow_l_min'],'pressure_pa':r['pump_pressure_pa'],'component_pressure_pa':r['system']['componentes_pa']})
     base=ponto_operacao(c,curve[:,0]/3.6e6,curve[:,1]*1000,curve[:,2],12)
     ch=base['mass_flow_kg_s']*a['cp_j_kgk'];cc=a['air_mass_flow_kg_s']*a['air_cp_j_kgk'];load=205000*(1/.9-1)+base['electric_power_w']
-    def inlet(ua):return 25+load/(efetividade_integral(ua/min(ch,cc),min(ch,cc)/max(ch,cc))*min(ch,cc))
-    needed=brentq(lambda ua:inlet(ua)-65,100,5000)
+    def cold_inverter_inlet(ua, heat=load):
+        # Ordem de referência: radiador -> inversor -> motor -> radiador.
+        # A meta de entrada no inversor se aplica à SAÍDA fria do radiador.
+        hot=25+heat/(efetividade_integral(ua/min(ch,cc),min(ch,cc)/max(ch,cc))*min(ch,cc))
+        return hot-heat/ch
+    needed=brentq(lambda ua:cold_inverter_inlet(ua)-65,100,5000)
     b=yaml.safe_load((ROOT/'config/bateria_termica_proposta.yaml').read_text());base_b=b['assumed']|b['official'];cases=[]
     for start in [25,35]:
         case=base_b|{'battery_mass_kg':500,'resistance_ref_ohm':.12,'pack_entropy_v_k':.02,'battery_coolant_ua_w_k':125,'cooler_ambient_ua_w_k':250,'initial_battery_k':start+273.15,'initial_coolant_k':start+273.15}
@@ -63,8 +67,9 @@ def main():
     reducer_loss=205000*(1-.97)
     combined_load=load+reducer_loss
     eff=efetividade_integral(a['radiator_ua_w_k']/min(ch,cc),min(ch,cc)/max(ch,cc))
-    extra={'reducer_loss_w':reducer_loss,'total_heat_w':combined_load,'inlet_at_ua1000_c':25+combined_load/(eff*min(ch,cc)),'ua_for_65c_w_k':brentq(lambda ua:25+combined_load/(efetividade_integral(ua/min(ch,cc),min(ch,cc)/max(ch,cc))*min(ch,cc))-65,100,10000)}
-    sweep_path=ROOT/'entregas/integrado_maxeon1560/mecanica_termica/I34_sensibilidades.csv'
+    extra={'reducer_loss_w':reducer_loss,'total_heat_w':combined_load,'radiator_hot_inlet_c':25+combined_load/(eff*min(ch,cc)),'inverter_cold_inlet_c':cold_inverter_inlet(1000,combined_load),'ua_for_65c_w_k':brentq(lambda ua:cold_inverter_inlet(ua,combined_load)-65,100,10000)}
+    from referencia_atual import E
+    sweep_path=E/'mecanica_termica/I34_sensibilidades.csv'
     sweep=pd.read_csv(sweep_path)
     fixed=sweep[(sweep.pack_mass_assumed_kg==500)&(sweep.battery_coolant_ua_w_k==125)&(sweep.cooler_ambient_ua_w_k==250)]
     fig,axes=plt.subplots(1,2,figsize=(8,3.2),layout='constrained')
@@ -86,12 +91,12 @@ def main():
     ua_grid=np.linspace(700,2200,100)
     for eta,color in [(.95,'#2b8a3e'),(.90,'#1f5fbf'),(.85,'#e8590c')]:
         heat=205000*(1/eta-1)+base['electric_power_w']
-        temperature=[25+heat/(efetividade_integral(ua/min(ch,cc),min(ch,cc)/max(ch,cc))*min(ch,cc)) for ua in ua_grid]
+        temperature=[cold_inverter_inlet(ua,heat) for ua in ua_grid]
         axes[1].plot(ua_grid,temperature,color=color,label=f'η combinado {eta:.0%}')
     axes[1].axhline(65,color='k',ls='--',lw=1,label='meta 65 °C (hipótese)')
-    axes[1].set(xlabel='UA do radiador [W/K]',ylabel='Entrada do fluido [°C]');axes[1].legend(fontsize=8)
+    axes[1].set(xlabel='UA do radiador [W/K]',ylabel='Saída fria do radiador / entrada do inversor [°C]');axes[1].legend(fontsize=8)
     fig.savefig(ROOT/'relatorio/figuras/comparacao_arrefecimento.png',dpi=170);plt.close(fig)
-    files=['config/parametros_globais.yaml','config/cabos_tracao_proposta.yaml','config/hidraulica_proposta.yaml','config/bateria_termica_proposta.yaml','relatorio/gerar_complementos_termicos.py','entregas/integrado_maxeon1560/mecanica_termica/I34_sensibilidades.csv']
+    files=['config/parametros_globais.yaml','config/cabos_tracao_proposta.yaml','config/hidraulica_proposta.yaml','config/bateria_termica_proposta.yaml','relatorio/gerar_complementos_termicos.py',str(sweep_path.relative_to(ROOT))]
     result={'script':'relatorio/gerar_complementos_termicos.py','cable_fields':campos,'shared_loop_including_reducer_sensitivity':extra,'hydraulic_sensitivity':hydraulic,'ua_for_65c_w_k':needed,'battery_extreme_cases':cases,'npsh_assumptions':{'atmospheric_pa':91500,'vapor_pa':55000,'suction_loss_pa':10000,'density_kg_m3':1050},'npsha_unpressurized_m':(91500-55000-10000)/(1050*9.80665),'npsha_100kpa_gauge_m':(191500-55000-10000)/(1050*9.80665),'ventilation_48v_m3_h':(4000/.9-4000)/(1.10*1006*10)*3600,'physical_validation':False,'inputs_sha256':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in files}}
     (out/'resumo.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(result,ensure_ascii=False,indent=2))

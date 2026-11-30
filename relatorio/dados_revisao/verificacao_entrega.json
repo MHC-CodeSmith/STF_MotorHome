@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-30",
+  "base_commit": "371dfe22a54ca0fcb125492a68b55a4263ae77e3",
+  "pdfs": {
+    "Aurora_Solar_Revisado.pdf": {
+      "pages": 49,
+      "bytes": 6543699,
+      "sha256": "7dd745987aaee69b0631d12d5af31fef149ed4762bcccfad0ad3c9b9de61ea49"
+    },
+    "Aurora_Solar_Revisado_Destaques_Amarelos.pdf": {
+      "pages": 49,
+      "bytes": 7883186,
+      "sha256": "37543e3c328b30a6a1fa05aea1decd9a1c831e33770cac09275ed70b46b1e641"
+    },
+    "Aurora_Solar_Antes_e_Depois.pdf": {
+      "pages": 3,
+      "bytes": 33880,
+      "sha256": "5a1939ae7b94b14334513e2d268348b3ded0359a99e11943c24ebd0972eaf3a3"
+    }
+  },
+  "annotations": 677,
+  "items": 35,
+  "tests_passed": 305,
+  "test_warnings": 8,
+  "latex_unresolved_references": 0,
+  "latex_overfull_hbox": 0,
+  "all_pages_contact_sheet_reviewed": true,
+  "new_cfd_run": false,
+  "physical_component_tests": false,
+  "published_to_github": false,
+  "configuration_sha256": "047c725c8f26f5dbf4c824aaffeb92d09272f12a4e5e181e5e059c5eb3a4396b",
+  "max_trip_energy_residual_kwh": 6.415120878955349e-09
+}

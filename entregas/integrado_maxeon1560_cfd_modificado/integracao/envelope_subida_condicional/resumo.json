@@ -1,0 +1,246 @@
+{
+  "scenario": "maxeon1560_cfd_modificado_20261130",
+  "source_config_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
+  "resolved_config_sha256": "cd17ce731961be7b257cd3ee333dbd5fd8b32935eebd3a8f3dab2a2ad35bc0bf",
+  "source_mass_cg_cases": 162,
+  "cases": 65610,
+  "speeds_kmh": [
+    20,
+    40,
+    60,
+    80,
+    90
+  ],
+  "mu_sensitivities": [
+    0.3,
+    0.5,
+    0.7
+  ],
+  "headwind_m_s": [
+    -10.0,
+    0.0,
+    10.0
+  ],
+  "crr_sensitivities": [
+    0.008,
+    0.012,
+    0.016
+  ],
+  "drivetrain_efficiency_sensitivities": [
+    0.85,
+    0.9,
+    0.95
+  ],
+  "cd_central_assumed": 0.47023473324,
+  "rho_central_assumed_kg_m3": 1.1,
+  "peak_power_kw_used_as_ceiling": 205,
+  "method": "steady longitudinal equilibrium; max grade by bisection; usable wheel force=min(eta*published peak power/v, mu*static front axle normal load on grade)",
+  "maximum_grade_represents_continuous_oem_performance": false,
+  "global_optimum_claimed": false,
+  "physical_validation": false,
+  "grouped_by_speed_mu": [
+    {
+      "speed_kmh": 20,
+      "mu_assumed": 0.3,
+      "grade_percent_in_model_range": [
+        9.849648625701372,
+        15.230281408977037
+      ],
+      "grade_percent_in_model_median": 12.645554539386367,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 0.0,
+      "max_abs_force_residual_n": 4.547473508864641e-12
+    },
+    {
+      "speed_kmh": 20,
+      "mu_assumed": 0.5,
+      "grade_percent_in_model_range": [
+        17.05813245618404,
+        24.876294326994802
+      ],
+      "grade_percent_in_model_median": 21.070519170829783,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 0.0,
+      "max_abs_force_residual_n": 5.4569682106375694e-12
+    },
+    {
+      "speed_kmh": 20,
+      "mu_assumed": 0.7,
+      "grade_percent_in_model_range": [
+        23.633111211883374,
+        33.82608201261142
+      ],
+      "grade_percent_in_model_median": 28.807644050657988,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 0.0,
+      "max_abs_force_residual_n": 7.275957614183426e-12
+    },
+    {
+      "speed_kmh": 40,
+      "mu_assumed": 0.3,
+      "grade_percent_in_model_range": [
+        9.247359480381826,
+        15.16212453270261
+      ],
+      "grade_percent_in_model_median": 12.342666236281357,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 0.0,
+      "max_abs_force_residual_n": 3.637978807091713e-12
+    },
+    {
+      "speed_kmh": 40,
+      "mu_assumed": 0.5,
+      "grade_percent_in_model_range": [
+        16.4784045236628,
+        24.80946212604418
+      ],
+      "grade_percent_in_model_median": 20.803742818780158,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 0.0,
+      "max_abs_force_residual_n": 5.4569682106375694e-12
+    },
+    {
+      "speed_kmh": 40,
+      "mu_assumed": 0.7,
+      "grade_percent_in_model_range": [
+        23.07197170732385,
+        33.76008879435942
+      ],
+      "grade_percent_in_model_median": 28.50387332768888,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 0.0,
+      "max_abs_force_residual_n": 9.094947017729282e-12
+    },
+    {
+      "speed_kmh": 60,
+      "mu_assumed": 0.3,
+      "grade_percent_in_model_range": [
+        8.46347528339966,
+        15.021844791621696
+      ],
+      "grade_percent_in_model_median": 11.792002335797504,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 0.0,
+      "max_abs_force_residual_n": 2.7284841053187847e-12
+    },
+    {
+      "speed_kmh": 60,
+      "mu_assumed": 0.5,
+      "grade_percent_in_model_range": [
+        15.724547342767176,
+        24.671932032463296
+      ],
+      "grade_percent_in_model_median": 20.384348024830437,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 0.0,
+      "max_abs_force_residual_n": 3.637978807091713e-12
+    },
+    {
+      "speed_kmh": 60,
+      "mu_assumed": 0.7,
+      "grade_percent_in_model_range": [
+        22.306116079547877,
+        31.220330781592487
+      ],
+      "grade_percent_in_model_median": 25.828344169999117,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 0.6152263374485597,
+      "max_abs_force_residual_n": 7.275957614183426e-12
+    },
+    {
+      "speed_kmh": 80,
+      "mu_assumed": 0.3,
+      "grade_percent_in_model_range": [
+        7.498521642757275,
+        14.681403259710779
+      ],
+      "grade_percent_in_model_median": 11.094543738772604,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 0.0,
+      "max_abs_force_residual_n": 4.547473508864641e-12
+    },
+    {
+      "speed_kmh": 80,
+      "mu_assumed": 0.5,
+      "grade_percent_in_model_range": [
+        14.461897999999307,
+        22.280753829368948
+      ],
+      "grade_percent_in_model_median": 17.91553920134324,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 0.6744398719707362,
+      "max_abs_force_residual_n": 3.637978807091713e-12
+    },
+    {
+      "speed_kmh": 80,
+      "mu_assumed": 0.7,
+      "grade_percent_in_model_range": [
+        14.461897999999307,
+        22.280753829368948
+      ],
+      "grade_percent_in_model_median": 18.41761074951251,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 1.0,
+      "max_abs_force_residual_n": 1.8189894035458565e-12
+    },
+    {
+      "speed_kmh": 90,
+      "mu_assumed": 0.3,
+      "grade_percent_in_model_range": [
+        6.948282553549573,
+        14.436288764126203
+      ],
+      "grade_percent_in_model_median": 10.690706222183778,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 0.0,
+      "max_abs_force_residual_n": 3.637978807091713e-12
+    },
+    {
+      "speed_kmh": 90,
+      "mu_assumed": 0.5,
+      "grade_percent_in_model_range": [
+        11.660451718753409,
+        19.27353883108691
+      ],
+      "grade_percent_in_model_median": 15.548166655802259,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 0.967764060356653,
+      "max_abs_force_residual_n": 4.547473508864641e-12
+    },
+    {
+      "speed_kmh": 90,
+      "mu_assumed": 0.7,
+      "grade_percent_in_model_range": [
+        11.660451718753409,
+        19.27353883108691
+      ],
+      "grade_percent_in_model_median": 15.548166655802259,
+      "cases_level_infeasible": 0,
+      "cases_capped": 0,
+      "power_limited_fraction": 1.0,
+      "max_abs_force_residual_n": 1.8189894035458565e-12
+    }
+  ],
+  "limits": [
+    "205 kW is used only as a documented peak-power ceiling for the study candidate; no continuous rating, map, torque-speed curve, or variant approval is inferred.",
+    "Drivetrain efficiency, tire-road friction, rolling resistance, grade, and wind are sensitivities; Cd and air density use their central hypotheses here.",
+    "Front-axle normal load is quasi-static with grade only; suspension, pitch transients, tire dynamics, and load variation are omitted.",
+    "No gear ratio, motor speed limit, thermal derating, battery power limit, or startability at zero speed is modeled.",
+    "This numerical envelope is not an OEM performance claim, road test, legal gradeability, or proof of sustained climbing."
+  ],
+  "configuration_file_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048"
+}

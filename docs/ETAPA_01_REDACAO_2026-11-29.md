@@ -1,0 +1,11 @@
+# Etapa1 — introdução e metodologia — 29/11/2026
+
+Usuário autorizou finalizar o projeto por etapas, reescrevendo e dando tratamento humano ao texto. Esta etapa altera somente relatorio/relatorio.tex entre Introdução e Projeto técnico; todo conteúdo técnico posterior e capa/autores foi preservado byte a byte. A outra sessão está executando CAD/CFD aerodinâmico; não houve intervenção ou contato.
+
+Mudanças: seção independente Revisão Bibliográfica substituída por Metodologia; conteúdo bibliográfico breve integrado à introdução com fontes já existentes; abertura centrada na relação deslocamento/habitação; objetivos mantidos; casoSãoCarlos21jun preservado com exceções do enunciado; limite da atual viagem com dia repetido explicitado. Metodologia relaciona requisitos, fontes/hipóteses, modelos, verificação numérica e interpretação física, seguindo apostila. Atribuição aBaratto/Cuca preservada.
+
+Artefatos duráveis: /home/hipolito/artifacts/aurora_review_2026-11-26/etapa_01_redacao/ . Inclui bloco_anterior.tex, bloco_revisado.tex, relatorio_fonte_etapa01.tex, etapa01_redacao.patch, relatorio.pdf completo (41p;6322341bytes), recorte2p Aurora_Solar_Etapa_01_Introducao_Metodologia.pdf, extração e renderspreview-03/04.png. Preview compilado diretamente porlatexmk, semexecutarcompilar.sh (regeneraria modelos/recibos).
+
+Validação: compilação concluída, semcitação/referênciaindefinida ouOverfull; duas páginas inspecionadas; corpo técnico depois deProjeto técnico idêntico; PDF original do repo mantémSHA256960585d464a2366fe278b05e422c43b3544556286f7f25ba5be644985ece85c6. Semnovostestes (alteração textual). Recortepdf gerado porpdfseparate/pdfunite emitiu avisosPoppler de dicionários recursivos; extração posterior conferida:2p, introdução e metodologia presentes, nenhum aviso e retorno0. O PDF completo compila e renderiza normalmente.
+
+Próximo passo proposto: usuário avaliar tom e seguir as especificações em ordem, começando porPneus/rodas/freios, tabela/fontepressão e depois explicação domotor/controle/rendimentos. Questões técnicas do plano continuam abertas; não apresentar método geográfico deI29 ou correções físicas como concluídos. Avançar em blocos reviewáveis, sem outra lista longa de planos. Nenhum commit/push/publicação; alterações só no clone isolado/tmp, com fontes/copias/patchduráveis para portabilidade.

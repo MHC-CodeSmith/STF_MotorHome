@@ -1,0 +1,108 @@
+{
+  "method": "quasi_static_longitudinal_load_transfer; level_ground; no suspension or tire dynamics",
+  "source_cases": 162,
+  "cases": 972,
+  "wheelbase_m": 4.035,
+  "deceleration_grid_g": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "equation_transfer_kg": "mass_kg * deceleration_g * cg_z_m / wheelbase_m; deceleration_g is a multiple of g",
+  "axle_rating_comparators_kg": {
+    "front": 2100.0,
+    "rear": 2400.0
+  },
+  "comparator_scope": "UK MY25.5 L3 listing only; not verified for studied Slovakia MY25 vehicle",
+  "physical_validation": false,
+  "oem_compliance": "indeterminate; exact variant axle limits and dynamic brake data unavailable",
+  "by_deceleration": {
+    "0.0": {
+      "cases": 162,
+      "front_load_range_kg": [
+        1744.5482062002122,
+        2242.992238878509
+      ],
+      "rear_load_range_kg": [
+        1693.048276708655,
+        2362.802670451335
+      ],
+      "above_front_comparator_cases": 54,
+      "above_rear_comparator_cases": 0,
+      "max_abs_axle_sum_error_kg": 4.547473508864641e-13
+    },
+    "0.1": {
+      "cases": 162,
+      "front_load_range_kg": [
+        1826.7061282386614,
+        2348.5415698060215
+      ],
+      "rear_load_range_kg": [
+        1595.598314248099,
+        2272.3790953242683
+      ],
+      "above_front_comparator_cases": 83,
+      "above_rear_comparator_cases": 0,
+      "max_abs_axle_sum_error_kg": 4.547473508864641e-13
+    },
+    "0.2": {
+      "cases": 162,
+      "front_load_range_kg": [
+        1908.8640502771107,
+        2454.0909007335345
+      ],
+      "rear_load_range_kg": [
+        1498.1483517875436,
+        2181.9555201972016
+      ],
+      "above_front_comparator_cases": 108,
+      "above_rear_comparator_cases": 0,
+      "max_abs_axle_sum_error_kg": 4.547473508864641e-13
+    },
+    "0.3": {
+      "cases": 162,
+      "front_load_range_kg": [
+        1991.0219723155597,
+        2559.640231661047
+      ],
+      "rear_load_range_kg": [
+        1400.698389326988,
+        2091.5319450701354
+      ],
+      "above_front_comparator_cases": 121,
+      "above_rear_comparator_cases": 0,
+      "max_abs_axle_sum_error_kg": 0.0
+    },
+    "0.4": {
+      "cases": 162,
+      "front_load_range_kg": [
+        2073.179894354009,
+        2665.1895625885595
+      ],
+      "rear_load_range_kg": [
+        1303.248426866432,
+        2001.1083699430687
+      ],
+      "above_front_comparator_cases": 156,
+      "above_rear_comparator_cases": 0,
+      "max_abs_axle_sum_error_kg": 0.0
+    },
+    "0.5": {
+      "cases": 162,
+      "front_load_range_kg": [
+        2155.337816392458,
+        2770.7388935160725
+      ],
+      "rear_load_range_kg": [
+        1205.7984644058765,
+        1910.684794816002
+      ],
+      "above_front_comparator_cases": 162,
+      "above_rear_comparator_cases": 0,
+      "max_abs_axle_sum_error_kg": 0.0
+    }
+  }
+}

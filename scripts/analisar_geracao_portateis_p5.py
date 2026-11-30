@@ -102,7 +102,10 @@ def main():
     linhas, resumo = [], {}
     for nome, janela in CASOS.items():
         usa = mascara_parado(hours, janela, p["pv_setup_h"], p["pv_teardown_h"])
-        (tilt, az), port = max(grade.items(), key=lambda kv: float((kv[1] * usa).sum()))
+        # Comparação controlada: o horário é a única variável entre os quatro
+        # casos. Otimizar cada orientação aqui confundia dois efeitos.
+        tilt, az = 45, 0
+        port = grade[(tilt, az)]
         port = port * usa
         resumo[nome] = {"janela_conducao_h": janela, "teto_kwh": float(teto.sum() * dt),
                         "portateis_kwh": float(port.sum() * dt), "total_kwh": float((teto + port).sum() * dt),

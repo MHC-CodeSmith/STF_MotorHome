@@ -41,14 +41,15 @@ def consumption(p, speed, **overrides):
 
 
 def main():
-    os.environ['MOTORHOME_SCENARIO'] = 'maxeon1560_independente'
+    from referencia_atual import SCENARIO
+    os.environ['MOTORHOME_SCENARIO'] = SCENARIO
     OUT.mkdir(exist_ok=True)
     context = preparar(5)
     p, cfg = context['params'], context['config']
     plt.rcParams.update({'font.size':9, 'axes.grid':True, 'grid.alpha':.2})
     rows = []
     variants = [('Referência', {}), ('Massa: 4250 kg', {'mass':4250}),
-                ('Cd: 0,581', {'cd':p['cd_range'][0]}), ('Cd: 0,720', {'cd':p['cd_range'][2]}),
+                ('Cd: −10% (hipótese)', {'cd':p['cd_range'][0]}), ('Cd: +10% (hipótese)', {'cd':p['cd_range'][2]}),
                 ('Cr: 0,008', {'cr':.008}), ('Cr: 0,016', {'cr':.016}),
                 ('Rendimento: 85%', {'eta':.85}), ('Rendimento: 95%', {'eta':.95}),
                 ('Auxiliares: 0 W', {'aux':0}), ('Auxiliares: 1400 W', {'aux':1.4})]

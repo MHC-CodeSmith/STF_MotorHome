@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-30",
+  "base_commit": "371dfe22a54ca0fcb125492a68b55a4263ae77e3",
+  "scenario": "maxeon1560_cfd_modificado_20261130",
+  "items": 35,
+  "tests_passed": 305,
+  "test_warnings": 8,
+  "latex_unresolved_references": 0,
+  "latex_overfull_hbox": 0,
+  "latex_warnings": 0,
+  "all_pages_contact_sheet_reviewed": true,
+  "new_cfd_solver_iterations": false,
+  "independent_force_postprocessing": true,
+  "physical_component_tests": false,
+  "published_by_this_lane": false,
+  "code_appendix_in_pdf": true,
+  "code_files": 35,
+  "code_lines": 4131,
+  "code_appendix_pdf_page": 67,
+  "deck_position_preserved": true,
+  "eight_authors_preserved": false,
+  "configuration_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
+  "pdfs": {
+    "Aurora_Solar_Revisado.pdf": {
+      "pages": 126,
+      "bytes": 9337958,
+      "sha256": "fc203f1f9fede75fdf274963148a2743a4a387e6407e7ea79c1762f7790ee0a9"
+    },
+    "Aurora_Solar_Revisado_Destaques_Amarelos.pdf": {
+      "pages": 126,
+      "bytes": 14607670,
+      "sha256": "1ced79331d526a328c28860db926d0566086d51eafe1b65206aa7abd591d7e2c"
+    },
+    "Aurora_Solar_Antes_e_Depois.pdf": {
+      "pages": 4,
+      "bytes": 37223,
+      "sha256": "ad9ed4e03857298c1f9f0476e253d48258444668d409c9fba373f0e582fe6a88"
+    }
+  },
+  "highlighting": {
+    "changed_words": 34578,
+    "highlighted_lines": 9324,
+    "highlight_annotations": 827,
+    "figure_frames": 29,
+    "pages": 126,
+    "original_sha256": "960585d464a2366fe278b05e422c43b3544556286f7f25ba5be644985ece85c6",
+    "revised_sha256": "fc203f1f9fede75fdf274963148a2743a4a387e6407e7ea79c1762f7790ee0a9"
+  },
+  "adopted_reference": {
+    "cd": 0.47023473324,
+    "area_m2": 5.014946338723832,
+    "cda_m2": 2.3582019538027157,
+    "method": "média das últimas 500 iterações da etapa high_order",
+    "strict_numerical_convergence": false,
+    "accepted_for_preliminary_academic_use": true
+  },
+  "mission": {
+    "speed_kmh": 22.4,
+    "elapsed_days": 209.7777777777778,
+    "distance_km": 7000,
+    "window": "18–02h",
+    "maximum_driving_h_day": 8,
+    "external_electricity_kwh": 0,
+    "global_optimum_claimed": false
+  },
+  "geographical_mission": {
+    "clear_7000_days": 144.8,
+    "clear_chui_days": 153.8,
+    "era5_final_status": "service reserve",
+    "era5_final_days": 125.2,
+    "era5_distance_km": 3662
+  },
+  "preserved_historical_snapshot_sha256": "455077ebe46b44dbb290ea1449a76a72e0f9354de82d8efb0abdd261300c99d7",
+  "source_receipts": [
+    "relatorio/dados_revisao/auditoria_referencia_unica.json",
+    "entregas/integrado_maxeon1560_cfd_modificado/recalculo_referencia_unica.json",
+    "entregas/integrado_maxeon1560_cfd_modificado/recalculo_envelopes.json"
+  ],
+  "eight_authors_updated_from_user_template": true,
+  "author_missing_nusp": [
+    "Herick"
+  ],
+  "editorial_revision": "2026-11-30 template e apoio visual",
+  "typography": "Computer Modern (CM-Super), corpo12pt",
+  "page_organization_preserved": true,
+  "template_reference": "Código e logotipos fornecidos pelo usuário na conversa em30/11/2026; não foi necessário ler o ZIP.",
+  "new_simulations_in_editorial_round": false,
+  "historical_numeric_tests_passed": 305,
+  "new_photos": [
+    "Brembo09.D018.11",
+    "BoschPCE2-XL039202453G"
+  ],
+  "new_plots": [
+    "revisao_freios_energia.png",
+    "revisao_bateria_fluxos.png",
+    "revisao_missao_balanco.png"
+  ]
+}

@@ -1,3 +1,10 @@
+> **30/11 — ajuste visual concluído:**126p, capa/template e fonte12pt, nomes completos,
+> redação própria e novas figuras; ver `docs/AJUSTE_EDITORIAL_VISUAL_2026-11-30.md`.
+> Entrega na mesma pasta; códigos no PDF67 em diante. Sem novas simulações/push.
+
+> **Versão final atual,30/11/2026:** relatório122p com códigos e recálculos;
+> ler `docs/REVISAO_INTEGRAL_2026-11-30.md`. Notas anteriores abaixo são históricas.
+
 > **Comece por [RETOMADA_CURTA.md](RETOMADA_CURTA.md)**: estado publicado, decisões, evidências e comandos em uma leitura curta. Os registros abaixo mantêm o histórico.
 
 # Conferência dos anexos — redação final vigente

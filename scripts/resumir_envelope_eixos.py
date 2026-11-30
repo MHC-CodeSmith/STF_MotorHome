@@ -10,8 +10,14 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUT = ROOT / "entregas/integrado_maxeon1560/integracao/massa_cg_eixos_sensibilidade.csv"
-OUT = ROOT / "entregas/integrado_maxeon1560/integracao/envelope_cargas_eixos"
+import os
+import sys
+sys.path.insert(0,str(ROOT/"src"))
+import yaml
+os.environ.setdefault("MOTORHOME_SCENARIO", "maxeon1560_independente")
+INTEGRATED = ROOT / yaml.safe_load((ROOT/"config/parametros_globais.yaml").read_text())["development"]["integrated_scenarios"][os.environ["MOTORHOME_SCENARIO"]]["output_directory"]
+INPUT = INTEGRATED / "integracao/massa_cg_eixos_sensibilidade.csv"
+OUT = INTEGRATED / "integracao/envelope_cargas_eixos"
 FACTORS = (
     "estimated_mass_factor",
     "oem_rear_fraction_assumed",
@@ -63,7 +69,7 @@ def main() -> None:
     layouts = sorted({row["layout"] for row in rows})
     summary: dict[str, object] = {
         "source": str(INPUT.relative_to(ROOT)),
-        "scenario": "maxeon1560_independente",
+        "scenario": os.environ["MOTORHOME_SCENARIO"],
         "method": "envelope_fatorial_finito; sem interpretação probabilística",
         "cases": len(rows),
         "factor_levels": {factor: sorted({row[factor] for row in rows}) for factor in ("layout", *FACTORS)},
