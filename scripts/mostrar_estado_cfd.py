@@ -13,6 +13,32 @@ def main():
     print("OPENFOAM — HIPOLITO PRECISION — MODIFIED BODY")
     print(datetime.now().astimezone().isoformat(timespec="seconds"))
     print("Read-only monitor. Cd readings are not validated final results.\n")
+    budget_path = args.entrega / "prazo_8h_2026-11-29/status.json"
+    if budget_path.exists():
+        budget = json.loads(budget_path.read_text())
+        deadline = datetime.fromtimestamp(budget["deadline_unix"]).astimezone()
+        print(f"8-HOUR ROUTE: {budget['status']}")
+        print(f"Deadline: {deadline.isoformat(timespec='minutes')}; candidate maxCo: {budget.get('chosen_maxCo', 'screening')}")
+        print(f"Fine recovery parked: {budget.get('original_fine_service_frozen')}")
+        for row in budget.get("live", []):
+            print(f"{row['case']}: t={row['physical_time_s']:.6f} s; Cd={row['Cd_last']:.7f}; mean={row['Cd_time_weighted_after_0_54s']}")
+        for name, probe in budget.get("probes", {}).items():
+            for co, row in probe.get("variants", {}).items():
+                print(f"Probe {name}, Co={co}: t={row.get('end_time')}; exit={row.get('solver', {}).get('exit_code')}")
+        print("Short agreement screens do not prove physical validation.\n")
+    steady_budget = args.entrega / "prazo_8h_2026-11-29/steady_status.json"
+    if steady_budget.exists():
+        fallback = json.loads(steady_budget.read_text())
+        print(f"Budgeted SIMPLEC fallback: {fallback['status']}")
+        for name, job in fallback.get("jobs", {}).items():
+            print(f"{name}: stage={job.get('stage')}; completed stages={len(job.get('stages', []))}")
+        print()
+    live_path = args.entrega / "prazo_8h_2026-11-29/steady_live.json"
+    if live_path.exists():
+        for row in json.loads(live_path.read_text()).get("cases", []):
+            print(f"{row['case']} {row['stage']}: steps={row['steps']}; Cd={row['last_cd']}; strict acceptance={row['accepted']}")
+            print(f"  First-solve residuals: {row['last_initial_residuals']}; last50 relative span={row['cd_range_last50_relative']}")
+        print("Upwind stabilization values are numerical diagnostics, not final results.\n")
     physical = json.loads(
         (args.entrega / "transiente_fisico_2026-11-29/physical_status.json").read_text()
     )

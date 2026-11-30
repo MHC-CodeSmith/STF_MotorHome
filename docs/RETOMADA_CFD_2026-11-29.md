@@ -1,5 +1,7 @@
 # Retomada CFD — 29/11/2026, 23:27 BRT
 
+**Atualização prioritária (~23:44): usuário impôs prazo máximo de oito horas. Ler `docs/AUDITORIA_CFD_AULA_E_PRAZO_8H.md`. Nova unit `stf-aero-deadline-8h-20261129` faz triagem CPU Co5/10 em paralelo, com porta de precisão/custo antes da continuação física. Malha fina está congelada; referência física antiga segue temporariamente. Timer independente `stf-aero-close-8h-20261129.timer` encerra os executores da frente e gera fechamento local até ~07:39 BRT de 30/11. Estado vivo em `OUT/prazo_8h_2026-11-29/status.json`. Não confundir com o plano anterior de vários dias.**
+
 ## Decisão e resultado disponível
 
 Usuário escolheu manter **a carroceria modificada**, com/sem painéis; campanhas original/ajustada foram paradas, dados preservados. Quer convergência, comparação e explicação do Cd, sem ajustar artificialmente para 0,31–0,33. **Nenhum resultado foi aceito como convergido ou validado.** Relatório principal e cálculos de energia não foram alterados.
@@ -75,3 +77,17 @@ systemctl --user status stf-aero-physical-time-20261129 stf-aero-modified-recove
 Prioridade: conferir avanço real/erros e timeout físico; finalizar coleta fina e avaliar critérios honestamente; só integrar resultados revisados ao relatório principal. Não reiniciar original/ajustado sem nova decisão. `scripts/acompanhar_transiente_modificado.py` acompanha estatísticas; `scripts/processo_cfd_monitorado.py` tem guarda física após 0,01 s.
 
 **Publicação bloqueada:** repo público `MHC-CodeSmith/STF_MotorHome`, PR rascunho #10; último push `4fefb6b`. Aprovação automática rejeitou push dos novos arquivos por falta de autorização de publicação pública. Pergunta ao usuário pendente, sem resposta; não repetir push nem contornar. Commits locais são permitidos. Não usar `git add .`: há estados vivos e resultados não rastreados. Não confundir notas antigas de relatório publicado com esta campanha CFD ainda local.
+
+## Verificação após compactação — 29/11, ~23:35 BRT
+
+Ambos os serviços continuam ativos, sem erro fatal no monitor. Estado físico observado:
+- `02_modificado_a_sem_paineis`: t=0.122805 s, 599 passos, Cd instantâneo=0.40725947; 3.97 h de solver. Extrapolação linear até 2,7 s: 87.2 h totais (estimativa, ritmo pode mudar).
+- `02_modificado_b_com_paineis`: t=0.111219 s, 576 passos, Cd instantâneo=0.46243865; 3.97 h de solver. Extrapolação linear até 2,7 s: 96.3 h totais (estimativa, ritmo pode mudar).
+
+Malha fina: sem painéis passo 412 (pseudotempo), Cd 0,410821; painéis passo 387 (SIMPLE), Cd 0,485987. Nenhum aceito.
+
+**Timeout confirmado no código**, não no systemd: `processo_cfd_monitorado.run` recebe 172800 s em `scripts/executar_transiente_modificado.py:183`; `RuntimeMaxUSec=infinity`. Alterar somente a unidade ou o arquivo Python não muda o limite já carregado pelo processo. Não foi reiniciado/interrompido nenhum solver. Antes de 01/12 ~19:35 BRT, preparar continuidade a partir de checkpoint ou estratégia comprovadamente mais rápida; preservar a origem temporal e o histórico ao retomar.
+
+**~23:50 BRT:** primeira triagem Co10 com dois sistemas de pressão rejeitada por Co~49/desvio de Cd. Revisão ativa `stf-aero-deadline-8h-v2-20261129` mantém quatro sistemas de pressão. `stf-aero-steady-deadline-20261129` aguarda automaticamente; se físico não passar custo/precisão, executa SIMPLEC sem relaxação de pressão e com estabilização upwind150 + high-order650 (mesmos critérios finais). `steady_status.json` separado. Encerrador inclui fallback. Não relançar v1 rejeitada.
+
+**Estado efetivo ~23:52:** Co10 v2 também rejeitado (Cd~0,381 vs~0,406 na referência; Co~47); Co5 NÃO executado. Fallback SIMPLEC já roda em paralelo; unit `stf-aero-steady-deadline-20261129`, cache `steady_simplec_deadline_20261129`. Primeiras iterações ~6–7 s; estimativa inicial da sequência ~1,5 h, não promessa de convergência. Referência física antiga parada intencionalmente; fina congelada. `stf-aero-budget-publisher-20261129` atualiza `steady_live.json`/CSVs e gera fechamento local ao acabar o solver, antes do timer se possível. Consultar este estado antes de antigas tabelas. Todos os tempos finais continuam sujeitos ao prazo original; não há resultado aceito ainda.
