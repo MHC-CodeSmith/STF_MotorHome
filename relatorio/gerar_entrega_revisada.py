@@ -53,10 +53,26 @@ CHANGES=[
  ('Viagem: geografia e clima', 'Prazo idealizado podia ser lido como previsão da expedição.', 'Local/data variáveis em 14 nós: céu limpo alcança 7000km em 144,8dias e Chuí em 153,8; ERA5 interrompe a política de22,4km/h perto de125dias/3662km. Ciclo semanal e média comparados.', 'Separar resposta no dia prescrito, chegada efetiva e falha da política histórica; a busca declarada não prova ótimo global.'),
  ('Custo, síntese e conclusão', 'Estimativas, reservas e resultados podiam parecer especificação de construção pronta.', 'Tributos e montagem como provisões; tabela dos 35 itens com página e ligação ao memorial; conclusão reúne respostas e condições determinantes.', 'Permitir encontrar cada exigência e concluir a partir dos cálculos, sem inventar especificações ou validação física.'),
  ('Arrasto e prazo I29','Duração da viagem sem isolar o efeito do novo CdA.','Sensibilidade controlada:3,017→2,358m² reduz214,8→209,8dias, com melhor velocidade local22,4km/h. Meta adicional−20% leva205,8dias; a80km/h,457,8→393,8dias.','A mesma redução pesa menos na condução lenta, dominada pelo rolamento; preservar FV e tratar novas metas como hipóteses, sem inventar geometria.'),
- ('Códigos e formulação','Códigos só no pacote externo, sem atender literalmente ao anexo solicitado.','Anexo no próprio PDF com35 arquivos e 4136 linhas, caminhos/hashes e índice por item; equações de Fourier, Newton, resistências, NUT e perdas hidráulicas relacionadas à apostila.','Atender ao enunciado e permitir conferir a implementação dos modelos.'),
+ ('Códigos e formulação','Códigos só no pacote externo, sem atender literalmente ao anexo solicitado.','Anexo no próprio PDF com36 arquivos e 4247 linhas, caminhos/hashes e índice por item; equações de Fourier, Newton, resistências, NUT e perdas hidráulicas relacionadas à apostila.','Atender ao enunciado e permitir conferir a implementação dos modelos.'),
  ('Introdução e imagens','Conversão e equipamentos pouco situados na abertura; trechos finais densos.','Visão geral para duas pessoas, fontes dos comparáveis e fotos reais Pylontech/Splendide; deck preservado na posição do CAD.','Explicar o sistema projetado e suas escolhas, com evidências visuais atribuídas.'),
  ('Aerodinâmica nova','Nova campanha ainda não constava do relatório; energia baseada na configuração histórica.','Incluídos comparação Fiat (0,31), justificativa própria de adoção preliminar, tabela e históricos auditados: Cd 0,4056/0,4702 sem/com painéis, Aref comum 5,01495m² e aumento preliminar de 15,9%. Ambos falham nos critérios de convergência. Par Cd/Aref adotado em dinâmica, freios, consumo e missão; contornos, forças por superfície e campos da iteração8500 explicados.','Distinguir médias iterativas de médias físicas e comparar CdA quando Aref muda; valores preliminares não autorizam prometer nova autonomia.'),
 ]
+
+
+ANNOTATED_CHANGES=[
+ ('Introdução e objetivos','Abertura extensa e repetição de condições nos objetivos.','Problema da disciplina, escolha da base e pergunta energética na abertura; objetivos concentrados no que será avaliado.','Separar propósito de método e hipóteses.'),
+ ('Bibliografia e metodologia','Siglas e dados apareciam antes de sua utilidade para o Aurora.','IEA PVPS e MPPT explicados; referências ligadas às decisões; exemplos condensados e subtítulos temáticos. Contornos gerais e exceções distinguidos.','Mostrar o que cada fonte ajudou a decidir.'),
+ ('Escolhas e hipóteses','Quadro misturava escolhas e alternativas; ressalvas dos pneus repetidas.','Quadro Sistema/Escolha/Critério; compatibilidade concentrada em nota; 70/30 justificado como hipótese térmica, separado da carga dinâmica.','Tornar a seleção legível e delimitar sua validade.'),
+ ('Motor e eficiência','O mapa ilustrativo podia obscurecer qual rendimento alimentava a viagem.','Legenda e texto identificam90% bateria–rodas; mapa separado como sensibilidade209,8→274,8dias na mesma política. Picos publicados, rotação calculada e hipóteses distinguidos.','Não tratar um mapa autoral como dado Fiat nem multiplicar novamente a eficiência agregada.'),
+ ('Varreduras324/144,81 e36','Resultados citavam números de casos sem formação da grade.','Entradas, níveis, combinações e parâmetros fixos explicitados nas análises elétrica, de cargas por eixo e aceleração.','Permitir interpretar a causa das faixas calculadas.'),
+ ('Fluxo de recarga','Prioridade e limiar pouco explicados.','Demanda→reposição dos serviços até100%→excedente à tração parada.0,38kW na saída equivale a0,422kW de excedente na entrada a90%.','Separar potência, energia, piso de descarga e meta de recarga.'),
+ ('Água e equipamentos','Capacidade, volume inicial e consumo estavam condensados no texto.','Tabela distingue85L no tanque+15L no boiler; cinza/cassete inicialmente vazios;60L/dia,68,8L/ciclo e parada sanitária intermediária. Critérios/dados/hipóteses do interior em quadro.','Evitar duplicar água e confundir capacidade com autonomia.'),
+ ('Montagem e arrefecimento','Detalhes extensos escondiam pendências de instalação.','Memórias no apêndice; retenção dos portáteis, ventilador/dutos e interferência15mm ficam explícitos no corpo e conclusão. Vazão145m³/h demonstrada por balanço e seleção pela curva de pressão ainda pendente.','Enxugar o corpo sem declarar resolvida uma montagem não demonstrada.'),
+ ('Parede e aerodinâmica','UA e contornos CFD concentrados em parágrafos; redação de histórico de revisão.','UA de camadas, áreas, vidros e pontes explicado. CFD abre pelo CdA2,358202m² preliminar; parâmetros em tabela; médias, amplitude e resíduos orientados; limitações reunidas.','Relacionar entradas às grandezas usadas nos modelos e preservar a não convergência.'),
+ ('Gráficos de desempenho','Aceleração só desenhada até90km/h; consumo com muitas variações no corpo.','0–100 desenhado, com extensão teórica tracejada após90; consumo mostra referência e−10%CdA com as demais entradas fixas. Varredura completa no apêndice.','Responder diretamente às perguntas marcadas, sem alterar o desempenho calculado.'),
+ ('Item29: política e interrupção','Dúvida sobre mudança da meta de recarga e significado do fim ERA5.','Busca nominal e cenários geográficos confirmados com serviços até100%; nenhum resultado com meta inferior. Tabelas distinguem chegada/interrupção; inequação e histórico mostram demanda não atendida com reserva preservada.','Explicar o que foi de fato executado, sem atribuir falha à chuva sem dados.'),
+ ('Item29: horas e apresentação','Conclusão dizia341,46h, contra312,50h no corpo.','Conclusão usa a mesma macro:7000/22,4=312,50h;313h arredondadas. Comparação22,4/40/80 preservada; busca do horário resumida; derivação no apêndice.','Corrigir a divergência e distinguir horas de condução do calendário de209,8dias.'),
+ ('Anexos e rastreabilidade','Memórias de montagem ocupavam o corpo; códigos de35arquivos.','Apêndice técnico para cotas e contas; anexo de36arquivos e4247linhas inclui a reprodução dos novos gráficos. Checklist dos69apontamentos acompanha as fontes.','Manter todo o conteúdo técnico acessível, com uma leitura principal mais direta.')]
 
 
 def words(doc):
@@ -107,16 +123,16 @@ def highlight(original,revised,destination):
     return {'changed_words':len(changed),'highlighted_lines':len(lines),'highlight_annotations':len(blocks),'figure_frames':frames,'pages':len(new)}
 
 
-def comparison(destination):
+def comparison(destination, *, annotated=False):
     styles=getSampleStyleSheet()
     pdfmetrics.registerFont(TTFont('DejaVuSans','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
     style=ParagraphStyle('body',fontName='DejaVuSans',fontSize=8.5,leading=11.5,alignment=TA_LEFT)
     title=ParagraphStyle('title',parent=styles['Title'],fontSize=16,leading=19)
     p=lambda s:Paragraph(html.escape(s),style)
     doc=SimpleDocTemplate(str(destination),pagesize=landscape(A4),leftMargin=1.2*cm,rightMargin=1.2*cm,topMargin=1.3*cm,bottomMargin=1.3*cm)
-    story=[Paragraph('Aurora Solar — quadro antes/depois',title),p('Revisão de 29–30/11/2026. Comparação com o PDF original de 41 páginas, incluindo ajustes das versões intermediárias. As frases abaixo resumem as mudanças e não são transcrições literais.'),Spacer(1,.35*cm)]
+    story=[Paragraph('Aurora Solar — quadro antes/depois',title),p('Revisão das anotações do grupo, comparada à edição anterior de126p. As páginas das notas seguem a edição de referência; as fontes e o checklist identificam os destinos atuais. As frases resumem as mudanças, sem transcrição literal.' if annotated else 'Revisão de 29–30/11/2026. Comparação com o PDF original de 41 páginas, incluindo ajustes das versões intermediárias. As frases abaixo resumem as mudanças e não são transcrições literais.'),Spacer(1,.35*cm)]
     rows=[[p('Onde'),p('Como estava'),p('Como ficou'),p('Por quê')]]
-    rows += [[p(x) for x in row] for row in CHANGES]
+    rows += [[p(x) for x in row] for row in (ANNOTATED_CHANGES if annotated else CHANGES)]
     t=Table(rows,colWidths=[3.1*cm,6.1*cm,11.2*cm,6.8*cm],repeatRows=1,hAlign='LEFT')
     t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dde6ee')),('BACKGROUND',(2,1),(2,-1),colors.HexColor('#fff5b0')),('VALIGN',(0,0),(-1,-1),'TOP'),('GRID',(0,0),(-1,-1),.3,colors.HexColor('#b6b6b6')),('LEFTPADDING',(0,0),(-1,-1),7),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),7),('BOTTOMPADDING',(0,0),(-1,-1),7)]))
     story.append(t)
@@ -129,11 +145,12 @@ def comparison(destination):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--original',type=Path,required=True)
+    parser.add_argument('--anotacoes',action='store_true',help='quadro da revisão anotada contra a edição anterior126p')
     parser.add_argument('--revisado',type=Path,required=True)
     parser.add_argument('--destino',type=Path,required=True)
     args=parser.parse_args();args.destino.mkdir(parents=True,exist_ok=True)
     result=highlight(args.original,args.revisado,args.destino/'Aurora_Solar_Revisado_Destaques_Amarelos.pdf')
-    comparison(args.destino/'Aurora_Solar_Antes_e_Depois.pdf')
+    comparison(args.destino/'Aurora_Solar_Antes_e_Depois.pdf',annotated=args.anotacoes)
     result['original_sha256']=hashlib.sha256(args.original.read_bytes()).hexdigest()
     result['revised_sha256']=hashlib.sha256(args.revisado.read_bytes()).hexdigest()
     (args.destino/'verificacao_destaques.json').write_text(json.dumps(result,indent=2)+'\n')

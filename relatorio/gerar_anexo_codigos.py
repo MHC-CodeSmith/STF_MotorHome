@@ -9,7 +9,7 @@ R=ROOT/'relatorio'
 GROUPS=[
  ('Referência e reprodução', [('relatorio/referencia_atual.py','Caminho único dos resultados'),('scripts/recalcular_referencia_unica.py','Cadeia dos recálculos'),('src/motorhome/cenarios.py','Resolução do cenário canônico'),('scripts/executar_openfoam.py','Ambiente local do OpenFOAM')]),
  ('Aerodinâmica — item 19',[(f'relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/{name}',name) for name in ['controlDict','fvSchemes','fvSolution']]+[('relatorio/auditar_forcas_cfd.py','Integração independente das superfícies'),('relatorio/revisar_cfd_preliminar.py','Médias e critérios de verificação')]),
- ('Solar, consumo, despacho e viagem — itens 25 a 29',[(f'src/motorhome/{name}.py',name) for name in ['solar','reconciliacao','despacho_diario']]+[(f'scripts/{name}.py',name) for name in ['desenvolver_energia_sistemas','desenvolver_despacho_i25','fechar_i29_velocidade','desenvolver_mecanica_termica']]+[('relatorio/revisar_viagem.py','Reconstituição geográfica'),('relatorio/revisar_calculos.py','Hipóteses integradas e política diária com solar')]),
+ ('Solar, consumo, despacho e viagem — itens 25 a 29',[(f'src/motorhome/{name}.py',name) for name in ['solar','reconciliacao','despacho_diario']]+[(f'scripts/{name}.py',name) for name in ['desenvolver_energia_sistemas','desenvolver_despacho_i25','fechar_i29_velocidade','desenvolver_mecanica_termica']]+[('relatorio/revisar_viagem.py','Reconstituição geográfica'),('relatorio/revisar_calculos.py','Hipóteses integradas e política diária com solar'),('relatorio/revisar_anotacoes_visuais.py','Curva até100 km/h e diagnóstico da interrupção')]),
  ('Cabos — item 30',[(f'src/motorhome/{name}.py',name) for name in ['cabos_polares','cabo_hv']]+[('scripts/fechar_i30_corrente_maxima.py','Execução na corrente de pico')]),
  ('Cabine e climatização — itens 31 e 32',[(f'src/motorhome/{name}.py',name) for name in ['cabine','sistemas_termicos']]+[(f'scripts/{name}.py',name) for name in ['calcular_cabine','desenvolver_cabine_cfd','refinar_cabine_transiente','calcular_i32_protecao_parabrisa']]),
  ('Freios — item 33',[('src/motorhome/freios_axisimetricos.py','Modelo de condução r--z'),('scripts/integrar_freios_massa.py','Massa, forças e estudos de malha')]),
@@ -17,7 +17,7 @@ GROUPS=[
 
 
 def main():
-    text=r'''\appendix
+    text=r'''
 \clearpage\section{Códigos utilizados nas simulações}\label{anexo:codigos}
 Este anexo atende à exigência do enunciado de incluir os códigos no próprio
 relatório. As listagens são lidas diretamente dos arquivos utilizados; cada
@@ -49,7 +49,7 @@ Item & Modelo e arquivos principais \\\midrule
 '''
     manifest=[]
     for group,entries in GROUPS:
-        text+='\n\\clearpage\\subsection{'+group+'}\n'
+        text+='\n\\FloatBarrier\\Needspace{8\\baselineskip}\\subsection{'+group+'}\n'
         for name,title in entries:
             path=ROOT/name
             digest=hashlib.sha256(path.read_bytes()).hexdigest()

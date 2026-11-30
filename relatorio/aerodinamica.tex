@@ -1,16 +1,14 @@
-A referência desta revisão é a campanha da carroceria modificada de
-29--30/11/2026, com os quatro painéis na posição prevista pelo CAD. Para todos os
-cálculos integrados usa-se o par
+A configuração usada nos cálculos é a carroceria modificada com os quatro
+painéis na posição prevista pelo CAD. Seu arrasto é representado por
 \begin{equation}
 \boxed{C_d=0{,}4702347,\quad A_{ref}=\SI{5,014946}{m^2},\quad
  C_dA=\SI{2,358202}{m^2}.}\label{eq:referencia_aero}
 \end{equation}
-O valor é a média das últimas 500 iterações da etapa de maior ordem, adotada como
-\emph{referência preliminar de projeto}. A solução não demonstrou convergência;
-adotá-la uniformiza os cálculos, mas não reduz essa limitação. A referência
-histórica deixa de alimentar dinâmica, freios, consumo e viagem. Alterar apenas
-$C_d$ e conservar a área antiga produziria outra força: é o produto $C_dA$ que
-deve ser transportado entre os modelos.
+Trata-se da média das últimas 500 iterações da etapa de maior ordem,
+\emph{estimativa preliminar sem convergência numérica demonstrada}.
+O mesmo par $C_d,A_{ref}$ alimenta dinâmica, freios, consumo e viagem:
+transportar só o coeficiente com outra área alteraria a força calculada.
+O caso sem painéis é uma comparação aerodinâmica e não mantém a mesma geração.
 
 \paragraph{Fenômeno e formulação.}
 A carroceria desloca o ar, produzindo diferenças de pressão e tensões viscosas.
@@ -40,16 +38,26 @@ por $\rho$. O pós-processador usa \texttt{rhoInf=1.1} para recuperar forças
 em newtons. Essas unidades são distintas de uma pressão armazenada em pascals.
 
 \paragraph{Domínio, contornos e discretização.}
-O domínio tem 55×20×10 m: $-35\le x\le20$, $-10\le y\le10$ e $0\le z\le10$ m.
-O ar entra em $x=20$ m, com $\boldsymbol U=(-22{,}2222,0,0)$ m/s, e sai em
-$x=-35$ m. A entrada corresponde a 80 km/h; usam-se $\rho=1{,}1$ kg/m³ e
-$\nu=1{,}7\times10^{-5}$ m²/s. Para $L=5{,}998$ m,
-$Re=U_\infty L/\nu\simeq7{,}84\times10^6$. O solo acompanha a velocidade do ar
-nesse referencial; carroceria e rodas têm não deslizamento, sem rotação das
-rodas. Laterais e topo são fronteiras de simetria; a saída fixa a pressão de
-referência. A razão entre $A_{ref}$ e a seção de 200 m² do domínio é 2,51\%;
-esse indicador geométrico não é correção de bloqueio nem prova de domínio
-independente.
+A Tabela~\ref{tab:entradas_cfd} reúne as entradas comuns aos dois casos.
+O referencial está fixo ao veículo: ar e solo se movem para a traseira,
+enquanto carroceria e rodas permanecem paradas.
+\begin{table}[H]\centering\small
+\caption{Entradas e contornos da comparação CFD.}\label{tab:entradas_cfd}
+\begin{tabularx}{\linewidth}{lX}\toprule
+Grandeza & Valor ou condição \\\midrule
+Domínio [m] & $-35\le x\le20$,$-10\le y\le10$,$0\le z\le10$ \\
+Entrada, $x=20$ m & $\boldsymbol U=(-22{,}2222,0,0)$ m/s (80 km/h) \\
+Densidade e viscosidade cinemática & $\rho=1{,}1$ kg/m³;$\nu=1{,}7\times10^{-5}$ m²/s \\
+Área de referência & 5,014946 m², comum aos dois casos \\
+Comprimento de referência & 5,998 m;$Re\simeq7{,}84\times10^6$ \\
+Saída, $x=-35$ m & Pressão de referência fixa \\
+Solo / carroceria e rodas & Solo móvel / não deslizamento, rodas sem rotação \\
+Laterais e topo & Simetria \\
+Células, sem/com painéis & Aproximadamente 1,48/1,60 milhão \\
+Modelo de turbulência & RANS $k$--$\omega$ SST; funções de parede \\
+\bottomrule\end{tabularx}\end{table}
+A seção do domínio é 200 m²; a razão geométrica de bloqueio é 2,51\%.
+Esse indicador não corrige o arrasto nem demonstra independência do domínio.
 
 As malhas têm cerca de 1,48 milhão de células sem painéis e 1,60 milhão com
 painéis. Há funções de parede, sem camadas prismáticas extrudadas; a adequação
@@ -66,15 +74,21 @@ da etapa seguinte usam-se as últimas 500 para a média, sem associar o índice
 iterativo a segundos físicos. Os dicionários utilizados estão no
 Anexo~\ref{anexo:codigos}.
 \input{tabela_cfd_preliminar}
+Na tabela, ``sem'' e ``com painéis'' se referem à mesma carroceria modificada,
+com a mesma área de referência. A média de 500 iterações reduz a dependência
+de uma única iteração, mas não é uma média física no tempo. A amplitude é
+$(C_{d,max}-C_{d,min})/\overline C_d$ na janela final de 50 iterações;
+compará-la a 1\% verifica estabilidade de força. Os resíduos verificam o
+balanço discreto das equações: força relativamente estável não garante
+resíduos pequenos.
 
 \paragraph{Forças e efeito dos painéis.}
-Reintegraram-se independentemente os campos salvos nas iterações 8450 e 8500,
-selecionando carroceria, painéis e conjunto. Na última iteração,
-$C_{d,corpo}=0{,}444634$ e $C_{d,pv}=0{,}024477$ somam
-$C_{d,total}=0{,}469111$, reproduzindo o monitor original.
-O dicionário seleciona \texttt{(aurora|pv).*}; os painéis estavam incluídos.
-Essa conferência verifica a integração das superfícies, sem constituir nova
-solução ou demonstração de convergência.
+A integração independente das superfícies confirma que os painéis participam
+da força total: no último campo salvo, $C_{d,corpo}=0{,}444634$ e
+$C_{d,pv}=0{,}024477$ somam $C_{d,total}=0{,}469111$, reproduzindo o monitor.
+Essa conferência verifica a soma das forças, sem demonstrar convergência;
+os campos, índices iterativos e seleção de superfícies estão documentados
+junto dos dados da simulação.
 \begin{figure}[htbp]\centering
 \includegraphics[width=.95\linewidth]{cfd_atual_forcas.png}
 \caption{Decomposição da força na iteração 8500. As barras usam o mesmo
@@ -97,14 +111,20 @@ obtêm-se aproximadamente \DeckKmEmpateQuarenta\ km/dia a 40 km/h ou
 \DeckKmEmpateOitenta\ km/dia a 80 km/h. A comparação usa fronteiras iguais
 e a mesma massa; não é uma regra universal de escolha. O deck mantém a
 posição adotada no projeto; não se atribui o resultado a erro de montagem.
-\begin{figure}[htbp]\centering
+O campo de pressão da Figura~\ref{fig:cp} mostra as regiões de estagnação e
+sucção sobre a carroceria e o teto. A comparação usa a mesma escala, para
+que a cor represente a mesma pressão normalizada nos dois casos.
+\begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{cfd_atual_cp.png}
 \caption{Pressão nas superfícies, iteração 8500, mesma escala de $C_p$.
 A escala de cor é limitada a $[-2,1]$ para leitura; valores fora dela são
 saturados, sem alterar a integração de forças. São campos da nova campanha,
 não médias físicas convergidas.}\label{fig:cp}
 \end{figure}
-\begin{figure}[htbp]\centering
+A Figura~\ref{fig:cfdplano} complementa a leitura: o ar contorna a parte frontal,
+é perturbado pelo teto equipado e deixa um déficit de velocidade na esteira.
+O plano central mostra parte do escoamento, sem representar toda a força integrada.
+\begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{cfd_atual_velocidade.png}
 \caption{Campo de velocidade no plano $y=0$ do caso equipado, iteração 8500;
 escoamento da direita para a esquerda. O contraste evidencia a perturbação do escoamento sobre
@@ -127,19 +147,15 @@ As últimas 500 iterações formam a média preliminar; oscilação iterativa n�
 é intervalo de confiança nem média temporal física.}\label{fig:cfdpreliminar}
 \end{figure}
 
-Não se demonstrou independência de malha ou validação física nesta campanha
-\cite{stern,celik}. A adaptação geométrica alongou em 41,0\% a faixa acima de
-1,35 m, inclusive a cabine; isso descreve a geometria, mas não isola uma causa
-do arrasto. Os limites adicionais são rodas paradas, geometria equivalente,
-tratamento junto à parede e extensão de $C_d$ calculado a 80 km/h para outras
-velocidades. Nesta extensão assume-se $C_d$ constante, sem verificar sua
-dependência de Reynolds ou vento lateral.
-
-A faixa de $\pm10$\% em $C_d$ nas sensibilidades
-é hipótese de projeto, sem caráter de incerteza medida, GCI ou margem de
-confiança. Os cálculos reexecutados são coerentes com a
-Equação~\ref{eq:referencia_aero}; sua precisão física permanece condicionada
-à qualidade dessa referência.
+\textbf{Limitações.} Os dois casos ficaram acima dos critérios de resíduos;
+apenas o caso sem painéis atendeu à estabilidade de força na janela final.
+Não foram demonstradas independência de malha, adequação de $y^+$ ou validação
+física \cite{stern,celik}. A geometria é equivalente e inclui a adaptação da
+cabine; as rodas não giram e o arrasto calculado a 80 km/h é estendido às
+outras velocidades como constante, sem teste de Reynolds ou vento lateral.
+Essas limitações condicionam os desempenhos derivados. A faixa de $\pm10$\%
+em $C_d$, com área fixa, é somente uma hipótese de sensibilidade de projeto;
+não é incerteza medida, GCI ou intervalo de confiança.
 
 \paragraph{Comparação publicada e decisão de projeto.}
 A Fiat divulgou $C_d=0{,}31$ para o New Ducato em 2006

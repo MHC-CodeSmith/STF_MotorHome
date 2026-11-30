@@ -21,6 +21,7 @@ export MOTORHOME_SCENARIO=maxeon1560_cfd_modificado_20261130
 "$PYTHON" relatorio/apresentar_viagem.py
 "$PYTHON" relatorio/consolidar_referencia.py > /dev/null
 "$PYTHON" relatorio/ilustrar_revisao_visual.py > /dev/null
+"$PYTHON" relatorio/revisar_anotacoes_visuais.py > /dev/null
 "$PYTHON" relatorio/gerar_anexo_codigos.py > /dev/null
 cd relatorio
 latexmk -pdf -interaction=nonstopmode -halt-on-error relatorio.tex

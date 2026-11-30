@@ -127,7 +127,7 @@ def main():
                         'portable_tilt_deg':tilt,'portable_azimuth_deg':az,'km_per_day_after_reserve':after,**r})
         print(f'Viagem: {speed} km/h, ciclo {period} dias: {r["status"]}, {r["elapsed_days"]:.2f} dias.',flush=True)
     (OUT/'acumular_energia.json').write_text(json.dumps(mission,ensure_ascii=False,indent=2)+'\n')
-    lines=[r'\begin{table}[H]\centering\small',r'\caption{Viagem com janela de 08 a 16h: efeito de intercalar dias parados para acumular energia solar.}\label{tab:acumulacao}',r'\begin{tabular}{rrlrrr}',r'\toprule $v$ [km/h] & Pausa [dias] & Resultado & Tempo [dias] & Distância [km] & Ao volante [h] \\\midrule']
+    lines=[r'\begin{table}[H]\centering\small',r'\caption{Viagem com janela de 08 a 16h: efeito de intercalar dias parados para acumular energia solar.}\label{tab:acumulacao}',r'\begin{tabular}{rrlrrr}',r'\toprule $v$ [km/h] & Pausa [dias] & Resultado & \shortstack{Dia da chegada\\ou interrupção [dias]} & Distância [km] & Ao volante [h] \\\midrule']
     for r in mission:
         status='chegada' if r['status']=='chegada_condicional' else 'serviços na reserva'
         vals=[str(r['speed_kmh']),str(r['driving_day_period']-1),status,f"{r['elapsed_days']:.1f}",f"{r['distance_km']:.0f}",f"{r['totals']['driving_h']:.1f}"]

@@ -222,11 +222,11 @@ def write_tables(result):
         status='Chuí' if r['status']=='chegada_chui' else 'reserva dos serviços'
         rows.append(f"{climate} & {fmt(r['speed_kmh'])} & {milestone} & {fmt(r['elapsed_days'])} & {fmt(r['distance_km'],0)} & {status} \\\\")
     text=r'''\begin{table}[htbp]\centering\small
-\caption{Viagem geográfica, mesma janela 18--02h e reservas 10/20\%; ciclo semanal concentrado. O tempo final inclui dias parados.}
+\caption{Viagem geográfica, mesma janela 18--02h e reservas 10/20\%; ciclo semanal concentrado. O dia final inclui as paradas e registra a chegada ou a interrupção indicada na última coluna.}
 \label{tab:viagem_geo}
 \begin{tabular}{p{3.3cm}rrrrp{2.3cm}}
 \toprule
-Radiação & $v$ [km/h] & 7000 km [dias] & Final [dias] & Distância [km] & Evento final \\
+Radiação & $v$ [km/h] & 7000 km [dias] & \shortstack{Dia da chegada\\ou interrupção [dias]} & Distância [km] & Evento final \\
 \midrule
 '''+ '\n'.join(rows)+r'''
 \bottomrule\end{tabular}\end{table}

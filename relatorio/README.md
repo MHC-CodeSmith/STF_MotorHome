@@ -1,19 +1,28 @@
-# PDFs desta revisão
+# Relatório revisado pelas anotações do grupo
 
-- [Relatório final](relatorio.pdf):126p, códigos no anexo a partir da página67.
-- [Alterações em amarelo](Aurora_Solar_Revisado_Destaques_Amarelos.pdf).
+- [Relatório final](relatorio.pdf):131p; memória técnica p69 e códigos p73.
+- [Alterações desta rodada em amarelo](Aurora_Solar_Revisado_Destaques_Amarelos.pdf), comparadas à edição anterior126p da main6bdea39.
 - [Quadro antes/depois](Aurora_Solar_Antes_e_Depois.pdf).
+- [Checklist dos69apontamentos](../docs/ANOTACOES_E_PERGUNTAS_REVISAO_RELATORIO.md).
 
-As fontes, resultados e recibos de execução estão neste repositório; o ZIP local
-é apenas uma cópia de entrega, sem necessidade de duplicá-lo no Git.
-Publicação autorizada pelo usuário em30/11/2026 na branch
-`revisao/relatorio-final-20261130`; sem merge automático em main.
+Recarga dos serviços até100% confirmada nos executores; nenhuma meta inferior
+foi usada nas tabelas. Conclusão corrigida para312,50h ao volante. Novos
+gráficos distinguem0–100 teórico,−10%CdA e o histórico de interrupçãoERA5.
+Memórias extensas estão no apêndice técnico; códigos no próprio PDF:
+36arquivos/4247linhas. Os143valores numéricos e454arquivosCFD foram preservados.
+
+Reprodução dirigida: `PYTHONPATH=src python relatorio/revisar_anotacoes_visuais.py`,
+`python relatorio/gerar_anexo_codigos.py`, `latexmk -cd -pdf relatorio/relatorio.tex`.
+O código da recarga permanece sem alterações; a nova ilustração não roda CFD
+nem outra busca de missão. O PR13 foi mesclado com CI verde; PR12/roteiro intactos.
+
+Os registros abaixo descrevem as etapas anteriores.
 
 # Apresentação atual — template adaptado em30/11/2026
 
 Capa institucional com os logotipos recebidos, Computer Modern12pt e identificação
-atualizada. Organização própria preservada. PDF126p; anexo de35arquivos/4136linhas
-começa na página67. Duas fotos novas e três gráficos adicionais com fontes e
+atualizada. Organização própria preservada. Edição anterior:PDF126p; anexo de35arquivos/4136linhas
+começava na página67. Duas fotos novas e três gráficos adicionais com fontes e
 balanços auditáveis; nenhuma entrada de simulação alterada nesta rodada.
 `ilustrar_revisao_visual.py` reproduz os gráficos e a vista do banco. Detalhes:
 `docs/AJUSTE_EDITORIAL_VISUAL_2026-11-30.md`. Instruções antigas abaixo são histórico.

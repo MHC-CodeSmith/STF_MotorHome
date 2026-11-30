@@ -1,3 +1,12 @@
+# Revisão por anotações do grupo — 30/11/2026
+Usuário autorizou mesclar PR13 e atender integralmente às anotações transcritas
+sobre relatorio_v2_261130_222322.pdf. PR13 mesclado em6bdea39. Branch desta rodada:
+revisao/anotacoes-relatorio-20261130, worktree/tmp/stf-ci-repair. Checklist em
+ docs/ANOTACOES_E_PERGUNTAS_REVISAO_RELATORIO.md. Preservar a referência CFD
+preliminar e os cálculos válidos; sem nova campanha CFD, sem alterar PR12/roteiro.
+Recarga de serviços usada nos resultados: alvo100%, reserva20% no caso nominal.
+Não declarar meta inferior sem reexecutar. Horas ao volante nominal312,50h.
+
 # Identidade dos commits — 30/11/2026
 O usuário corrigiu a autoria: usar MHC-CodeSmith, nunca a identidade Murilo herdada
 da configuração global. Configuração local: user.name=MHC-CodeSmith;

@@ -1,33 +1,12 @@
 \section{Revisão bibliográfica}
 \label{sec:revisao}
 \subsection{Motorhomes elétricos e veículos solares existentes}
-A eletrificação do motorhome pode partir de um utilitário comercial ou de uma
-carroceria concebida para reduzir o consumo. As referências do enunciado
-exemplificam essas abordagens. O Arrow ONE é um utilitário elétrico nacional
-voltado à logística urbana; o fabricante publica comprimento de 6,2 m,
-PBT de 5300 kg e carga útil de até 2000 kg \cite{arrowone}. Sua existência
-fundamenta o uso de uma plataforma comercial, mas a autonomia urbana anunciada
-não representa um veículo convertido, carregado e alimentado apenas pelo sol.
-
-O EVolve, da Vegini, demonstra a integração de dormitórios, cozinha e banheiro
-em um motorhome elétrico \cite{vegini}. Essa referência responde à necessidade
-de habitação, sem provar autossuficiência energética da viagem. Já o Stella Vita,
-do Solar Team Eindhoven, foi concebido para utilizar geração solar tanto na
-propulsão quanto nos serviços. A universidade registra 17,5 m² de painéis com
-o teto aberto e uma viagem de demonstração de 3000 km \cite{stella,tuevita}.
-O alcance divulgado de até 730 km combina bateria cheia e dia ensolarado:
-não é uma autonomia diária exclusivamente solar nem um resultado transferível
-ao Aurora, que tem outra massa, carroceria, área e rotina habitável.
-\begin{table}[htbp]\centering\small
-\caption{Referências do enunciado e sua contribuição ao projeto.}
-\begin{tabularx}{\linewidth}{lXX}
-\toprule Referência & O que demonstra & Consequência para o Aurora \\
-\midrule
-Arrow ONE & Plataforma elétrica comercial nacional & Comparar capacidade, dimensões e integração; preservar dados próprios do E-Ducato \\
-Vegini EVolve & Habitação completa sobre veículo elétrico & Incluir demandas de cozinha, banho e descanso no balanço \\
-Stella Vita & Projeto orientado à geração e à eficiência & Avaliar conjuntamente área solar, arrasto e rotina, sem copiar sua autonomia \\
-\bottomrule\end{tabularx}
-\end{table}
+As referências do enunciado mostram três contribuições distintas: o Arrow ONE
+exemplifica a plataforma elétrica comercial; o Vegini EVolve mostra a integração
+da habitação; e o Stella Vita relaciona geração solar a uma carroceria concebida
+para baixo consumo \cite{arrowone,vegini,stella,tuevita}. Elas ajudam a formular
+o Aurora como uma conversão completa cujo balanço inclui a vida a bordo,
+sem transferir autonomias de veículos com outras massas, áreas solares ou rotinas.
 
 Adota-se o E-Ducato para aproveitar seu trem de força e uma configuração
 documentada pelo fabricante \cite{fiatsk}. Essa escolha facilita a especificação
@@ -36,32 +15,43 @@ portanto, quanto a captação solar consegue sustentar nessa conversão, em vez 
 pressupor o desempenho de um protótipo concebido desde o início para rodar ao sol.
 
 \subsection{Geração, armazenamento e gestão da energia}
-O programa IEA PVPS distingue a geração fotovoltaica embarcada da recarga por
-uma instalação solar externa. Sua síntese sobre fotovoltaicos integrados a
-veículos destaca a eficiência dos módulos, as restrições de massa e a gestão
-da transferência entre armazenamento de baixa e alta tensão \cite{ieavipv}.
-No Aurora, a área disponível é ampliada com painéis portáteis durante as paradas;
-em contrapartida, transportar e montar esses módulos acrescenta massa e limita
-os horários de condução.
+O programa \emph{Photovoltaic Power Systems} da Agência Internacional de
+Energia (IEA PVPS) reúne estudos sobre sistemas fotovoltaicos. Seu trabalho
+sobre integração em veículos destaca que a área embarcada, a massa e a
+transferência de energia para a tração limitam o aproveitamento do sol
+\cite{ieavipv}. No Aurora, essa limitação orienta a decisão de complementar
+o teto com portáteis nas paradas: amplia-se a captação sem aumentar a área
+permanente da carroceria, ao custo de transportar, guardar e montar os módulos.
+A referência sustenta esses critérios; a solução concreta é uma decisão do grupo.
 
-Os módulos de silício monocristalino com contatos traseiros foram comparados
-pelas fichas Maxeon: potência por área, coeficiente térmico, dimensões e massa
-orientam a escolha \cite{maxeon}. Potência nominal em Wp não é energia diária:
-a irradiância no plano, a temperatura e as perdas determinam a produção ao longo
-do tempo. O modelo solar do pvlib permite representar posição solar e céu limpo;
-os dados ERA5 servem como comparação de radiação histórica para a viagem
-\cite{pvlibref,openmeteo}. O dia prescrito de São Carlos continua sendo a base
-comum dos itens que não estabelecem outra condição.
+Na escolha do teto, as fichas Maxeon permitem avaliar quatro critérios juntos:
+potência por área, para aproveitar a superfície limitada; dimensões, para
+acomodar quatro módulos no deck; massa, para conservar margem ao peso bruto total (PBT); e
+coeficiente térmico, para representar a perda de potência ao aquecer
+\cite{maxeon}. O arranjo escolhido reúne 1560 Wp em 7,07 m² e 76 kg, com coeficiente
+de potência de $-0{,}27$\%/K. Esses critérios são retomados na especificação e
+na geometria, em vez de usar apenas a maior potência nominal como justificativa.
 
-MPPT, inversor e bateria executam funções diferentes. O MPPT ajusta a operação
-do arranjo solar; o inversor fornece corrente alternada às cargas; a bateria
+Para passar de Wp a energia diária, calculam-se posição solar, irradiância
+no plano e temperatura dos módulos com o pvlib. Os dados ERA5 complementam
+a análise ao representar a variação histórica da radiação na viagem
+\cite{pvlibref,openmeteo}; não substituem o dia de São Carlos prescrito para
+a referência comum.
+
+O rastreador do ponto de máxima potência (MPPT, do inglês \emph{maximum
+power point tracking}) ajusta a tensão e a corrente de operação do arranjo
+solar para buscar a maior potência disponível naquele instante; o inversor fornece corrente alternada às cargas; a bateria
 desloca o uso da energia no tempo. As fichas Victron e Pylontech fornecem as
 características utilizadas na seleção \cite{victron,pylontech}. Mesmo havendo
 saldo de energia diário, a potência disponível pode ser insuficiente em um
-determinado instante. Por isso, a análise separa energia, potência, reservas de
-SOC e compatibilidade da interface com a bateria de tração.
+determinado instante. Por exemplo, um excedente cuja conversão daria menos de 0,38 kW na saída
+não habilita a recarga CC adotada, mesmo que a soma diária de energia seja
+positiva. Além disso, os serviços e a reposição de seu banco têm prioridade.
+É preciso conferir tanto o saldo diário quanto a disponibilidade de potência
+no horário em que a interface pode operar.
 
 \subsection{Desempenho veicular e sistemas térmicos}
+\subsubsection{Aerodinâmica}
 Gillespie e Hucho relacionam a demanda de propulsão ao rolamento e à aerodinâmica
 \cite{gillespie,hucho}. Em pista plana, sem vento, a força aerodinâmica cresce
 com o quadrado da velocidade e sua potência com o cubo. Por outro lado, reduzir
@@ -69,6 +59,7 @@ demais a velocidade aumenta o tempo em que os auxiliares consomem energia por
 quilômetro. Essa oposição fundamenta a busca de velocidade do item 29, mas
 seu resultado também depende dos horários de geração e das paradas.
 
+\subsubsection{Motores}
 As fichas de motores Bosch e EMRAX mostram que potência, torque e eficiência
 precisam ser associados ao regime de operação \cite{boschmotor,emrax}.
 Elas são comparáveis tecnológicos para explicar os fenômenos e a ordem de
@@ -76,6 +67,7 @@ grandeza das perdas, sem caracterizar o mapa não publicado do motor Fiat.
 Na conversão, essas perdas e o aquecimento Joule dos cabos tornam o projeto
 elétrico inseparável do térmico.
 
+\subsubsection{Térmica}
 A apostila e Incropera fundamentam os balanços de condução, convecção e radiação,
 a resistência térmica da envoltória, os trocadores e o circuito hidráulico
 \cite{apostila,incropera}. O estudo experimental de Neupane et al. em células

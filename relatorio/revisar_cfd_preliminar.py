@@ -77,8 +77,8 @@ def main():
                            if p.is_file() and p.name != 'auditoria.json'})
     (DATA/'auditoria.json').write_text(json.dumps(receipt, indent=2)+'\n')
     fmt = lambda x, n=4: f'{x:.{n}f}'.replace('.', ',')
-    lines = [r'\begin{table}[htbp]\centering\small',
-             r'\caption{Nova comparação da carroceria modificada: médias das últimas 500 iterações, não convergidas. Amplitude nas últimas 50; residual inicial do primeiro corretor de pressão da última iteração.}',
+    lines = [r'\begin{table}[H]\centering\small',
+             r'\caption{Comparação da carroceria modificada: médias das últimas 500 iterações, não convergidas. Amplitude nas últimas 50; residual inicial do primeiro corretor de pressão da última iteração.}',
              r'\label{tab:cfdpreliminar}',
              r'\begin{tabular}{lrrrr}\toprule',
              r'Configuração & $\overline{C_d}$ & $C_dA$ (m²) & Amplitude/média & Residual $p$ \\\midrule']

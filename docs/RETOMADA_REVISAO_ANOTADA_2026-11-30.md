@@ -1,0 +1,33 @@
+# Retomada da revisão anotada —30/11/2026
+
+Tarefa: usuário autorizou mergePR13 e atendimento integral às notas transcritas
+sobre `relatorio_v2_261130_222322.pdf`. PR13 mesclado em6bdea39; mainCI verde:
+https://github.com/MHC-CodeSmith/STF_MotorHome/actions/runs/46527670050 .
+
+Worktree `/tmp/stf-ci-repair`, branch `revisao/anotacoes-relatorio-20261130`.
+Identidade Git local MHC-CodeSmith/102363489+MHC-CodeSmith@users.noreply.github.com.
+Não alterar PR12/roteiro, geometria do deck, YAML ou resultados válidos. Sem CFD novo.
+
+Feito:69apontamentos rastreados em `docs/ANOTACOES_E_PERGUNTAS_REVISAO_RELATORIO.md`.
+Fontes editadas:relatorio.tex,revisao_bibliografica.tex,aerodinamica.tex,viagem_7000.tex,
+fundamentacao_matematica.tex; novo apendice_memorias.tex. Geradores de tabelas/legendas
+sincronizados. Nova curva0–100 e gráfico diagnósticoERA5 e−10%CdA em
+`relatorio/revisar_anotacoes_visuais.py`; recibo JSON em dados_revisao/.
+
+Conferido: recarga dos serviços até100% na missão nominal e geográfica; não existe
+meta inferior publicada. Nominal7000/22,4=312,50h (corrigida conclusão). ERA5 nominal
+para24/10/2025 05h05–05h10 com20%SOC e9,9216Wh não atendidos; queda do SOC antes,
+sem dado de chuva. Curva t90=10,708418s,t100sem limitador=12,534593s,raio0,372m.
+
+Entrega final131p; apêndice técnico p69, códigos p73.36arquivos/4247linhas.
+LaTeX sem warnings/referências indefinidas/overfull; páginas e gráficos inspecionados.
+9arquivos de macros comparados:143valores numéricos inalterados (só legendas de
+valores_i29.tex editadas);454arquivosCFD idênticos. Ver docs/REVISAO_ANOTADA_VALIDACAO.json.
+Verificadores somente leitura e Ruff passaram. Código de produção intacto.
+
+Falta publicar: commit/push, abrir PR da revisão e confirmar CI. O usuário
+pediu merge13 especificamente; não alterar/mesclar PR12. Artefatos e ZIP de
+fontes em /home/hipolito/artifacts/aurora_revisao_anotada_2026-11-30/.
+Python /tmp/tibira_review/review-venv/bin/python; gerar_anexo_codigos.py após
+alterar arquivo listado; compilação dirigida com latexmk -cd -pdf relatorio/relatorio.tex.
+Não rodar compilar.sh completo nesta etapa (regenera recibos e modelos).

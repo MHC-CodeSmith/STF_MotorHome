@@ -41,6 +41,11 @@ nem retirada de energia da habitação para criar autonomia adicional na traçã
 Em cada intervalo, a energia solar atende prioritariamente os serviços e a
 reposição de seu banco até 100\%. O excedente pode recarregar a tração somente
 parado, com rendimento CC de 90\% e potência mínima de saída de 0,38 kW.
+Essa regra de reposição até 100\% foi usada tanto na busca do dia repetido
+(Tabela~\ref{tab:balanco7000} e comparação 22,4/40/80 km/h) quanto nos casos
+geográficos, com lavanderia média ou semanal. As reservas 10/20\% são limites
+inferiores de descarga, não metas de recarga. Nenhum prazo publicado nesta
+versão foi recalculado com uma meta dos serviços inferior a 100\%.
 Esse piso representa a interface idealizada já discutida na especificação;
 não é característica comprovada de um carregador CCS2 comercial. Os painéis
 portáteis ficam recolhidos em movimento, com meia hora para montagem e meia
@@ -69,14 +74,12 @@ instante em que $x\ge7000$ km. O fluxograma da Figura~\ref{fig:fluxo_viagem}
 mostra a atualização desses estados.
 
 \subsection{Busca da velocidade e do horário}
-A busca varia a velocidade durante o movimento e o início de uma janela diária
-de até oito horas. Na etapa ampla foram avaliadas velocidades de 12 a 40 km/h,
-a cada 1 km/h, e partidas de 0 a 23h30, a cada meia hora, para duas combinações
-de reservas: 2784 casos com integração de cinco minutos. O refino considera
-$\pm1$ km/h a cada 0,1 km/h e $\pm45$ min a cada 15 min em torno dos líderes,
-com 294 casos e integração de um minuto. A orientação dos portáteis também é
-selecionada entre as alternativas do modelo solar; a solução escolhida usa 45°
-de inclinação, voltada ao norte.
+A busca compara velocidade e início da janela diária, mantendo até oito horas
+de condução. Foram 2784 combinações em passo de cinco minutos, seguidas de 294
+casos locais em passo de um minuto; as grades estão no código do
+Anexo~\ref{anexo:codigos}. A orientação selecionada dos portáteis é 45° norte.
+Buscar o horário também importa: partir no fim da tarde preserva a exposição
+dos portáteis ao sol, enquanto rodar de dia exige recolhê-los.
 
 Entre as políticas avaliadas, a melhor combinação é \textbf{\MissaoV\ km/h em movimento,
 janela 18--02h e prazo de \MissaoDias\ dias}, para reservas 10/20\%.
@@ -93,28 +96,20 @@ prazo desejado.}
 \label{fig:busca7000}
 \end{figure}
 
-O compromisso físico pode ser conferido pelo consumo em pista plana:
-\[
- e(v)=\frac{C_rmg+\tfrac12\rho C_dA v^2}{\eta}\,
-       \frac{1000}{3{,}6\times10^6}
-       +\frac{P_{aux}}{v_{\mathrm{km/h}}},
-\]
-com $v$ em m/s na primeira parcela, $P_{aux}$ em kW e $e$ em kWh/km.
-O mínimo analítico fica próximo de \MissaoVanalitica\ km/h. Velocidades menores
-prolongam o consumo dos auxiliares por quilômetro; velocidades maiores aumentam
-as perdas aerodinâmicas. O horário de partida ainda precisa ser verificado,
-pois dirigir durante o sol reduz o uso dos portáteis. O valor analítico orienta
-a busca, mas sozinho não fornece o menor tempo da missão.
+O mínimo analítico de consumo fica próximo de \MissaoVanalitica\ km/h
+(Apêndice~\ref{ap:memorias}): andar mais devagar prolonga o consumo auxiliar
+por quilômetro; andar mais rápido aumenta o arrasto. A agenda solar explica
+por que esse mínimo ainda precisa ser comparado pelo simulador de viagem.
 
 \subsection{Quanto uma redução de arrasto altera o prazo}
 Para medir o benefício possível da aerodinâmica, repetiu-se a missão alterando
 somente $C_dA$. A referência histórica de aproximadamente 3,017 m² foi comparada
-ao valor de 2,358 m² da CFD com painéis agora adotada como referência nominal. Isso representa uma redução de
+ao valor de 2,358 m² da CFD com painéis adotada como referência nominal. Isso representa uma redução de
 \ArrastoNovoReducao\% do produto, mas o resultado CFD continua preliminar e não
 convergido. Massa, geração, serviços, conversões, reservas e janela de condução
 foram mantidos, de modo que a comparação isola o efeito da resistência.
 
-Também foram testadas metas de 10 e 20\% abaixo desse novo $C_dA$, sem afirmar
+Também foram testadas metas de 10 e 20\% abaixo desse $C_dA$, sem afirmar
 que uma geometria já as alcança. Para cada hipótese, velocidades próximas ao
 mínimo analítico foram comparadas a cada 0,1 km/h, com integração de um minuto
 e partida fixa às 18h. A tabela apresenta o melhor prazo dessa busca local e,
@@ -135,7 +130,7 @@ O estudo indica examinar o perfil elevado da cabine adaptada e as transições
 entre teto, suportes e painéis como candidatos de projeto. Não se presume a
 economia de uma alteração ainda não calculada. Retirar os painéis também
 retiraria sua geração e exigiria outra comparação energética; não equivaleria
-a manter o FV e usar o coeficiente do veículo sem painéis. A nova CFD já substitui o arrasto nominal nos cálculos. As metas adicionais
+a manter o FV e usar o coeficiente do veículo sem painéis. A referência CFD equipada é a mesma nos cálculos nominais. As metas adicionais
 não representam alterações comprovadas na carroceria nem autonomia real: identificam a ordem de grandeza do benefício a perseguir.
 
 \subsection{Como a viagem transcorre e por que dura meses}
@@ -242,9 +237,31 @@ Com céu limpo variável, a política de \MissaoV\ km/h alcança o marco de 7000
 bateria ou de energia externa. Sob ERA5, a mesma política é interrompida
 em \GeoEraDias\ dias, após \GeoEraKm\ km, por insuficiência dos serviços;
 com lavanderia rateada, são \GeoEraMediaDias\ dias e \GeoEraMediaKm\ km.
-Esses são eventos de falha, não prazos de chegada. O despacho para na primeira
-demanda não atendida e não continua com SOC negativo ou exclusão silenciosa
-da carga habitável.
+Esses são eventos de interrupção, não prazos de chegada.
+A coluna ``Dia da chegada ou interrupção'' registra o encerramento; ``não
+atingiu'' significa que o marco de 7000 km não foi alcançado antes dele.
+
+O critério é energético em cada intervalo de cinco minutos. Se a demanda
+$E_{hab,k}$ excede $\max[0,E_{s,k}+E_{FV\to s,k}-2{,}88]$, a parcela restante
+não pode ser atendida sem cruzar a reserva dos serviços e a missão para.
+A tração atingir 9,8 kWh apenas suspende a condução até nova carga; não causa
+por si a interrupção quando a interface está disponível. Também se encerra
+a simulação por chegada a Chuí ou por fim do horizonte meteorológico;
+os três casos ERA5 da tabela encerraram por demanda habitável não atendida.
+
+No caso ERA5 a 22,4 km/h, os registros horários mostram que o maior SOC diário
+dos serviços caiu de 100\% em 19/10 para 96,3/80,2/63,9/44,5\% nos dias 20--23/10.
+No intervalo 05h05--05h10 de 24/10/2025, a potência FV era de cerca de 44 W,
+contra 286 W de demanda habitável; o banco atingiu 20\% e faltaram 9,92 Wh para
+atender o intervalo. A Figura~\ref{fig:interrupcao_era5} mostra a sequência.
+Isso identifica baixa reposição acumulada seguida de demanda não atendida;
+não se atribui a falha à chuva, pois precipitação não foi uma entrada do modelo.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{revisao_interrupcao_era5.png}
+\caption{Trecho final do caso ERA5 a 22,4 km/h: amostras horárias de geração e
+demanda dos serviços, e SOC do banco. A última amostra inclui o intervalo de
+interrupção de cinco minutos. O gráfico não resolve nuvens abaixo da escala horária.}
+\label{fig:interrupcao_era5}\end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{revisao_viagem_geografica.png}
 \caption{Mesma política de \MissaoV\ km/h e ciclo semanal: distância e menor SOC

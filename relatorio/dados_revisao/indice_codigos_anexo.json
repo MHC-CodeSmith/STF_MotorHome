@@ -41,7 +41,7 @@
   },
   {
     "path": "relatorio/revisar_cfd_preliminar.py",
-    "sha256": "ebab2913063b9dc97274704281cafcc8d70de2028440e93f5d537bec4afa4d3f",
+    "sha256": "bce85ecd7798edf7ea0ce0126a5cdeb027ff5139ad6a24947577d08317661a8c",
     "lines": 95
   },
   {
@@ -81,13 +81,18 @@
   },
   {
     "path": "relatorio/revisar_viagem.py",
-    "sha256": "4282a41b8b45c191e9704e6ac0d03b62c9e1d5a9656796958542bbb586d3d27d",
+    "sha256": "148297027e5036fe62348c323a23947025d67a39712931c77bdff3179d95c3af",
     "lines": 244
   },
   {
     "path": "relatorio/revisar_calculos.py",
     "sha256": "2e177c651d3c7a01ce28cec8c48c37e7079195e4d1631270f28805deda791b4b",
     "lines": 216
+  },
+  {
+    "path": "relatorio/revisar_anotacoes_visuais.py",
+    "sha256": "f74a537cb8b611720e5acad347f36a97ba31f4a5c63bf99a30147021cdffefa1",
+    "lines": 111
   },
   {
     "path": "src/motorhome/cabos_polares.py",

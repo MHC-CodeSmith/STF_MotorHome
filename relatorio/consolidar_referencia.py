@@ -49,7 +49,7 @@ def main():
                     fmt(curves[40]['kwh_km'],3),fmt(curves[80]['kwh_km'],3)])+r' \\')
         deck[a['label']]=curves
     table=r'''\begin{table}[htbp]\centering\small
-\caption{Nova comparação com a mesma massa e área de referência: potências e consumos no lado da bateria. Sem painéis é comparação de resistência, sem atribuir a ele a geração do teto equipado.}\label{tab:deck}
+\caption{Comparação com a mesma massa e área de referência: potências e consumos no lado da bateria. Sem painéis é comparação de resistência, sem atribuir a ele a geração do teto equipado.}\label{tab:deck}
 \begin{tabular}{lrrrrrr}\toprule
 Caso & $C_d$ & $C_dA$ [m²] & $P_{40}$ [kW] & $P_{80}$ [kW] & $e_{40}$ [kWh/km] & $e_{80}$ [kWh/km] \\\midrule
 '''+ '\n'.join(rows)+r'\bottomrule\end{tabular}\end{table}'

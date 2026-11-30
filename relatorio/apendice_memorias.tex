@@ -1,0 +1,125 @@
+\clearpage\section{Memórias complementares de montagem e cálculo}\label{ap:memorias}
+Os detalhes a seguir complementam as decisões do corpo do relatório. Mantêm-se
+as hipóteses e as pendências de montagem; os valores não representam ensaios físicos.
+
+\subsection{Portáteis: comparação, compatibilidade e retenção}
+Como as massas publicadas das alternativas não incluem acessórios, adota-se
+\SI{1}{kg} adicional por unidade. Com isso, os conjuntos Lightweight, ZOUPW e Renogy
+pesam, respectivamente, 44,8, 52,6 e 58,8 kg. As fichas são específicas do
+EcoFlow Lightweight, ZOUPW 450 W N-Type 16BB e Renogy RSP400LSC-G1 \cite{ecoflowlw,zoupw,renogy}.
+Não se confirmou equivalência deste último com o nome E.FLEX. A loja oficial indicava
+USD 495,99/unidade, sem estoque em 25/11: USD 1.983,96 por quatro, sem frete/impostos
+\cite{renogypreco}. O cenário principal mantém os EcoFlow atuais.
+
+Os quatro candidatos atendem à verificação por ficha do MPPT 150/60 em 2S2P: $V_{oc}$ frio abaixo de 150 V e
+$I_{sc}$ abaixo de 50 A. Os envelopes dobrados cabem no espaço de
+\qtyproduct{1,10 x 0,38 x 0,98}{m}, com retirada pelas portas traseiras; conectores e
+acessórios exigem conferência. Uma fileira leste--oeste ocupa 3,7--4,6 m por 1,7--2,2 m;
+para duas fileiras, a distância contra sombra às 9h é 3,7--4,8 m.
+
+A retenção dos \SI{84}{kg} usa $F=5mg=\SI{4,12}{kN}$: duas cintas independentes de pelo
+menos \SI{5}{kN} cada e contenção positiva. A resistência dos olhais OEM não foi demonstrada.
+
+
+
+\subsection{Envelopes dos equipamentos}
+\begin{table}[htbp]\centering\small
+\caption{Dimensões de integração, em metros; uma unidade por aparelho.}
+\begin{tabularx}{\linewidth}{lXp{5cm}}
+\toprule Elemento & Material / tipo & Envelope [m] \\\midrule
+Midea MRC10B2 & gabinete metálico/isolante, frigobar compressor & $0{,}450\times0{,}472\times0{,}860$ \\
+Lavanderia (reserva LG) & gabinete/tambor, envelope de estudo & $0{,}620\times0{,}600\times0{,}850$ \\
+Electrolux IE3TP & superfície vitrocerâmica, indução & $0{,}358\times0{,}280\times0{,}062$ \\
+Porta Potti 365 & conjunto sanitário polimérico & $0{,}427\times0{,}383\times0{,}414$ \\
+Cama / colchão & compensado/aço/espuma; materiais do item 17 & $1{,}950\times1{,}350\times0{,}120$ (colchão) \\
+Tanques limpa/cinza & polímero, envelopes estimados & $0{,}80\times0{,}50\times0{,}25$ / $0{,}70\times0{,}50\times0{,}20$ \\
+Boiler Quick B3 & reservatório metálico de 15 L, 500 W & $0{,}40^3$, envelope estimado \\
+Assentos, 2 & bancos com cinto e mecanismos OEM & massa/dimensões individuais na tara; não desmembradas \\
+\bottomrule\end{tabularx}\end{table}
+
+
+
+\subsection{Chapas e inventário}
+A maior utilização, 0,99, ocorre na chapa do boiler cheio (22 kg): 160×100×6 mm,
+5g lateral+1g vertical, CG a 0,30 m e excentricidade de 0,25 m.
+Essas chapas não foram somadas ao item 18 porque substituem reservas sem massa líquida
+conhecida. Somadas integralmente, levam a \SI{\MassaComChapas}{kg}, ainda com margem
+de \SI{\MargemComChapas}{kg}. Carga do teto e ancoragens OEM seguem sem confirmação.
+
+
+
+\subsection{Geometria e ajustes de montagem}
+O modelo mede 5,981 m de comprimento, 2,079 m de largura (2,491 com espelhos) e 2,688 m
+com o deck. Difere do catálogo em 17 mm a menos no comprimento e 29 mm a mais na largura.
+O layout A foi escolhido pelo acesso aos equipamentos; no B, os 474 mm disponíveis
+são 6 mm inferiores à extensão de porta de 480 mm exigida no envelope de referência.
+
+
+\subsection{Banco e verificação estrutural da cama}
+O banco US5000 fica sob a cama, com topo a 0,863 m do piso, 117 mm abaixo do estrado
+e 67 mm abaixo do quadro. Há folga de 1 mm ao poste e 2 mm entre o banco e o
+envelope de acesso do inversor, que já inclui 100 mm de espaço livre; os 2 mm
+não são a distância à carcaça. O suporte apoia no piso e sobre a caixa de roda estimada;
+sua utilização é 0,41 no aço e 0,31 nos parafusos a 5g.
+A elevação de 0,320 m e o avanço de 6 mm do banco, além do recuo de 60 mm do
+cooktop, foram transferidos aos momentos do inventário. O CG vertical passa de
+0,942 para 0,951 m, sem mudança de massa. A conferência dos envelopes também
+identifica invasão de 15 mm da viga da cama no espaço de serviço do inversor,
+embora não haja contato com sua carcaça. O detalhe exige reposicionar a viga ou
+o inversor antes de interpretar a montagem como solução de instalação.
+
+A cama utiliza compensado de 30 mm, quadro S235 50×50×3 mm e quatro postes 45×45×4 mm.
+Foram verificados duas pessoas de 80 kg, ajoelhamento com fator 2, 3g vertical sem
+ocupantes e 5g lateral. Adotam-se $E_{comp}=8$ GPa e resistência de cálculo 15,33 MPa,
+hipóteses a confirmar no painel; para o aço, $E=210$ GPa e $f_y=235$ MPa.
+\[
+ I=\frac{b^4-(b-2t)^4}{12},\quad \sigma=\frac{M}{I/(b/2)},\quad
+ \delta=\frac{5qL^4}{384EI}\leq L/300.
+\]
+\input{tabela_cama}
+O máximo é \UtilCama, nos postes; a longarina central também atende ao ajoelhamento.
+Quatro M8 classe 8.8 por base, com braço de 60 mm, atendem no aço; a amarração por
+quatro M8 à parede é complementar. Soldas, bases e arrancamento na carroceria não
+foram validados. A montagem por envelopes não constitui desenho de fabricação.
+
+
+
+\subsection{Premissas de massa e centro de gravidade}
+Para a posição do CG da base, o modelo adota 42\% da tara no eixo traseiro e altura de 0,78 m. As sensibilidades
+consideram frações de 35/42/50\% e alturas de 0,65/0,78/0,90 m, além de massa
+estimada e distribuição da água. Portanto, o CG e as reações nominais dependem
+dessa aproximação da base; não são valores medidos do E-Ducato.
+A massa líquida da estrutura da cama é de \SI{\MassaExtraCama}{kg}, descontada a
+reserva de 12 kg para evitar dupla contagem. No estudo da cama, o envelope estrutural de 30 kg de colchão/roupa é conservador; o inventário tem
+12 kg de colchão. A margem varia de \SIrange{\MargemMinA}{\MargemMaxA}{kg} nos casos do
+layout A. As chapas gerais são tratadas separadamente no item 15; cumprir o PBT não
+comprova os limites por eixo.
+
+
+
+\subsection{Velocidade de menor consumo no modelo plano}
+Com $v$ em m/s e $P_{aux}$ em W,
+\[
+ e(v)=\frac1{3600}\left(\frac{C_rmg}{\eta}
+ +\frac{\rho C_dA}{2\eta}v^2+\frac{P_{aux}}v\right).
+\]
+A derivada nula resulta em
+$v_{min}=[\eta P_{aux}/(\rho C_dA)]^{1/3}$.
+Esse mínimo de consumo não resolve a agenda da missão: janela de condução,
+montagem dos portáteis, reservas e potência mínima de recarga continuam
+sendo resolvidas intervalo a intervalo pelo simulador.
+
+\subsection{Sensibilidades complementares de consumo}
+Para distinguir as causas da variação de consumo, a Figura~\ref{fig:consumo_completo_ap}
+mostra 20 casos em que apenas um parâmetro muda por vez. A referência mantém a massa
+nominal, $C_d=\RefCd$, $C_r=0{,}012$, rendimento de 90\% e auxiliares de 700 W.
+As demais curvas alteram massa, arrasto, rolamento, rendimento ou auxiliares, sem
+mudar as condições ambientais. Assim, seus efeitos não são confundidos entre si.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.85\linewidth]{comparacao_consumo.png}
+\caption{Consumo a 40 e 80 km/h ao alterar um parâmetro por vez; os demais permanecem na referência.}
+\label{fig:consumo_completo_ap}
+\end{figure}
+A resistência ao rolamento afeta as duas velocidades, enquanto o arrasto pesa mais
+a 80 km/h. A energia dos auxiliares por quilômetro cresce quando se reduz a velocidade;
+nessa análise, 0 e 1400 W são sensibilidades deliberadas, sem alterar a escolha de 700 W.

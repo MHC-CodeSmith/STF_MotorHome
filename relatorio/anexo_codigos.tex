@@ -1,4 +1,4 @@
-\appendix
+
 \clearpage\section{Códigos utilizados nas simulações}\label{anexo:codigos}
 Este anexo atende à exigência do enunciado de incluir os códigos no próprio
 relatório. As listagens são lidas diretamente dos arquivos utilizados; cada
@@ -28,7 +28,7 @@ Item & Modelo e arquivos principais \\\midrule
 \bottomrule\end{tabularx}\end{table}
 \input{listings_caracteres}
 
-\clearpage\subsection{Referência e reprodução}
+\FloatBarrier\Needspace{8\baselineskip}\subsection{Referência e reprodução}
 \subsubsection*{Caminho único dos resultados}
 \noindent\path{relatorio/referencia_atual.py}\par
 \noindent{\footnotesize SHA-256: \texttt{92143981ac3e2939} (prefixo).}\par
@@ -46,7 +46,7 @@ Item & Modelo e arquivos principais \\\midrule
 \noindent{\footnotesize SHA-256: \texttt{6dd98c1beb0c4998} (prefixo).}\par
 \lstinputlisting[language=Python]{../scripts/executar_openfoam.py}
 
-\clearpage\subsection{Aerodinâmica — item 19}
+\FloatBarrier\Needspace{8\baselineskip}\subsection{Aerodinâmica — item 19}
 \subsubsection*{controlDict}
 \noindent\path{relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/controlDict}\par
 \noindent{\footnotesize SHA-256: \texttt{654f3dcde89aefda} (prefixo).}\par
@@ -65,10 +65,10 @@ Item & Modelo e arquivos principais \\\midrule
 \lstinputlisting[language=Python]{../relatorio/auditar_forcas_cfd.py}
 \subsubsection*{Médias e critérios de verificação}
 \noindent\path{relatorio/revisar_cfd_preliminar.py}\par
-\noindent{\footnotesize SHA-256: \texttt{ebab2913063b9dc9} (prefixo).}\par
+\noindent{\footnotesize SHA-256: \texttt{bce85ecd7798edf7} (prefixo).}\par
 \lstinputlisting[language=Python]{../relatorio/revisar_cfd_preliminar.py}
 
-\clearpage\subsection{Solar, consumo, despacho e viagem — itens 25 a 29}
+\FloatBarrier\Needspace{8\baselineskip}\subsection{Solar, consumo, despacho e viagem — itens 25 a 29}
 \subsubsection*{solar}
 \noindent\path{src/motorhome/solar.py}\par
 \noindent{\footnotesize SHA-256: \texttt{fc3ec7ead5d0e7ba} (prefixo).}\par
@@ -99,14 +99,18 @@ Item & Modelo e arquivos principais \\\midrule
 \lstinputlisting[language=Python]{../scripts/desenvolver_mecanica_termica.py}
 \subsubsection*{Reconstituição geográfica}
 \noindent\path{relatorio/revisar_viagem.py}\par
-\noindent{\footnotesize SHA-256: \texttt{4282a41b8b45c191} (prefixo).}\par
+\noindent{\footnotesize SHA-256: \texttt{148297027e5036fe} (prefixo).}\par
 \lstinputlisting[language=Python]{../relatorio/revisar_viagem.py}
 \subsubsection*{Hipóteses integradas e política diária com solar}
 \noindent\path{relatorio/revisar_calculos.py}\par
 \noindent{\footnotesize SHA-256: \texttt{2e177c651d3c7a01} (prefixo).}\par
 \lstinputlisting[language=Python]{../relatorio/revisar_calculos.py}
+\subsubsection*{Curva até100 km/h e diagnóstico da interrupção}
+\noindent\path{relatorio/revisar_anotacoes_visuais.py}\par
+\noindent{\footnotesize SHA-256: \texttt{f74a537cb8b61172} (prefixo).}\par
+\lstinputlisting[language=Python]{../relatorio/revisar_anotacoes_visuais.py}
 
-\clearpage\subsection{Cabos — item 30}
+\FloatBarrier\Needspace{8\baselineskip}\subsection{Cabos — item 30}
 \subsubsection*{cabos\_polares}
 \noindent\path{src/motorhome/cabos_polares.py}\par
 \noindent{\footnotesize SHA-256: \texttt{58f5f3033573be55} (prefixo).}\par
@@ -120,7 +124,7 @@ Item & Modelo e arquivos principais \\\midrule
 \noindent{\footnotesize SHA-256: \texttt{a333b4cf6bad5fa5} (prefixo).}\par
 \lstinputlisting[language=Python]{../scripts/fechar_i30_corrente_maxima.py}
 
-\clearpage\subsection{Cabine e climatização — itens 31 e 32}
+\FloatBarrier\Needspace{8\baselineskip}\subsection{Cabine e climatização — itens 31 e 32}
 \subsubsection*{cabine}
 \noindent\path{src/motorhome/cabine.py}\par
 \noindent{\footnotesize SHA-256: \texttt{00106dd8167b8163} (prefixo).}\par
@@ -146,7 +150,7 @@ Item & Modelo e arquivos principais \\\midrule
 \noindent{\footnotesize SHA-256: \texttt{c579f926d84d0551} (prefixo).}\par
 \lstinputlisting[language=Python]{../scripts/calcular_i32_protecao_parabrisa.py}
 
-\clearpage\subsection{Freios — item 33}
+\FloatBarrier\Needspace{8\baselineskip}\subsection{Freios — item 33}
 \subsubsection*{Modelo de condução r--z}
 \noindent\path{src/motorhome/freios_axisimetricos.py}\par
 \noindent{\footnotesize SHA-256: \texttt{35594cc44165416b} (prefixo).}\par
@@ -156,7 +160,7 @@ Item & Modelo e arquivos principais \\\midrule
 \noindent{\footnotesize SHA-256: \texttt{5ca347d34e638a2a} (prefixo).}\par
 \lstinputlisting[language=Python]{../scripts/integrar_freios_massa.py}
 
-\clearpage\subsection{Bateria, bomba e radiador — itens 34 e 35}
+\FloatBarrier\Needspace{8\baselineskip}\subsection{Bateria, bomba e radiador — itens 34 e 35}
 \subsubsection*{bateria\_carga}
 \noindent\path{src/motorhome/bateria_carga.py}\par
 \noindent{\footnotesize SHA-256: \texttt{d00b26a51b06eec8} (prefixo).}\par

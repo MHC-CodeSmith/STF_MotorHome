@@ -28,7 +28,9 @@ Prova versionada: `docs/REPARO_CI_POS_PR11_VALIDACAO.json`.
 ## Publicação
 Reparo publicado no commit `c2eec1205d46a77395f2cf1a0897175a8976bbee`, autoria
 MHC-CodeSmith. PR: https://github.com/MHC-CodeSmith/STF_MotorHome/pull/13 .
-Aguardar CI remoto verde e revisão/mesclagem do reparo. PR #12 continua intacto.
+CI remoto do PR13 passou (307 testes, ambos os verificadores). Usuário autorizou
+a mesclagem em seguida; PR13 mesclado em main no commit6bdea39a25506bb0ca6d8b0505f3f92d92b28a62.
+PR #12 continua intacto.
 Autoria local corrigida para MHC-CodeSmith, e-mail
 `102363489+MHC-CodeSmith@users.noreply.github.com`; não reescrever main publicada.
 

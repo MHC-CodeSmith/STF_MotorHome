@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "base_commit": "371dfe22a54ca0fcb125492a68b55a4263ae77e3",
+  "base_commit": "6bdea39a25506bb0ca6d8b0505f3f92d92b28a62",
   "scenario": "maxeon1560_cfd_modificado_20261130",
   "items": 35,
   "tests_passed": 307,
@@ -14,37 +14,37 @@
   "physical_component_tests": false,
   "published_by_this_lane": true,
   "code_appendix_in_pdf": true,
-  "code_files": 35,
-  "code_lines": 4136,
-  "code_appendix_pdf_page": 67,
+  "code_files": 36,
+  "code_lines": 4247,
+  "code_appendix_pdf_page": 73,
   "deck_position_preserved": true,
   "eight_authors_preserved": false,
   "configuration_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
   "pdfs": {
     "Aurora_Solar_Revisado.pdf": {
-      "pages": 126,
-      "bytes": 9338414,
-      "sha256": "286a664db3671de930ebacbbdd56e128a0b6f2b9635c6e492788178ab68f526e"
+      "pages": 131,
+      "bytes": 9547334,
+      "sha256": "28aff01f041138d1937ea84c603b7496c6c148ba539c18cafe3257f9f266bc48"
     },
     "Aurora_Solar_Revisado_Destaques_Amarelos.pdf": {
-      "pages": 126,
-      "bytes": 14615197,
-      "sha256": "915cc0ed9293ac18ada419158b80e3582a5bef43901b94e13bde184c6a503a57"
+      "pages": 131,
+      "bytes": 11106650,
+      "sha256": "a5b65c28accc9cd6dca0b364a1d0a83865664c646a6f4160025b53cca930cfcc"
     },
     "Aurora_Solar_Antes_e_Depois.pdf": {
-      "pages": 4,
-      "bytes": 37223,
-      "sha256": "ae84a0c05136272970a63ee38a87661d82a11ea7172da300c9066ae0adec8fe2"
+      "pages": 2,
+      "bytes": 29161,
+      "sha256": "aacc13ccb2565d1d91835cf98ab8f6c720d369b01a294606466bd6f71f7d962b"
     }
   },
   "highlighting": {
-    "changed_words": 34633,
-    "highlighted_lines": 9334,
-    "highlight_annotations": 827,
-    "figure_frames": 29,
-    "pages": 126,
-    "original_sha256": "960585d464a2366fe278b05e422c43b3544556286f7f25ba5be644985ece85c6",
-    "revised_sha256": "286a664db3671de930ebacbbdd56e128a0b6f2b9635c6e492788178ab68f526e"
+    "changed_words": 6089,
+    "highlighted_lines": 1054,
+    "highlight_annotations": 268,
+    "figure_frames": 3,
+    "pages": 131,
+    "original_sha256": "286a664db3671de930ebacbbdd56e128a0b6f2b9635c6e492788178ab68f526e",
+    "revised_sha256": "28aff01f041138d1937ea84c603b7496c6c148ba539c18cafe3257f9f266bc48"
   },
   "adopted_reference": {
     "cd": 0.47023473324,
@@ -80,7 +80,7 @@
   "author_missing_nusp": [
     "Herick"
   ],
-  "editorial_revision": "2026-11-30 template e apoio visual",
+  "editorial_revision": "Revisão dos69apontamentos transcritos pelo grupo",
   "typography": "Computer Modern (CM-Super), corpo12pt",
   "page_organization_preserved": true,
   "template_reference": "Código e logotipos fornecidos pelo usuário na conversa em30/11/2026; não foi necessário ler o ZIP.",
@@ -112,5 +112,25 @@
     "proof": "docs/REPARO_CI_POS_PR11_VALIDACAO.json",
     "report_numbers_unchanged": true,
     "historical_results_genuinely_reexecuted": true
+  },
+  "technical_appendix_pdf_page": 69,
+  "review_notes": "docs/ANOTACOES_E_PERGUNTAS_REVISAO_RELATORIO.md",
+  "code_and_values_proof": "relatorio/dados_revisao/revisao_anotacoes_visuais.json",
+  "numerical_values_preserved": {
+    "macro_files": 9,
+    "numeric_macros_compared": 143,
+    "numeric_changes": {},
+    "cfd_files_compared": 454,
+    "cfd_changes": [],
+    "new_physical_tests": false,
+    "new_cfd_campaign": false,
+    "nominal_driving_h": 312.5
+  },
+  "ci_main_after_pr13": "https://github.com/MHC-CodeSmith/STF_MotorHome/actions/runs/46527670050",
+  "publication_revision": {
+    "branch": "revisao/anotacoes-relatorio-20261130",
+    "status": "prepared_for_publication",
+    "author": "MHC-CodeSmith",
+    "pr12_modified": false
   }
 }
