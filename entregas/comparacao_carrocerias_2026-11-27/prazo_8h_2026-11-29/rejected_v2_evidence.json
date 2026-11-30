@@ -1,0 +1,52 @@
+[
+  {
+    "case": "02_modificado_a_sem_paineis",
+    "log": "/home/hipolito/stf-aero-cache/physical_deadline_8h_v2_20261129/probe_co10/02_modificado_a_sem_paineis/log.pimpleFoam",
+    "last_time": [
+      "0.103378623438"
+    ],
+    "last_cd": [
+      "0.44803915"
+    ],
+    "last_Courant_mean_max": [
+      [
+        "0.020461151",
+        "47.244052"
+      ],
+      [
+        "0.004346271",
+        "18.199135"
+      ],
+      [
+        "0.0023864695",
+        "24.248026"
+      ]
+    ],
+    "reason": "Co overshoot and Cd departure in bare case; candidate rejected before completing screen"
+  },
+  {
+    "case": "02_modificado_b_com_paineis",
+    "log": "/home/hipolito/stf-aero-cache/physical_deadline_8h_v2_20261129/probe_co10/02_modificado_b_com_paineis/log.pimpleFoam",
+    "last_time": [
+      "0.105414150941"
+    ],
+    "last_cd": [
+      "0.46754606"
+    ],
+    "last_Courant_mean_max": [
+      [
+        "0.019788965",
+        "6.8770599"
+      ],
+      [
+        "0.022487446",
+        "7.8074285"
+      ],
+      [
+        "0.024854627",
+        "11.241967"
+      ]
+    ],
+    "reason": "Co overshoot and Cd departure in bare case; candidate rejected before completing screen"
+  }
+]

@@ -1,3 +1,5 @@
+> **Estado CFD vigente (30/11): [RETOMADA_CFD_2026-11-30.md](RETOMADA_CFD_2026-11-30.md)** — campanha concluída; Cd 0,4056/0,4702 preliminares não convergidos, aceitos pelo usuário para o escopo acadêmico; decisão enviada à revisão. Trechos abaixo sobre execução ativa são históricos.
+
 > **CFD em andamento (29/11): [RETOMADA_CFD_2026-11-29.md](RETOMADA_CFD_2026-11-29.md)** — decisões, resultados preliminares, serviços ativos e pendências. Para o relatório anterior, [RETOMADA_CURTA.md](RETOMADA_CURTA.md). Os registros abaixo mantêm o histórico.
 
 # Conferência dos anexos — redação final vigente

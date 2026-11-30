@@ -1,0 +1,44 @@
+{
+  "updated_unix": 1796013065.5695968,
+  "status": "finished",
+  "cases": [
+    {
+      "stage": "high_order",
+      "steps": 650,
+      "last_cd": 0.40276733,
+      "mean_cd_last500": 0.4056232132,
+      "cd_range_last50_relative": 0.006434515107311866,
+      "last_initial_residuals": {
+        "p": 0.0034068996,
+        "Ux": 0.00031503355,
+        "Uy": 0.0049475312,
+        "Uz": 0.0016808293,
+        "k": 0.00049923848,
+        "omega": 0.00010200415
+      },
+      "solver_converged": false,
+      "accepted": false,
+      "upwind_stage_not_final_result": false,
+      "case": "02_modificado_a_sem_paineis"
+    },
+    {
+      "stage": "high_order",
+      "steps": 650,
+      "last_cd": 0.46911129,
+      "mean_cd_last500": 0.47023473324000004,
+      "cd_range_last50_relative": 0.013310254097087505,
+      "last_initial_residuals": {
+        "p": 0.003523827,
+        "Ux": 0.00042151908,
+        "Uy": 0.0055319691,
+        "Uz": 0.0021242503,
+        "k": 0.0010658053,
+        "omega": 5.3265657e-05
+      },
+      "solver_converged": false,
+      "accepted": false,
+      "upwind_stage_not_final_result": false,
+      "case": "02_modificado_b_com_paineis"
+    }
+  ]
+}

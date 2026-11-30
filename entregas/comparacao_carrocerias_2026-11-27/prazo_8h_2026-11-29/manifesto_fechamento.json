@@ -1,0 +1,167 @@
+{
+  "recorded_at": "2026-11-30T14:09:44.734196-03:00",
+  "purpose": "Local final CFD evidence inventory; no publication authorization implied",
+  "results": [
+    {
+      "case": "02_modificado_a_sem_paineis",
+      "Cd_iterative_mean_last500": 0.4056232132,
+      "CdA_m2": 2.0341786479387363,
+      "drag_N_at_80kmh": 552.4929550569581,
+      "aerodynamic_power_W_at_80kmh": 12277.621100711744,
+      "elapsed_s_all_stages": 5435.9192204980645,
+      "strict_iterative_acceptance": false,
+      "physical_validation": false
+    },
+    {
+      "case": "02_modificado_b_com_paineis",
+      "Cd_iterative_mean_last500": 0.47023473324000004,
+      "CdA_m2": 2.358201953802716,
+      "drag_N_at_80kmh": 640.4992832845791,
+      "aerodynamic_power_W_at_80kmh": 14233.317263990803,
+      "elapsed_s_all_stages": 6026.20981720509,
+      "strict_iterative_acceptance": false,
+      "physical_validation": false
+    }
+  ],
+  "local_artifacts": [
+    {
+      "path": "entregas/comparacao_carrocerias_2026-11-27/prazo_8h_2026-11-29/02_modificado_a_sem_paineis_steady_history.csv",
+      "bytes": 23834,
+      "sha256": "980f9ab252693248a053024d707d0fb0c607e7f76ccab385e668cc0d03fab8ab"
+    },
+    {
+      "path": "entregas/comparacao_carrocerias_2026-11-27/prazo_8h_2026-11-29/02_modificado_b_com_paineis_steady_history.csv",
+      "bytes": 23826,
+      "sha256": "d6ee87ef8b4d86842a9f478f549c2f654639904640c0317f4c4c3f383d24ce6e"
+    },
+    {
+      "path": "entregas/comparacao_carrocerias_2026-11-27/prazo_8h_2026-11-29/FECHAMENTO.md",
+      "bytes": 1225,
+      "sha256": "e53654051aa4a4870b2a15b49a55c6fbf61d81761ae3c69eaf75c96dff13a9c2"
+    },
+    {
+      "path": "entregas/comparacao_carrocerias_2026-11-27/prazo_8h_2026-11-29/fechamento_cfd_8h.pdf",
+      "bytes": 32204,
+      "sha256": "409355b68748676770dafc34a4f01afa7a603214441bb958e6e1ef5cb828d4e6"
+    },
+    {
+      "path": "entregas/comparacao_carrocerias_2026-11-27/prazo_8h_2026-11-29/final_status.json",
+      "bytes": 8235,
+      "sha256": "2958af51b881348007fa90dd3df6335a0776ed84789704a8d03ac050c9e2c866"
+    },
+    {
+      "path": "entregas/comparacao_carrocerias_2026-11-27/prazo_8h_2026-11-29/rejected_two_pressure_status.json",
+      "bytes": 370,
+      "sha256": "3e9e090da810150188766de4167f367bf6d1d826e2f757da4fea8c4a3f51f85b"
+    },
+    {
+      "path": "entregas/comparacao_carrocerias_2026-11-27/prazo_8h_2026-11-29/rejected_v2_evidence.json",
+      "bytes": 1196,
+      "sha256": "5b0bbf55080df03216d8d16bfa24f172ca8edde63271786539a25ef490a4f0d8"
+    },
+    {
+      "path": "entregas/comparacao_carrocerias_2026-11-27/prazo_8h_2026-11-29/runner_rejected_two_pressure.py",
+      "bytes": 12123,
+      "sha256": "0ede39586ad7e5dba6a1e7432518047543bc51120e8119df5c0c0a7fe4c9e579"
+    },
+    {
+      "path": "entregas/comparacao_carrocerias_2026-11-27/prazo_8h_2026-11-29/status.json",
+      "bytes": 2053,
+      "sha256": "2b86e0b3e4190d1e1c6154c93a67de7affb64d8757f50342a43dca9f3ae12887"
+    },
+    {
+      "path": "entregas/comparacao_carrocerias_2026-11-27/prazo_8h_2026-11-29/steady_live.json",
+      "bytes": 1183,
+      "sha256": "f8aaa3dc72ae1699c515c169ac4fa6a1b928b04ae306cb72d9900c38e249c2b7"
+    },
+    {
+      "path": "entregas/comparacao_carrocerias_2026-11-27/prazo_8h_2026-11-29/steady_status.json",
+      "bytes": 4552,
+      "sha256": "9a12332ed3bc36af588551c2247e953b2c9a027e9f40fba69c040de2596b19ce"
+    }
+  ],
+  "external_cache_evidence": [
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_a_sem_paineis/log.high_order",
+      "bytes": 1117599,
+      "sha256": "7e313f58f62dff5a93a492f935b72127d1504148d879055aa458d5faa3da4f29"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_a_sem_paineis/log.upwind_stabilisation",
+      "bytes": 259645,
+      "sha256": "05f34587f83d7b1123a3aa766e80204ebf64511b8f78473985d9045a83ca4e56"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_a_sem_paineis/stage_inputs/high_order/controlDict",
+      "bytes": 869,
+      "sha256": "45f8015b536e28f30281f0101dccb4e2e395ebf89b5b7ec51300950adbcba0d1"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_a_sem_paineis/stage_inputs/high_order/fvSchemes",
+      "bytes": 603,
+      "sha256": "e77b511554a01e7c517496a8311b13ca9cadb312db398ae25f0022f02db06e4e"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_a_sem_paineis/stage_inputs/high_order/fvSolution",
+      "bytes": 458,
+      "sha256": "13f611af400dfc722f155eb6cd163342abab37b22817664d819122757333147e"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_a_sem_paineis/stage_inputs/upwind_stabilisation/controlDict",
+      "bytes": 869,
+      "sha256": "933aa37fd634d38981b8e3fb1beaf76c2dae99d7b4bc22023f69a273f4938e49"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_a_sem_paineis/stage_inputs/upwind_stabilisation/fvSchemes",
+      "bytes": 589,
+      "sha256": "5dfaad3da2e252e6db87ba9d9188f93b0510653a40d1a3701b1ad2677248f491"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_a_sem_paineis/stage_inputs/upwind_stabilisation/fvSolution",
+      "bytes": 458,
+      "sha256": "13f611af400dfc722f155eb6cd163342abab37b22817664d819122757333147e"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_b_com_paineis/log.high_order",
+      "bytes": 1116185,
+      "sha256": "71bb83df95c75244b63a6ada0b365433344bfd5784eb828f8e5f7a72c49e6831"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_b_com_paineis/log.upwind_stabilisation",
+      "bytes": 259982,
+      "sha256": "99b533aee10c285e6a76700fe668db850fe974697513983f1bbac049c24f468b"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_b_com_paineis/stage_inputs/high_order/controlDict",
+      "bytes": 874,
+      "sha256": "654f3dcde89aefdaebf31fb108685327df72f7d89539ab8b72860484c04b0826"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_b_com_paineis/stage_inputs/high_order/fvSchemes",
+      "bytes": 603,
+      "sha256": "e77b511554a01e7c517496a8311b13ca9cadb312db398ae25f0022f02db06e4e"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_b_com_paineis/stage_inputs/high_order/fvSolution",
+      "bytes": 458,
+      "sha256": "13f611af400dfc722f155eb6cd163342abab37b22817664d819122757333147e"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_b_com_paineis/stage_inputs/upwind_stabilisation/controlDict",
+      "bytes": 874,
+      "sha256": "5a8d003c750f1f81c2e29ee7280cdf9be275f71fac2f206992288ef61890d8c0"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_b_com_paineis/stage_inputs/upwind_stabilisation/fvSchemes",
+      "bytes": 589,
+      "sha256": "5dfaad3da2e252e6db87ba9d9188f93b0510653a40d1a3701b1ad2677248f491"
+    },
+    {
+      "path": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_b_com_paineis/stage_inputs/upwind_stabilisation/fvSolution",
+      "bytes": 458,
+      "sha256": "13f611af400dfc722f155eb6cd163342abab37b22817664d819122757333147e"
+    }
+  ],
+  "checkpoint_fields_location": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_*/processor*/",
+  "checkpoint_field_hashes_computed": false
+}

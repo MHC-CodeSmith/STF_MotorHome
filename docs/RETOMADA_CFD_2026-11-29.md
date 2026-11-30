@@ -1,3 +1,5 @@
+> **Estado CFD vigente (30/11): [RETOMADA_CFD_2026-11-30.md](RETOMADA_CFD_2026-11-30.md)** — campanha concluída; Cd 0,4056/0,4702 preliminares não convergidos, aceitos pelo usuário para o escopo acadêmico; decisão enviada à revisão. Trechos abaixo sobre execução ativa são históricos.
+
 # Retomada CFD — 29/11/2026, 23:27 BRT
 
 **Atualização prioritária (~23:44): usuário impôs prazo máximo de oito horas. Ler `docs/AUDITORIA_CFD_AULA_E_PRAZO_8H.md`. Nova unit `stf-aero-deadline-8h-20261129` faz triagem CPU Co5/10 em paralelo, com porta de precisão/custo antes da continuação física. Malha fina está congelada; referência física antiga segue temporariamente. Timer independente `stf-aero-close-8h-20261129.timer` encerra os executores da frente e gera fechamento local até ~07:39 BRT de 30/11. Estado vivo em `OUT/prazo_8h_2026-11-29/status.json`. Não confundir com o plano anterior de vários dias.**

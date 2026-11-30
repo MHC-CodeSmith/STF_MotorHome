@@ -1,3 +1,5 @@
+> **Estado CFD vigente (30/11): [RETOMADA_CFD_2026-11-30.md](RETOMADA_CFD_2026-11-30.md)** — campanha concluída; Cd 0,4056/0,4702 preliminares não convergidos, aceitos pelo usuário para o escopo acadêmico; decisão enviada à revisão. Trechos abaixo sobre execução ativa são históricos.
+
 > **Campanha CFD atual (29/11): [RETOMADA_CFD_2026-11-29.md](RETOMADA_CFD_2026-11-29.md).** Este documento preserva o histórico do relatório anterior.
 
 # Retomada rápida — STF, 25/11/2026
