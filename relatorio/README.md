@@ -1,7 +1,10 @@
 # Relatório revisado pelas anotações do grupo
 
 - [Relatório final](relatorio.pdf):131p; memória técnica p69 e códigos p73.
-- [Alterações desta rodada em amarelo](Aurora_Solar_Revisado_Destaques_Amarelos.pdf), comparadas à edição anterior126p da main6bdea39.
+- [Alterações desta rodada em amarelo](Aurora_Solar_Revisado_Destaques_Amarelos.pdf), **somente PR13 → PR14**, usando o PDF limpo de126p publicado após o merge6bdea39.
+  Sem acumular amarelos antigos; capa, sumário, cabeçalhos, paginação e sequências
+  idênticas apenas deslocadas (oito palavras ou mais) ficam sem marcação.
+  Figuras novas/regeneradas recebem borda amarela; exclusões constam do quadro antes/depois.
 - [Quadro antes/depois](Aurora_Solar_Antes_e_Depois.pdf).
 - [Checklist dos69apontamentos](../docs/ANOTACOES_E_PERGUNTAS_REVISAO_RELATORIO.md).
 
@@ -15,6 +18,11 @@ Reprodução dirigida: `PYTHONPATH=src python relatorio/revisar_anotacoes_visuai
 `python relatorio/gerar_anexo_codigos.py`, `latexmk -cd -pdf relatorio/relatorio.tex`.
 O código da recarga permanece sem alterações; a nova ilustração não roda CFD
 nem outra busca de missão. O PR13 foi mesclado com CI verde; PR12/roteiro intactos.
+
+Para reproduzir apenas esta marcação: exporte `git show 6bdea39:relatorio/relatorio.pdf`
+para um PDF-base e execute `python relatorio/destacar_revisao_pr13_pr14.py --original BASE.pdf`.
+O gerador confere o SHA-256 da base e parte do PDF revisado sem anotações.
+Recibo: `dados_revisao/destaques_pr13_pr14.json`. O PDF limpo permanece idêntico.
 
 Os registros abaixo descrevem as etapas anteriores.
 

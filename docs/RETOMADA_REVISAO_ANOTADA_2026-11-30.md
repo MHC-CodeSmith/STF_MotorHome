@@ -26,9 +26,16 @@ valores_i29.tex editadas);454arquivosCFD idênticos. Ver docs/REVISAO_ANOTADA_VA
 Verificadores somente leitura e Ruff passaram. Código de produção intacto.
 
 Publicação: commit4412ad1ce14cf0f2de23a1e72390a9055ef82eed, autoriaMHC-CodeSmith.
-PR14: https://github.com/MHC-CodeSmith/STF_MotorHome/pull/14 . CI em execução;
-confirmar antes de concluir. PR13 já mesclado e main verde; PR12 intacto.
+PR14: https://github.com/MHC-CodeSmith/STF_MotorHome/pull/14 . CI da edição
+b41e2a2 aprovado:307testes e os dois verificadores passaram. PR13 já mesclado e main verde; PR12 intacto.
 Artefatos e ZIP em /home/hipolito/artifacts/aurora_revisao_anotada_2026-11-30/.
 Python /tmp/tibira_review/review-venv/bin/python; gerar_anexo_codigos.py após
 alterar arquivo listado; compilação dirigida com latexmk -cd -pdf relatorio/relatorio.tex.
 Não rodar compilar.sh completo nesta etapa (regenera recibos e modelos).
+
+Pedido posterior: amarelo apenas entre PR13 e PR14. Gerador específico em
+relatorio/destacar_revisao_pr13_pr14.py; base6bdea39/PDF SHA286a664d…,
+recibo dados_revisao/destaques_pr13_pr14.json. PDF amarelo substituído, sem
+acumular destaques: exclui sumário/paginação e filtra texto idêntico deslocado.
+PDF limpo continua SHA28aff01f…;131p,222anotações textuais e3bordas de figuras.
+Visual conferido; comparação de texto das131p é idêntica ao PDF limpo.

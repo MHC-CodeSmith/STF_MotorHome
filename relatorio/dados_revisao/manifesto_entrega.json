@@ -28,8 +28,8 @@
     },
     "Aurora_Solar_Revisado_Destaques_Amarelos.pdf": {
       "pages": 131,
-      "bytes": 11106650,
-      "sha256": "a5b65c28accc9cd6dca0b364a1d0a83865664c646a6f4160025b53cca930cfcc"
+      "bytes": 10871152,
+      "sha256": "8358835eafd56d86f7bb219a8a13a31bb1c2d20516ffa00b897a66e2b1af4de5"
     },
     "Aurora_Solar_Antes_e_Depois.pdf": {
       "pages": 2,
@@ -38,13 +38,21 @@
     }
   },
   "highlighting": {
-    "changed_words": 6089,
-    "highlighted_lines": 1054,
-    "highlight_annotations": 268,
-    "figure_frames": 3,
+    "scope": "Somente alterações do relatório entre PR13 e PR14",
+    "base_commit": "6bdea39a25506bb0ca6d8b0505f3f92d92b28a62",
+    "base_pdf_sha256": "286a664db3671de930ebacbbdd56e128a0b6f2b9635c6e492788178ab68f526e",
+    "revised_pdf_sha256": "28aff01f041138d1937ea84c603b7496c6c148ba539c18cafe3257f9f266bc48",
+    "output_pdf_sha256": "8358835eafd56d86f7bb219a8a13a31bb1c2d20516ffa00b897a66e2b1af4de5",
     "pages": 131,
-    "original_sha256": "286a664db3671de930ebacbbdd56e128a0b6f2b9635c6e492788178ab68f526e",
-    "revised_sha256": "28aff01f041138d1937ea84c603b7496c6c148ba539c18cafe3257f9f266bc48"
+    "comparison_tokens_before_moved_text_filter": 5690,
+    "highlighted_tokens": 4155,
+    "highlight_annotations": 222,
+    "changed_figure_frames": 3,
+    "historical_annotations_retained": 0,
+    "front_matter_highlighted": false,
+    "unchanged_moved_text_highlighted": false,
+    "method": "Ordered word diff; line-wrap dehyphenation; exclusion of unchanged sequences of at least eight words anywhere in the baseline. Not a semantic or source-code diff.",
+    "deletions": "Consultar Aurora_Solar_Antes_e_Depois.pdf e o diff do PR14."
   },
   "adopted_reference": {
     "cd": 0.47023473324,
