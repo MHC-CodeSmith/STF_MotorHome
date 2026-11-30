@@ -25,8 +25,10 @@ exemplo térmico sintético passaram.360 verificações integradas e426 de
 ou dado CFD novo. LaTeX final sem avisos/referências indefinidas/overfull.
 Prova versionada: `docs/REPARO_CI_POS_PR11_VALIDACAO.json`.
 
-## Publicação pendente
-Commit/push e PR de reparo; aguardar CI remoto verde. Não mesclar PR #12.
+## Publicação
+Reparo publicado no commit `c2eec1205d46a77395f2cf1a0897175a8976bbee`, autoria
+MHC-CodeSmith. PR: https://github.com/MHC-CodeSmith/STF_MotorHome/pull/13 .
+Aguardar CI remoto verde e revisão/mesclagem do reparo. PR #12 continua intacto.
 Autoria local corrigida para MHC-CodeSmith, e-mail
 `102363489+MHC-CodeSmith@users.noreply.github.com`; não reescrever main publicada.
 
