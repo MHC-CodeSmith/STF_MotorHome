@@ -16,5 +16,7 @@ figuras e hashes dos códigos/entradas conferidos na etapa editorial; compilaç�
 sem avisos, referências indefinidas ou tabelas fora da largura. git diff --check
 aprovado. Nenhum ensaio físico nem nova campanha CFD nesta publicação.
 
-Estado inicial deste registro: preparado para commit/push; resultado da publicação
-será registrado após confirmação do remoto. Herick sem NUSP informado.
+Push confirmado: commit4fc482e3506fa9c6c6b0a65c12fbb88aeac715ac.
+PR aberto: https://github.com/MHC-CodeSmith/STF_MotorHome/pull/11.
+Relatório, destaques e antes/depois estão na branch publicada. Sem merge em main.
+Herick sem NUSP informado. Este registro é um commit posterior de continuidade.

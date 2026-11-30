@@ -1,3 +1,8 @@
+> **Publicação autorizada e concluída30/11:** branch `revisao/relatorio-final-20261130`,
+> commit da revisão4fc482e, [PR11](https://github.com/MHC-CodeSmith/STF_MotorHome/pull/11).
+> PDF126p, fontes, resultados, destaques e antes/depois publicados; sem merge em main.
+> Registros anteriores de proibição de push/ausência de publicação são históricos.
+
 > **Edição atual após ajuste visual:**126p, fonte Computer Modern12pt e capa do
 > template enviado por texto. Novos nomes completos e NUSP corrigidos; nota e
 > referência ao outro relatório removidas. Duas fotos oficiais, três gráficos e

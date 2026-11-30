@@ -12,7 +12,7 @@
   "new_cfd_solver_iterations": false,
   "independent_force_postprocessing": true,
   "physical_component_tests": false,
-  "published_by_this_lane": false,
+  "published_by_this_lane": true,
   "code_appendix_in_pdf": true,
   "code_files": 35,
   "code_lines": 4131,
@@ -94,5 +94,12 @@
     "revisao_freios_energia.png",
     "revisao_bateria_fluxos.png",
     "revisao_missao_balanco.png"
-  ]
+  ],
+  "publication": {
+    "repository": "MHC-CodeSmith/STF_MotorHome",
+    "branch": "revisao/relatorio-final-20261130",
+    "report_commit": "4fc482e3506fa9c6c6b0a65c12fbb88aeac715ac",
+    "pull_request": "https://github.com/MHC-CodeSmith/STF_MotorHome/pull/11",
+    "merged_to_main": false
+  }
 }
