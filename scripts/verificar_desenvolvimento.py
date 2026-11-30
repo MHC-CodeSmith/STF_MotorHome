@@ -227,7 +227,7 @@ def main():
     report={'status':'PASSOU' if not errors else 'FALHOU','checks':checks,'errors':errors,'cad_reimport':cad,
             'input_hashes':len(manifest['inputs_sha256']),'output_hashes':len(manifest['outputs_sha256']),
             'stage_complete':False,'final_human_approved':0,'physical_mission_demonstrated':False}
-    (OUT/'qa.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+    if args.registrar:(OUT/'qa.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k not in ['checks','cad_reimport']},ensure_ascii=False))
     raise SystemExit(bool(errors))
 

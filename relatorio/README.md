@@ -12,7 +12,7 @@ Publicação autorizada pelo usuário em30/11/2026 na branch
 # Apresentação atual — template adaptado em30/11/2026
 
 Capa institucional com os logotipos recebidos, Computer Modern12pt e identificação
-atualizada. Organização própria preservada. PDF126p; anexo de35arquivos/4131linhas
+atualizada. Organização própria preservada. PDF126p; anexo de35arquivos/4136linhas
 começa na página67. Duas fotos novas e três gráficos adicionais com fontes e
 balanços auditáveis; nenhuma entrada de simulação alterada nesta rodada.
 `ilustrar_revisao_visual.py` reproduz os gráficos e a vista do banco. Detalhes:

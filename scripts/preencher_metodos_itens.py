@@ -68,7 +68,12 @@ def append_block(path,text):
 def main():
     review=json.loads((ROOT/'entregas/desenvolvimento_2026-11-09/revisao_35_itens.json').read_text())
     records={x['item']:x for x in review['items']};c=yaml.safe_load((ROOT/'config/parametros_globais.yaml').read_text());index=[]
-    snapshot=ROOT/'entregas/integrado_maxeon1560/parametros_resolvidos.json';resolved=json.loads(snapshot.read_text())
+    latest=ROOT/'entregas/integrado_maxeon1560/parametros_resolvidos.json';resolved=json.loads(latest.read_text())
+    snapshot=latest.parent/'configuracoes_executadas'/(resolved['_execution']['resolved_sha256']+'.json')
+    snapshot.parent.mkdir(exist_ok=True)
+    if snapshot.exists() and snapshot.read_bytes()!=latest.read_bytes():
+        raise ValueError(f'Snapshot imutável divergente: {snapshot}')
+    if not snapshot.exists():snapshot.write_bytes(latest.read_bytes())
     decisions=json.loads((ROOT/'entregas/etapa_pos_dec061/matriz_decisoes_61.json').read_text())
 
     with (ROOT/'metadata/itens.csv').open() as f:items=list(csv.DictReader(f))

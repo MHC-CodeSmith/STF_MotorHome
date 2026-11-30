@@ -13,7 +13,8 @@ from pathlib import Path
 import yaml
 
 
-def carregar_configuracao(root):
+def carregar_configuracao(root, *, registrar=True):
+    """Resolve o cenário; auditorias podem ler sem regravar recibos de execução."""
     root=Path(root);path=root/'config/parametros_globais.yaml'
     c=yaml.safe_load(path.read_text());name=os.environ.get('MOTORHOME_SCENARIO','base')
     if name=='base':return c
@@ -34,6 +35,7 @@ def carregar_configuracao(root):
         'output_directory':spec['output_directory'],'physical_validation':False,'note':spec['note']}
     resolved=json.dumps(c,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()
     c['_execution']['resolved_sha256']=hashlib.sha256(resolved).hexdigest()
+    if not registrar:return c
     output.mkdir(parents=True,exist_ok=True)
     text=json.dumps(c,indent=2,ensure_ascii=False)+'\n'
     (output/'parametros_resolvidos.json').write_text(text)
@@ -44,6 +46,6 @@ def carregar_configuracao(root):
     return c
 
 
-def diretorio_entregas(root):
-    c=carregar_configuracao(root)
+def diretorio_entregas(root, *, registrar=True):
+    c=carregar_configuracao(root,registrar=registrar)
     return Path(root)/(c.get('_execution',{}).get('output_directory','entregas/desenvolvimento_2026-11-09'))

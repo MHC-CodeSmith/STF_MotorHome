@@ -2,7 +2,7 @@
   "item": 27,
   "canonical_source": "config/parametros_globais.yaml",
   "canonical_revision": "1.1.1-execucao1540",
-  "derived_snapshot": "entregas/integrado_maxeon1560/parametros_resolvidos.json",
+  "derived_snapshot": "entregas/integrado_maxeon1560/configuracoes_executadas/ff46bf2d090b8485a9b41dc487b01868010c7849de01db28de566dac2a3e5712.json",
   "snapshot_sha256": "455077ebe46b44dbb290ea1449a76a72e0f9354de82d8efb0abdd261300c99d7",
   "values": {
     "architecture": {

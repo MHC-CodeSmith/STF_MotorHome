@@ -41,3 +41,29 @@ def test_nome_e_saida_nao_registrados_recusados(tmp_path,monkeypatch):
     with pytest.raises(ValueError):carregar_configuracao(tmp_path)
     monkeypatch.setenv('MOTORHOME_SCENARIO','maxeon1540_independente')
     with pytest.raises(ValueError):carregar_configuracao(tmp_path)
+
+
+def test_resolucao_somente_leitura_nao_cria_entregas(tmp_path,monkeypatch):
+    (tmp_path/'config').mkdir()
+    (tmp_path/'config/parametros_globais.yaml').write_bytes((ROOT/'config/parametros_globais.yaml').read_bytes())
+    monkeypatch.setenv('MOTORHOME_SCENARIO','maxeon1560_independente')
+    c=carregar_configuracao(tmp_path,registrar=False)
+    out=diretorio_entregas(tmp_path,registrar=False)
+    assert c['_execution']['scenario']=='maxeon1560_independente'
+    assert out==tmp_path/'entregas/integrado_maxeon1560'
+    assert not (tmp_path/'entregas').exists()
+
+
+def test_resolucao_somente_leitura_preserva_execucao_anterior(tmp_path,monkeypatch):
+    (tmp_path/'config').mkdir()
+    config_path=tmp_path/'config/parametros_globais.yaml'
+    config_path.write_bytes((ROOT/'config/parametros_globais.yaml').read_bytes())
+    monkeypatch.setenv('MOTORHOME_SCENARIO','maxeon1560_independente')
+    previous=carregar_configuracao(tmp_path)
+    before={p.relative_to(tmp_path):p.read_bytes() for p in (tmp_path/'entregas').rglob('*') if p.is_file()}
+    config_path.write_text(config_path.read_text()+'\n# alteração posterior à execução\n')
+    current=carregar_configuracao(tmp_path,registrar=False)
+    diretorio_entregas(tmp_path,registrar=False)
+    assert current['_execution']['source_sha256']!=previous['_execution']['source_sha256']
+    after={p.relative_to(tmp_path):p.read_bytes() for p in (tmp_path/'entregas').rglob('*') if p.is_file()}
+    assert after==before

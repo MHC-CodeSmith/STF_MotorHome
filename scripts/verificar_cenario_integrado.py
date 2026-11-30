@@ -21,7 +21,7 @@ def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--registrar',action='store_true');args=parser.parse_args()
-    c=carregar_configuracao(ROOT)
+    c=carregar_configuracao(ROOT,registrar=False)
     if '_execution' not in c:raise ValueError('Selecionar cenário')
     # Referências por cenário. 1540 histórico intacto; 1560 reexecutado em25/11 com4042.78262976kg.
     # A mudança das durações decorre dos66.257102kg da cama; ver docs/AUDITORIA_PR9_REESCRITA.md.
@@ -31,7 +31,7 @@ def main():
           'maxeon1560_independente':{'roof_wp':1560,'extra_days':[214.78125,216.760417],
                                      'temporal_days':[214.78125,216.760417,213.763889,214.802083,212.797222,214.773611],
                                      'alias_max_kwh':0.2664698496553939}}[c['_execution']['scenario']]
-    p={k:v['value'] for k,v in c['parameters'].items()};out=diretorio_entregas(ROOT);checks=[];errors=[]
+    p={k:v['value'] for k,v in c['parameters'].items()};out=diretorio_entregas(ROOT,registrar=False);checks=[];errors=[]
     def check(ok,label):
         checks.append({'label':label,'pass':bool(ok)})
         if not ok:errors.append(label)
@@ -345,7 +345,8 @@ def main():
             if sha(ROOT/path)!=expected:errors.append(f'Hash divergente:{path}')
     report={'status':'PASSOU' if not errors else 'FALHOU','checks':checks,'errors':errors,'scenario':c['_execution']['scenario'],
         'physical_mission_demonstrated':False,'human_approved':0,'scope':'Verificação numérica do cenário condicional;sem homologação ou completude físicaOEM.'}
-    (out/'qa.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n');print(json.dumps({k:v for k,v in report.items() if k!='checks'},ensure_ascii=False))
+    if args.registrar:(out/'qa.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+    print(json.dumps({k:v for k,v in report.items() if k!='checks'},ensure_ascii=False))
     raise SystemExit(bool(errors))
 
 

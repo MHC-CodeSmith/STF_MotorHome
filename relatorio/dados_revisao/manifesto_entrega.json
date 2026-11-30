@@ -3,7 +3,7 @@
   "base_commit": "371dfe22a54ca0fcb125492a68b55a4263ae77e3",
   "scenario": "maxeon1560_cfd_modificado_20261130",
   "items": 35,
-  "tests_passed": 305,
+  "tests_passed": 307,
   "test_warnings": 8,
   "latex_unresolved_references": 0,
   "latex_overfull_hbox": 0,
@@ -15,7 +15,7 @@
   "published_by_this_lane": true,
   "code_appendix_in_pdf": true,
   "code_files": 35,
-  "code_lines": 4131,
+  "code_lines": 4136,
   "code_appendix_pdf_page": 67,
   "deck_position_preserved": true,
   "eight_authors_preserved": false,
@@ -23,28 +23,28 @@
   "pdfs": {
     "Aurora_Solar_Revisado.pdf": {
       "pages": 126,
-      "bytes": 9338007,
-      "sha256": "4cf4c685f5272b47c640e92bc8b6b828ebd9dc9fbdb14548fc092bd26373bb25"
+      "bytes": 9338414,
+      "sha256": "286a664db3671de930ebacbbdd56e128a0b6f2b9635c6e492788178ab68f526e"
     },
     "Aurora_Solar_Revisado_Destaques_Amarelos.pdf": {
       "pages": 126,
-      "bytes": 14609219,
-      "sha256": "bc451c96fbe4b85756c73521327697f804e45d76c7978e1fb6b0926f4c257689"
+      "bytes": 14615197,
+      "sha256": "915cc0ed9293ac18ada419158b80e3582a5bef43901b94e13bde184c6a503a57"
     },
     "Aurora_Solar_Antes_e_Depois.pdf": {
       "pages": 4,
       "bytes": 37223,
-      "sha256": "55d4c67eba8269320b8161fbc0b7feeb586640f11d73b98b762acdddb6683c60"
+      "sha256": "ae84a0c05136272970a63ee38a87661d82a11ea7172da300c9066ae0adec8fe2"
     }
   },
   "highlighting": {
-    "changed_words": 34591,
-    "highlighted_lines": 9324,
+    "changed_words": 34633,
+    "highlighted_lines": 9334,
     "highlight_annotations": 827,
     "figure_frames": 29,
     "pages": 126,
     "original_sha256": "960585d464a2366fe278b05e422c43b3544556286f7f25ba5be644985ece85c6",
-    "revised_sha256": "4cf4c685f5272b47c640e92bc8b6b828ebd9dc9fbdb14548fc092bd26373bb25"
+    "revised_sha256": "286a664db3671de930ebacbbdd56e128a0b6f2b9635c6e492788178ab68f526e"
   },
   "adopted_reference": {
     "cd": 0.47023473324,
@@ -100,10 +100,17 @@
     "branch": "revisao/relatorio-final-20261130",
     "report_commit": "4fc482e3506fa9c6c6b0a65c12fbb88aeac715ac",
     "pull_request": "https://github.com/MHC-CodeSmith/STF_MotorHome/pull/11",
-    "merged_to_main": false,
+    "merged_to_main": true,
     "merge_authorized_by_user": true,
-    "updated_code_appendix": true
+    "updated_code_appendix": true,
+    "merge_commit": "dcc3531d57c3d726a73f2b6dfff1d58352db9eb0"
   },
   "ci_style": "Ruff0.17.5 aprovado após13correções de imports/estilo; comportamento e parâmetros preservados",
-  "validation_after_style_fix": "304 testes passaram na suíte; o único caso afetado pela escrita temporária da auditoria passou isoladamente após restauração do snapshot. Nenhum resultado de cálculo alterado."
+  "validation_after_style_fix": "307 testes passaram; Ruff0.17.5 aprovado;360 verificações integradas e426 de desenvolvimento passaram; auditorias preservaram1458arquivos sem escrita.",
+  "ci_repair": {
+    "branch": "fix/ci-manifestos-pos-pr11",
+    "proof": "docs/REPARO_CI_POS_PR11_VALIDACAO.json",
+    "report_numbers_unchanged": true,
+    "historical_results_genuinely_reexecuted": true
+  }
 }

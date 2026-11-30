@@ -123,9 +123,11 @@ def main() -> None:
     parser.add_argument("--teste", action="store_true", help="time one candidate per step and exit")
     parser.add_argument("--figura", action="store_true",
                         help="replay the 1-minute leader with its trace; write figure and report macros")
+    parser.add_argument("--sem-relatorio", action="store_true",
+                        help="regenerate replay data without replacing the active report macros")
     args = parser.parse_args()
     if args.figura:
-        figura()
+        figura(publicar_relatorio=not args.sem_relatorio)
         return
     if args.teste:
         import time
@@ -187,7 +189,7 @@ def primeira_reserva(resultado: dict, reserva: float) -> dict | None:
     return {**row, "elapsed_days": row["day"] - 1 + row["hour_end"] / 24}
 
 
-def figura() -> None:
+def figura(*, publicar_relatorio: bool = True) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -315,7 +317,8 @@ def figura() -> None:
         "$v$ & Viagem & Ao volante & Consumo & Até a reserva & \\multicolumn{2}{c}{Depois da reserva} \\\\\n"
         "{}[km/h] & [dias] & [h] & [kWh/km] & [km] & [km/dia] & [h/dia] \\\\\n\\midrule\n"
         + linhas + " \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}}\n")
-    (ROOT / "relatorio/valores_i29.tex").write_text(tex, encoding="utf-8")
+    if publicar_relatorio:
+        (ROOT / "relatorio/valores_i29.tex").write_text(tex, encoding="utf-8")
     print(json.dumps({"elapsed_days": r["elapsed_days"], "km_dia": km_dia, "totals": r["totals"]}, indent=1))
 
 
