@@ -1,5 +1,38 @@
 # Comparação das três carrocerias — 27/11/2026
 
+## Inspeção visual solicitada — 29/11, 23h26 BRT
+
+ParaView 5.11.2 foi instalado apenas em uma pasta local do cache, sem alterar
+pacotes do sistema. A interface está aberta no desktop X11 da Precision,
+com as pressões de superfície dos dois casos e um corte longitudinal de
+velocidade. Usa cópias completas do instante físico 0,1 s, preservadas por
+links locais dos arquivos já escritos: não lê um instante parcialmente
+gravado. A sessão gráfica está bloqueada; é preciso o usuário desbloquear
+seu desktop remoto para ver a janela. Não se afirmou acesso a outra VM.
+
+Estado ParaView, imagem e comparação da cabine estão em
+`entregas/comparacao_carrocerias_2026-11-27/inspecao_visual_2026-11-29/`.
+Geradores: `scripts/abrir_inspecao_paraview.py` e
+`scripts/comparar_perfil_cabine.py`. O monitor de terminal usa
+`scripts/mostrar_estado_cfd.py`. Nenhuma entrada CFD ou geometria foi alterada.
+
+A inspeção do código da adaptação confirma o mapeamento vertical de todo
+o trecho acima de Z=1,35 m: a distância acima dessa cota foi multiplicada
+por aproximadamente 1,4098 para levar o teto de 2,2452 a 2,612 m.
+Esse mapeamento também afeta a cabine. A sobreposição com a ilustração
+digitalizada Fiat mostra uma transição superior da cabine mais cheia no
+CAD modificado. A referência ilustrativa foi alinhada por comprimento e
+altura totais; não é medição de uma superfície OEM. O desvio visual não
+quantifica, por si, o acréscimo de arrasto.
+
+O comunicado Fiat de 22/05/2006 publica Cd=0,31 e destaca a inclinação do
+para-brisa. Não foi estabelecida identidade da variante e das condições
+de ensaio com este modelo. A geometria original baixada também apresentou
+Cd diagnóstico perto de 0,397 nesta cadeia; portanto não se pode atribuir
+toda a diferença em relação a 0,31 ao estiramento da cabine. Reparação da
+superfície, espelhos, assoalho, tratamento de parede, rodas paradas e falta
+de convergência/independência permanecem limitações da comparação.
+
 ## Resultado disponível e investigação em tempo físico — 29/11, 19h38 BRT
 
 O par modificado encerrou a recuperação na malha inicial sem convergência
