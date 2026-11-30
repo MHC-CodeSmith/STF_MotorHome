@@ -1,0 +1,17 @@
+{
+  "case": "02_modificado_a_sem_paineis",
+  "started_unix": 1795814989.1212595,
+  "blockMesh": {
+    "exit_code": 0,
+    "elapsed_s": 0.06771502387709916
+  },
+  "last_stage_passed": true,
+  "snappyHexMesh": {
+    "exit_code": 0,
+    "elapsed_s": 831.9739691901486
+  },
+  "checkMesh_prepared": {
+    "exit_code": 0,
+    "elapsed_s": 9.397204310866073
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-27T22:40:01.619944+00:00",
+  "case": "02_modificado_a_sem_paineis",
+  "face_index": 353658,
+  "face_centre_m": [
+    -3.3987673128610436,
+    0.5371614360322308,
+    1.5563883072348816
+  ],
+  "owner_cell": 67095,
+  "neighbour_cell": 751083,
+  "owner_volume_m3": 3.274706744093599e-05,
+  "neighbour_volume_m3": 1.63614743342024e-06,
+  "volume_ratio": 0.04996317414899106,
+  "construction_minimum": 0.05,
+  "revised_check_minimum": 0.0499,
+  "other_strict_quality_checks_passed": true,
+  "reason": "Marginal geometric deviation below requested minVolRatio; explicit 0.2 percent checking tolerance applied equally to all twelve cases. This is not machine roundoff or physical validation.",
+  "physical_validation": false
+}

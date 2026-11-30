@@ -1,0 +1,90 @@
+{
+  "scope": "Read existing 40-iteration benchmark logs; no new simulation, not a production convergence result",
+  "comparison": [
+    {
+      "field": "Ux",
+      "device": "gpu0",
+      "max_relative_difference_last10_linear_solves": 0.000691228488683714,
+      "cpu_last_initial_residual": 0.0020574555,
+      "cuda_last_initial_residual": 0.0020563177
+    },
+    {
+      "field": "Ux",
+      "device": "gpu1",
+      "max_relative_difference_last10_linear_solves": 0.000691228488683714,
+      "cpu_last_initial_residual": 0.0020574555,
+      "cuda_last_initial_residual": 0.0020563177
+    },
+    {
+      "field": "Uy",
+      "device": "gpu0",
+      "max_relative_difference_last10_linear_solves": 0.0011038543862299808,
+      "cpu_last_initial_residual": 0.016660231,
+      "cuda_last_initial_residual": 0.016665381
+    },
+    {
+      "field": "Uy",
+      "device": "gpu1",
+      "max_relative_difference_last10_linear_solves": 0.0011038543862299808,
+      "cpu_last_initial_residual": 0.016660231,
+      "cuda_last_initial_residual": 0.016665381
+    },
+    {
+      "field": "Uz",
+      "device": "gpu0",
+      "max_relative_difference_last10_linear_solves": 0.0017360248154979583,
+      "cpu_last_initial_residual": 0.0031496813,
+      "cuda_last_initial_residual": 0.0031506249
+    },
+    {
+      "field": "Uz",
+      "device": "gpu1",
+      "max_relative_difference_last10_linear_solves": 0.0017360248154979583,
+      "cpu_last_initial_residual": 0.0031496813,
+      "cuda_last_initial_residual": 0.0031506249
+    },
+    {
+      "field": "p",
+      "device": "gpu0",
+      "max_relative_difference_last10_linear_solves": 0.0013592398936656833,
+      "cpu_last_initial_residual": 0.0032224211,
+      "cuda_last_initial_residual": 0.0032208612
+    },
+    {
+      "field": "p",
+      "device": "gpu1",
+      "max_relative_difference_last10_linear_solves": 0.0013592398936656833,
+      "cpu_last_initial_residual": 0.0032224211,
+      "cuda_last_initial_residual": 0.0032208612
+    },
+    {
+      "field": "k",
+      "device": "gpu0",
+      "max_relative_difference_last10_linear_solves": 0.0007897295050579142,
+      "cpu_last_initial_residual": 0.0036384992,
+      "cuda_last_initial_residual": 0.0036407563
+    },
+    {
+      "field": "k",
+      "device": "gpu1",
+      "max_relative_difference_last10_linear_solves": 0.0007897295050579142,
+      "cpu_last_initial_residual": 0.0036384992,
+      "cuda_last_initial_residual": 0.0036407563
+    },
+    {
+      "field": "omega",
+      "device": "gpu0",
+      "max_relative_difference_last10_linear_solves": 0.0013828487340149468,
+      "cpu_last_initial_residual": 0.00036428268,
+      "cuda_last_initial_residual": 0.00036387806
+    },
+    {
+      "field": "omega",
+      "device": "gpu1",
+      "max_relative_difference_last10_linear_solves": 0.0013828487340149468,
+      "cpu_last_initial_residual": 0.00036428268,
+      "cuda_last_initial_residual": 0.00036387806
+    }
+  ],
+  "physical_validation": false
+}

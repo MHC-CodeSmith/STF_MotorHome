@@ -1,0 +1,16 @@
+{
+  "source_case": "/home/hipolito/stf-aero-cache/modified_recovery_v2_20261129/02_modificado_a_sem_paineis",
+  "started_unix": 1795990515.5892444,
+  "purpose": "20-iteration numerical/timing comparison only; not physical convergence",
+  "backend": "native CPU GAMG/smoothSolver",
+  "mpi": 4,
+  "linear_tolerance": 1e-09,
+  "linear_relTol": 0.001,
+  "gpu_baseline_mpi": 2,
+  "concurrent_host_load": true,
+  "iterations": 20,
+  "duration_revision": "Bounded 20-iteration comparison; GPU reference uses matching first 20 steps",
+  "gpu_reference_case": "/home/hipolito/stf-aero-cache/modified_recovery_v2_20261129/02_modificado_a_sem_paineis",
+  "cpu_quota_percent": 400,
+  "production_runs_unchanged": true
+}

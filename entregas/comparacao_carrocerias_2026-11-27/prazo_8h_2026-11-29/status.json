@@ -1,0 +1,66 @@
+{
+  "started_unix": 1796006536.2103527,
+  "deadline_unix": 1796035156.2103527,
+  "revision": "v2 retains non-orthogonal pressure correction; rejected aggressive v1 retained separately",
+  "status": "no_candidate_passed_accuracy_and_8h_cost_screens",
+  "probes": {},
+  "live": [],
+  "physical_validation": false,
+  "acceptance": "Cd agreement <0.5% on short window, finite fields, local continuity diagnostic <1e-6; not final validation",
+  "original_fine_service_frozen": true,
+  "updated_unix": 1796007016.5284839,
+  "chosen_maxCo": null,
+  "rejection_reason": "Co10 v2 bare case unstable and departs from reference. Co5 not evaluated: no demonstrated cost route to 2.7 s within remaining budget. Prioritize bounded steady fallback.",
+  "rejected_v2": [
+    {
+      "case": "02_modificado_a_sem_paineis",
+      "log": "/home/hipolito/stf-aero-cache/physical_deadline_8h_v2_20261129/probe_co10/02_modificado_a_sem_paineis/log.pimpleFoam",
+      "last_time": [
+        "0.103378623438"
+      ],
+      "last_cd": [
+        "0.44803915"
+      ],
+      "last_Courant_mean_max": [
+        [
+          "0.020461151",
+          "47.244052"
+        ],
+        [
+          "0.004346271",
+          "18.199135"
+        ],
+        [
+          "0.0023864695",
+          "24.248026"
+        ]
+      ],
+      "reason": "Co overshoot and Cd departure in bare case; candidate rejected before completing screen"
+    },
+    {
+      "case": "02_modificado_b_com_paineis",
+      "log": "/home/hipolito/stf-aero-cache/physical_deadline_8h_v2_20261129/probe_co10/02_modificado_b_com_paineis/log.pimpleFoam",
+      "last_time": [
+        "0.105414150941"
+      ],
+      "last_cd": [
+        "0.46754606"
+      ],
+      "last_Courant_mean_max": [
+        [
+          "0.019788965",
+          "6.8770599"
+        ],
+        [
+          "0.022487446",
+          "7.8074285"
+        ],
+        [
+          "0.024854627",
+          "11.241967"
+        ]
+      ],
+      "reason": "Co overshoot and Cd departure in bare case; candidate rejected before completing screen"
+    }
+  ]
+}

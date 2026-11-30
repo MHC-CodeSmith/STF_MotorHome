@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-27T22:30:25.765713+00:00",
+  "supersedes": "/home/hipolito/stf-aero-cache/precision_v2_quality_rejected_layer_probe/02_modificado_b_com_paineis",
+  "reason": "Snapped probe failed four minVolRatio=.05 faces; extrusion coverage collapsed. Rebuild with finer body cells, no extrusion and unchanged strict checks.",
+  "physical_validation": false,
+  "validated_cd": null
+}

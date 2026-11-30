@@ -1,0 +1,11 @@
+{
+  "started_unix": 1796006536.2103527,
+  "deadline_unix": 1796035156.2103527,
+  "status": "screening",
+  "probes": {},
+  "live": [],
+  "physical_validation": false,
+  "acceptance": "Cd agreement <0.5% on short window, finite fields, local continuity diagnostic <1e-6; not final validation",
+  "original_fine_service_frozen": true,
+  "updated_unix": 1796006776.229124
+}

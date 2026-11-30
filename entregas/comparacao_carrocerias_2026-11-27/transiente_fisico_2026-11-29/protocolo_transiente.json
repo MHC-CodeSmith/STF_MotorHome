@@ -1,0 +1,17 @@
+{
+  "saved_unix": 1795991994.957989,
+  "new_solver": "pimpleFoam physical time; not localEuler",
+  "service": "stf-aero-physical-time-20261129",
+  "existing_fine_jobs_interrupted": false,
+  "report": "../relatorio_modificado_2026-11-29/relatorio_cfd_modificado.pdf",
+  "target_physical_time_s": 2.7,
+  "discard_before_s": 0.54,
+  "physical_validation": false,
+  "statistical_window_complete": false,
+  "scripts_sha256": {
+    "executar_transiente_modificado.py": "3a8e222b2a067fa776a6a0686601932f28e8302cf68c6ce9c1809a13b7c53ecd",
+    "acompanhar_transiente_modificado.py": "6227ced0dcea16793a9b0fb24b53b75df43e2e4e7830dc42f6e7c00c3856f3cb",
+    "gerar_relatorio_cfd_modificado.py": "fe3186bfa7c3210fc854e24f61064804309af1fbf3a243086392d7f5f668fe34",
+    "processo_cfd_monitorado.py": "9bc9a43c28d5563bce1b6d1e28a45be043533e7b4dbdd726c844b077ccf47f1b"
+  }
+}

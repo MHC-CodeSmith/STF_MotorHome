@@ -1,0 +1,84 @@
+{
+  "observed_unix": 1795868333.3021677,
+  "hostname": "hipolito-Precision-5860-Tower",
+  "cases": [
+    {
+      "case": "01_original_a_sem_paineis",
+      "iteration": 3015.0,
+      "cd_diagnostic": 0.39473937,
+      "cuda_solver_observed": true,
+      "converged": false,
+      "ended": false
+    },
+    {
+      "case": "01_original_b_com_paineis",
+      "iteration": 3013.0,
+      "cd_diagnostic": 0.51111219,
+      "cuda_solver_observed": true,
+      "converged": false,
+      "ended": false
+    },
+    {
+      "case": "02_modificado_a_sem_paineis",
+      "iteration": 7.0,
+      "cd_diagnostic": 0.43388229,
+      "cuda_solver_observed": true,
+      "converged": false,
+      "ended": false
+    },
+    {
+      "case": "02_modificado_b_com_paineis",
+      "iteration": 6.0,
+      "cd_diagnostic": 0.49787627,
+      "cuda_solver_observed": true,
+      "converged": false,
+      "ended": false
+    },
+    {
+      "case": "03_ajuste_oem_a_sem_paineis",
+      "iteration": 7.0,
+      "cd_diagnostic": 0.52831305,
+      "cuda_solver_observed": true,
+      "converged": false,
+      "ended": false
+    },
+    {
+      "case": "03_ajuste_oem_b_com_paineis",
+      "iteration": 6.0,
+      "cd_diagnostic": 0.59993599,
+      "cuda_solver_observed": true,
+      "converged": false,
+      "ended": false
+    }
+  ],
+  "mpi_solver_processes": [
+    "1299320 simpleFoam -case /home/hipolito/stf-aero-cache/precision_parallel_v1_20261128/01_original_a_sem_paineis -parallel",
+    "1299321 simpleFoam -case /home/hipolito/stf-aero-cache/precision_parallel_v1_20261128/01_original_b_com_paineis -parallel",
+    "1299322 simpleFoam -case /home/hipolito/stf-aero-cache/precision_parallel_v1_20261128/01_original_a_sem_paineis -parallel",
+    "1299323 simpleFoam -case /home/hipolito/stf-aero-cache/precision_parallel_v1_20261128/01_original_b_com_paineis -parallel",
+    "1301435 simpleFoam -case /home/hipolito/stf-aero-cache/precision_parallel_v1_20261128/02_modificado_a_sem_paineis -parallel",
+    "1301439 simpleFoam -case /home/hipolito/stf-aero-cache/precision_parallel_v1_20261128/02_modificado_a_sem_paineis -parallel",
+    "1301441 simpleFoam -case /home/hipolito/stf-aero-cache/precision_parallel_v1_20261128/03_ajuste_oem_a_sem_paineis -parallel",
+    "1301444 simpleFoam -case /home/hipolito/stf-aero-cache/precision_parallel_v1_20261128/03_ajuste_oem_a_sem_paineis -parallel",
+    "1301783 simpleFoam -case /home/hipolito/stf-aero-cache/precision_parallel_v1_20261128/02_modificado_b_com_paineis -parallel",
+    "1301784 simpleFoam -case /home/hipolito/stf-aero-cache/precision_parallel_v1_20261128/02_modificado_b_com_paineis -parallel",
+    "1301915 simpleFoam -case /home/hipolito/stf-aero-cache/precision_parallel_v1_20261128/03_ajuste_oem_b_com_paineis -parallel",
+    "1301918 simpleFoam -case /home/hipolito/stf-aero-cache/precision_parallel_v1_20261128/03_ajuste_oem_b_com_paineis -parallel"
+  ],
+  "gpu_process_snapshot": "1778705, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 318 MiB\n3188701, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 318 MiB\n3395058, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 122 MiB\n3621373, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 129 MiB\n3798103, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 129 MiB\n4126311, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 122 MiB\n4126359, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 122 MiB\n1183237, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 129 MiB\n1299322, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 1072 MiB\n1299320, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 1072 MiB\n1301444, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 1144 MiB\n1301441, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 1176 MiB\n1301435, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 878 MiB\n1301439, GPU-133bd2c1-fe16-cb71-9472-ab928025fa19, 878 MiB\n3188726, GPU-6d216237-3a9a-5231-27da-18ca31c212bc, 326 MiB\n3585270, GPU-6d216237-3a9a-5231-27da-18ca31c212bc, 272 MiB\n1299323, GPU-6d216237-3a9a-5231-27da-18ca31c212bc, 920 MiB\n1299321, GPU-6d216237-3a9a-5231-27da-18ca31c212bc, 920 MiB\n1301784, GPU-6d216237-3a9a-5231-27da-18ca31c212bc, 1352 MiB\n1301783, GPU-6d216237-3a9a-5231-27da-18ca31c212bc, 1356 MiB\n1301918, GPU-6d216237-3a9a-5231-27da-18ca31c212bc, 926 MiB\n1301915, GPU-6d216237-3a9a-5231-27da-18ca31c212bc, 926 MiB\n",
+  "validated_cd": null,
+  "geometry_and_boundary_conditions_changed": false,
+  "U_k_omega_relaxation": 0.3,
+  "coarse_end_iteration": 6000,
+  "previous_checkpoint_preserved": true,
+  "fine_runs_require_coarse_acceptance": false,
+  "coarse_concurrent_cases": 6,
+  "fine_concurrent_cpu_mesh_builds": 2,
+  "fine_concurrent_solutions_limit": 2,
+  "no_github_publication": true,
+  "source_sha256": {
+    "retomar_campanha_paralela_cfd.py": "0f53bbc818bd942d7e958a33be46c921fcc175d26b37e9dbe7b380fc8732687a",
+    "executar_comparacao_carrocerias.py": "2a31f0da901ec98b26546e01224fccb64715b6d657145affdf37b066633e9424",
+    "acompanhar_campanha_cfd.py": "55d90b1d6290770d4e274ab14fc924c224ab9371b70a97c392b939bfbe16d02b"
+  }
+}

@@ -1,0 +1,9 @@
+FoamFile {version 2.0; format ascii; class dictionary; object fvSolution;}
+solvers {
+p {solver GAMG; tolerance 1e-8; relTol .01; smoother GaussSeidel; cacheAgglomeration true; maxIter 1000;}
+pFinal {$p; relTol 0;}
+ "(U|k|omega)" {solver GKOBiCGStab; executor cuda; verbose 0; tolerance 1e-09; relTol 0.001; maxIter 1000; updateRHS true; updateInitGuess true; adaptMinIter false; forceHostBuffer true; preconditioner {preconditioner BJ; maxBlockSize 1; caching 0;}}
+ "(U|k|omega)Final" {solver GKOBiCGStab; executor cuda; verbose 0; tolerance 1e-09; relTol 0.001; maxIter 1000; updateRHS true; updateInitGuess true; adaptMinIter false; forceHostBuffer true; preconditioner {preconditioner BJ; maxBlockSize 1; caching 0;}}
+}
+PIMPLE {momentumPredictor yes; nOuterCorrectors 2; nCorrectors 2; nNonOrthogonalCorrectors 1; consistent no; turbOnFinalIterOnly false;}
+relaxationFactors {equations {".*" 1;}}

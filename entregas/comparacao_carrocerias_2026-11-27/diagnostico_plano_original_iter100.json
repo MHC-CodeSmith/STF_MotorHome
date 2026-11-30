@@ -1,0 +1,17 @@
+{
+  "source_vtp": "/home/hipolito/stf-aero-cache/precision_v1_quality/01_original_a_sem_paineis/postProcessing/planes/100/centrePlane.vtp",
+  "iteration": 100.0,
+  "status": "Diagn\u00f3stico: solu\u00e7\u00e3o ainda n\u00e3o convergida",
+  "plane": "y=0",
+  "pressure_field": "kinematic p; p_infinity=0",
+  "speed_m_s": 22.2222222222,
+  "speed_ratio_range": [
+    0.0,
+    1.5056008100509644
+  ],
+  "cp_range": [
+    -2.111755847930908,
+    0.9860808253288269
+  ],
+  "physical_validation": false
+}
