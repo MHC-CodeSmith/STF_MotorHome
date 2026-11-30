@@ -54,15 +54,19 @@ Cada um de nós vai apresentar a parte do projeto que desenvolveu."
 - O resultado é Cd = 0,622 ± 0,006, com área frontal de 4,83 m²; as malhas oscilam em
   torno do valor, então a incerteza vem da amplitude da oscilação, cerca de 1 %.
 
-## P4 — Motor, transmissão e dinâmica (75 s) · slides 5, 6 · itens 4, 5, 20, 21, 22, 28
+## P4 — Motor, transmissão e dinâmica (75 s) · figuras das p. 5, 19, 21 e 31 do relatório · itens 4, 5, 20, 21, 22, 28
 
-- O motor síncrono de ímãs permanentes tem 205 kW e 410 N·m de pico, com redutor de
-  relação fixa.
-- Com Cr de 0,012, a força de rolamento é 468 N; o arrasto passa o rolamento a partir de
-  60 km/h.
-- A 80 km/h são 28,6 kW nas rodas e 32,5 kW na bateria.
-- A velocidade máxima é 90 km/h, porque essa versão tem limitador de série; então
-  0 a 100 km/h não é alcançável. De 0 a 90 km/h, o tempo é 10,6 s.
+- O motor original é síncrono de ímãs permanentes, com 205 kW e 410 N·m de pico: torque
+  máximo até 4775 rpm e potência constante acima disso. A Fiat só publica os picos, então o
+  mapa de eficiência é um modelo de perdas, com máximo de cerca de 95 %.
+- A transmissão é um redutor de relação fixa com tração dianteira. A relação não é publicada;
+  usamos 10, testando de 8 a 12. Com 10, a 90 km/h o motor gira a 6608 rpm.
+- Com Cr de 0,012 e a massa de 4042,8 kg, a força de rolamento é 476 N. O arrasto passa o
+  rolamento a partir de 60 km/h; a 80 km/h a força total é de 1295 N.
+- A 80 km/h são 28,8 kW nas rodas e 32,7 kW na bateria, contando perdas e auxiliares.
+- A velocidade máxima é 90 km/h, porque essa versão tem limitador de série. De 0 a 90 km/h,
+  o tempo é 10,8 s. Só no modelo, sem o limitador, o 0 a 100 km/h levaria 12,7 s; o veículo
+  real não passa de 90 km/h.
 
 ## P5 — Solar, autonomia e otimização (75 s) · slides 5, 6, 7 · itens 8, 25, 26, 27, 29
 
