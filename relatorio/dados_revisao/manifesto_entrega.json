@@ -129,8 +129,11 @@
   "ci_main_after_pr13": "https://github.com/MHC-CodeSmith/STF_MotorHome/actions/runs/46527670050",
   "publication_revision": {
     "branch": "revisao/anotacoes-relatorio-20261130",
-    "status": "prepared_for_publication",
+    "status": "published_pull_request",
     "author": "MHC-CodeSmith",
-    "pr12_modified": false
+    "pr12_modified": false,
+    "pull_request": "https://github.com/MHC-CodeSmith/STF_MotorHome/pull/14",
+    "report_commit": "4412ad1ce14cf0f2de23a1e72390a9055ef82eed",
+    "merged_to_main": false
   }
 }

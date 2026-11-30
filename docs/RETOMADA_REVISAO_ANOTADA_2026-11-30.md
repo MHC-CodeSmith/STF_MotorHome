@@ -25,9 +25,10 @@ LaTeX sem warnings/referências indefinidas/overfull; páginas e gráficos inspe
 valores_i29.tex editadas);454arquivosCFD idênticos. Ver docs/REVISAO_ANOTADA_VALIDACAO.json.
 Verificadores somente leitura e Ruff passaram. Código de produção intacto.
 
-Falta publicar: commit/push, abrir PR da revisão e confirmar CI. O usuário
-pediu merge13 especificamente; não alterar/mesclar PR12. Artefatos e ZIP de
-fontes em /home/hipolito/artifacts/aurora_revisao_anotada_2026-11-30/.
+Publicação: commit4412ad1ce14cf0f2de23a1e72390a9055ef82eed, autoriaMHC-CodeSmith.
+PR14: https://github.com/MHC-CodeSmith/STF_MotorHome/pull/14 . CI em execução;
+confirmar antes de concluir. PR13 já mesclado e main verde; PR12 intacto.
+Artefatos e ZIP em /home/hipolito/artifacts/aurora_revisao_anotada_2026-11-30/.
 Python /tmp/tibira_review/review-venv/bin/python; gerar_anexo_codigos.py após
 alterar arquivo listado; compilação dirigida com latexmk -cd -pdf relatorio/relatorio.tex.
 Não rodar compilar.sh completo nesta etapa (regenera recibos e modelos).
