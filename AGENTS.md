@@ -1,3 +1,14 @@
+# Identidade dos commits — 30/11/2026
+O usuário corrigiu a autoria: usar MHC-CodeSmith, nunca a identidade Murilo herdada
+da configuração global. Configuração local: user.name=MHC-CodeSmith;
+user.email=102363489+MHC-CodeSmith@users.noreply.github.com.
+Não reescrever histórico já publicado em main sem autorização específica.
+
+# Reparo do CI após PR11 — 30/11/2026
+Ver docs/REPARO_CI_POS_PR11.md. Regenerar resultados antes de registrar manifestos;
+auditorias sem --registrar devem ser somente leitura. PR12/roteiro pertencem à
+frente do Victor e ficam fora deste reparo. Cenário CFD do relatório preservado.
+
 # Mesclagem autorizada pelo usuário —30/11/2026
 Pedido explícito: "Just merge/accept the PR already and give me the links."
 Mesclar o PR11 após enviar a correção de estilo e o anexo atualizado. As restrições

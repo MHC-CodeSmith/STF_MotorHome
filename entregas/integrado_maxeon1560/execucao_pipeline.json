@@ -1,151 +1,169 @@
 {
   "execution": {
     "scenario": "maxeon1560_independente",
-    "source_sha256": "f0b6d5ac11dfedb6d711505b4bda5890b4c2cfd15fad0f413e0787e3cb073158",
+    "source_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
     "output_directory": "entregas/integrado_maxeon1560",
     "physical_validation": false,
     "note": "Teto vigente da revisão P5 (PR9) com quatro SPR-MAX3-390-COM em 2S2P, duas strings iguais; rastreadores independentes 250/60 teto+150/60 portáteis. InterfaceDCtração e alocaçãoFV hipotéticas;nenhuma ligação entre bancos. Mesmas dimensões e massa 76kg do arranjo1540, que fica preservado como histórico.",
-    "resolved_sha256": "0440da640352206bb0d47995fcae0d3d91bd71c4df37641f40a3d45554e15b1a"
+    "resolved_sha256": "dc0a5c03d6246d8b9f396799a9fb23df06f4bde5a66790bdd4ff45d1c9799ead"
   },
   "commands": [
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/gerar_solar_cenario.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/gerar_solar_cenario.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/gerar_solar_cenario.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/gerar_solar_cenario.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/desenvolver_integracao.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/desenvolver_integracao.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/desenvolver_integracao.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/desenvolver_integracao.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/desenvolver_mecanica_termica.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/desenvolver_mecanica_termica.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/desenvolver_mecanica_termica.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/desenvolver_mecanica_termica.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/integrar_freios_massa.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/integrar_freios_massa.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/integrar_freios_massa.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/integrar_freios_massa.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/desenvolver_protecoes_fixacoes.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/desenvolver_protecoes_fixacoes.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/desenvolver_protecoes_fixacoes.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/desenvolver_protecoes_fixacoes.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/detalhar_rotas_cad.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/detalhar_rotas_cad.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/detalhar_rotas_cad.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/detalhar_rotas_cad.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/desenvolver_energia_sistemas.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/desenvolver_energia_sistemas.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/desenvolver_energia_sistemas.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/desenvolver_energia_sistemas.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/desenvolver_despacho_i25.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/desenvolver_despacho_i25.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/desenvolver_despacho_i25.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/desenvolver_despacho_i25.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/otimizar_grade_missao.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/otimizar_grade_missao.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/otimizar_grade_missao.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/otimizar_grade_missao.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/detalhar_paradas_hidricas.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/detalhar_paradas_hidricas.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/detalhar_paradas_hidricas.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/detalhar_paradas_hidricas.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/consolidar_bom_atual.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/consolidar_bom_atual.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/consolidar_bom_atual.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/consolidar_bom_atual.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/sensibilizar_cenario_integrado.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/sensibilizar_cenario_integrado.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/sensibilizar_cenario_integrado.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/sensibilizar_cenario_integrado.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/comparar_buffer_comercial.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/comparar_buffer_comercial.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/comparar_buffer_comercial.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/comparar_buffer_comercial.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/simular_prioridades_servicos.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/simular_prioridades_servicos.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/simular_prioridades_servicos.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/simular_prioridades_servicos.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/comparar_bancos_servicos_cad.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/comparar_bancos_servicos_cad.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/comparar_bancos_servicos_cad.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/comparar_bancos_servicos_cad.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/conferir_protecao_pylon_documentada.py"
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/conferir_protecao_pylon_documentada.py"
       ],
       "returncode": 0,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/conferir_protecao_pylon_documentada.log"
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/conferir_protecao_pylon_documentada.log"
     },
     {
       "command": [
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/.venv/bin/python",
-        "/tmp/claude-1000/-home/2dcdde84-75b4-409a-a2e6-53a659ce1495/scratchpad/stf/scripts/verificar_cenario_integrado.py",
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/fechar_i29_velocidade.py"
+      ],
+      "returncode": 0,
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/fechar_i29_velocidade.log"
+    },
+    {
+      "command": [
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/fechar_i29_velocidade.py",
+        "--figura",
+        "--sem-relatorio"
+      ],
+      "returncode": 0,
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/fechar_i29_velocidade_figura.log"
+    },
+    {
+      "command": [
+        "/tmp/tibira_review/review-venv/bin/python",
+        "/tmp/stf-ci-repair/scripts/verificar_cenario_integrado.py",
         "--registrar"
       ],
-      "returncode": 1,
-      "log": "entregas/integrado_maxeon1560/logs/20261125T043638Z/verificar_cenario_integrado.log"
+      "returncode": 0,
+      "log": "entregas/integrado_maxeon1560/logs/20261130T191112Z/verificar_cenario_integrado.log"
     }
   ],
-  "complete": false,
+  "complete": true,
   "physical_validation": false
 }

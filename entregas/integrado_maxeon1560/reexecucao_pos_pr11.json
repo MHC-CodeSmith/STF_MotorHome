@@ -1,0 +1,51 @@
+{
+  "base_commit": "dcc3531d57c3d726a73f2b6dfff1d58352db9eb0",
+  "configuration_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
+  "scenario": "maxeon1560_independente",
+  "additional_comparators": [
+    {
+      "script": "analisar_geracao_portateis_p5",
+      "returncode": 0,
+      "elapsed_s": 2.079
+    },
+    {
+      "script": "sensibilizar_resistencias_rota",
+      "returncode": 0,
+      "elapsed_s": 1.106
+    },
+    {
+      "script": "calcular_envelope_frenagem_eixos",
+      "returncode": 0,
+      "elapsed_s": 1.476
+    },
+    {
+      "script": "resumir_envelope_eixos",
+      "returncode": 0,
+      "elapsed_s": 0.251
+    },
+    {
+      "script": "calcular_limite_aderencia_dianteira",
+      "returncode": 0,
+      "elapsed_s": 1.52
+    },
+    {
+      "script": "modelar_envelope_subida_condicional",
+      "returncode": 0,
+      "elapsed_s": 13.503
+    },
+    {
+      "script": "comparar_cfd_deck",
+      "returncode": 0,
+      "elapsed_s": 0.686
+    }
+  ],
+  "development_reexecuted": [
+    "desenvolver_despacho_i25 (MOTORHOME_SCENARIO=base)",
+    "redimensionar_fixacoes",
+    "comparar_teto_maxeon"
+  ],
+  "report_scenario": "maxeon1560_cfd_modificado_20261130",
+  "report_numerical_values_changed": false,
+  "new_cfd_simulation": false,
+  "physical_validation": false
+}

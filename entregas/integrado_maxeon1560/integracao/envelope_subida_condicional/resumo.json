@@ -1,7 +1,7 @@
 {
   "scenario": "maxeon1560_independente",
-  "source_config_sha256": "047c725c8f26f5dbf4c824aaffeb92d09272f12a4e5e181e5e059c5eb3a4396b",
-  "resolved_config_sha256": "ff46bf2d090b8485a9b41dc487b01868010c7849de01db28de566dac2a3e5712",
+  "source_config_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
+  "resolved_config_sha256": "dc0a5c03d6246d8b9f396799a9fb23df06f4bde5a66790bdd4ff45d1c9799ead",
   "source_mass_cg_cases": 162,
   "cases": 65610,
   "speeds_kmh": [
@@ -242,5 +242,5 @@
     "No gear ratio, motor speed limit, thermal derating, battery power limit, or startability at zero speed is modeled.",
     "This numerical envelope is not an OEM performance claim, road test, legal gradeability, or proof of sustained climbing."
   ],
-  "configuration_file_sha256": "047c725c8f26f5dbf4c824aaffeb92d09272f12a4e5e181e5e059c5eb3a4396b"
+  "configuration_file_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048"
 }

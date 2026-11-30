@@ -1716,12 +1716,12 @@
     {
       "path": "entregas/desenvolvimento_2026-11-09/integracao/A_fixa.step",
       "solid_count": 27,
-      "volume_m3": 1.7353661019999989
+      "volume_m3": 1.7353661019999993
     },
     {
       "path": "entregas/desenvolvimento_2026-11-09/integracao/B_conversivel_noite.step",
       "solid_count": 29,
-      "volume_m3": 1.696896501999999
+      "volume_m3": 1.6968965019999998
     },
     {
       "path": "entregas/desenvolvimento_2026-11-09/integracao/JA3_Victron190_longitudinal.step",
@@ -1731,20 +1731,20 @@
     {
       "path": "entregas/desenvolvimento_2026-11-09/integracao/JA3_Victron190_transversal.step",
       "solid_count": 4,
-      "volume_m3": 0.20958911999999866
+      "volume_m3": 0.20958911999999863
     },
     {
       "path": "entregas/desenvolvimento_2026-11-09/rotas_instalacoes/layoutA_rotas_reserva.step",
       "solid_count": 40,
-      "volume_m3": 1.640131915211296
+      "volume_m3": 1.640131915211295
     },
     {
       "path": "entregas/desenvolvimento_2026-11-09/teto_maxeon/alternativa1540_plana.step",
       "solid_count": 4,
-      "volume_m3": 0.28283840000000027
+      "volume_m3": 0.2828384000000002
     }
   ],
-  "input_hashes": 213,
+  "input_hashes": 215,
   "output_hashes": 1535,
   "stage_complete": false,
   "final_human_approved": 0,
