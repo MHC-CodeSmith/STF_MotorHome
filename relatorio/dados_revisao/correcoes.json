@@ -1,0 +1,123 @@
+{
+  "scenario": "maxeon1560_cfd_modificado_20261130",
+  "scope": "report calculations; single new CFD reference",
+  "inventory": {
+    "translations": [],
+    "layouts": {
+      "A_fixa": {
+        "mass_kg": 4042.78262976,
+        "cg_m": [
+          2.0417222497439327,
+          -0.0012135722232217224,
+          0.9509617650510463
+        ],
+        "front_kg": 1997.1223457304386,
+        "rear_kg": 2045.6602840295614,
+        "old_cg_m": [
+          2.0418648742807446,
+          -0.0012135722232217204,
+          0.941534594834313
+        ],
+        "old_cg_source": "entregas/integrado_maxeon1560/integracao/layouts_massas.json",
+        "resolved_inventory_offsets_applied": true
+      },
+      "B_conversivel_noite": {
+        "mass_kg": 3992.32474776,
+        "cg_m": [
+          2.0056585013886847,
+          -0.012062846497399983,
+          0.9478426689180153
+        ],
+        "front_kg": 2007.8786335966095,
+        "rear_kg": 1984.4461141633903,
+        "old_cg_m": [
+          2.0057283996704207,
+          -0.005538452404806531,
+          0.9478426689180153
+        ],
+        "old_cg_source": "entregas/integrado_maxeon1560/integracao/layouts_massas.json",
+        "resolved_inventory_offsets_applied": true
+      }
+    },
+    "acceleration": [
+      {
+        "radius_m": 0.372,
+        "target_kmh": 90,
+        "time_s": 10.708418205886701,
+        "quadrature_error_s": 1.1888732449490625e-13
+      },
+      {
+        "radius_m": 0.372,
+        "target_kmh": 100,
+        "time_s": 12.53459318390973,
+        "quadrature_error_s": 1.391619395708613e-13
+      },
+      {
+        "radius_m": 0.358894396672224,
+        "target_kmh": 90,
+        "time_s": 10.434539584553272,
+        "quadrature_error_s": 1.1584666098133658e-13
+      },
+      {
+        "radius_m": 0.358894396672224,
+        "target_kmh": 100,
+        "time_s": 12.260714562576299,
+        "quadrature_error_s": 1.3612127605729162e-13
+      }
+    ]
+  },
+  "conductor_material_comparison": {
+    "copper_area_mm2": 185.0,
+    "aluminium_equal_resistance_area_mm2": 303.3139534883721,
+    "metal_masses_kg_m": [
+      1.6576,
+      0.8189476744186046
+    ],
+    "mass_reduction_fraction": 0.5059437292358804,
+    "boundary": "same length and resistance at 20 C; bare conductor only; not equal ampacity",
+    "source": "NEDKAB Copper-Aluminium factsheet 2021-09-01"
+  },
+  "i27_solar_constructive": {
+    "cases_reference": [
+      {
+        "speed_kmh": 20.7,
+        "distance_km": 258.74999999999943,
+        "driving_h": 12.50000000000002,
+        "traction_solar_kwh": 7.978486924079527,
+        "soc_traction_final": 0.5694858912587458,
+        "soc_service_final": 0.8545273404327887,
+        "motor_power_kw": 3.0743903193938604
+      },
+      {
+        "speed_kmh": 38.4,
+        "distance_km": 363.597425135537,
+        "driving_h": 9.468682946237958,
+        "traction_solar_kwh": 7.978486924079527,
+        "soc_traction_final": 0.3,
+        "soc_service_final": 0.8545273404327887,
+        "motor_power_kw": 6.854431770543709
+      },
+      {
+        "speed_kmh": 40,
+        "distance_km": 358.2470937517526,
+        "driving_h": 8.956177343793815,
+        "traction_solar_kwh": 7.978486924079527,
+        "soc_traction_final": 0.3,
+        "soc_service_final": 0.8545273404327887,
+        "motor_power_kw": 7.2838336235655445
+      }
+    ],
+    "best_on_20_to_50_grid_01kmh": {
+      "speed_kmh": 30.8,
+      "distance_km": 384.9999999999995,
+      "driving_h": 12.50000000000002,
+      "traction_solar_kwh": 7.978486924079527,
+      "soc_traction_final": 0.30015095658628815,
+      "soc_service_final": 0.8545273404327887,
+      "motor_power_kw": 5.033593720475151
+    },
+    "scope": "best constant speed of fixed two-window policy, not a global optimum"
+  },
+  "configuration_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
+  "script_sha256": "2e177c651d3c7a01ce28cec8c48c37e7079195e4d1631270f28805deda791b4b"
+}

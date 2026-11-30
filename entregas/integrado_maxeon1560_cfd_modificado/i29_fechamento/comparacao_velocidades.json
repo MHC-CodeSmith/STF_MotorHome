@@ -1,0 +1,32 @@
+[
+ {
+  "speed_kmh": 22.4,
+  "elapsed_days": 209.7777777777778,
+  "driving_h": 312.5000000001468,
+  "kwh_per_km": 0.19358610991588937,
+  "dias_ate_reserva": 3.0479166666666666,
+  "km_bateria_cheia": 518.3948577176919,
+  "km_dia_regime": 31.353018414686787,
+  "h_dia_regime": 1.3996883220842316
+ },
+ {
+  "speed_kmh": 40.0,
+  "elapsed_days": 232.77152777777778,
+  "driving_h": 175.00000000000716,
+  "kwh_per_km": 0.2137588504127361,
+  "dias_ate_reserva": 1.8763888888888887,
+  "km_bateria_cheia": 441.04382939441666,
+  "km_dia_regime": 28.40664468801085,
+  "h_dia_regime": 0.7101661172002712
+ },
+ {
+  "speed_kmh": 80.0,
+  "elapsed_days": 393.75416666666666,
+  "driving_h": 87.50000000000088,
+  "kwh_per_km": 0.3532725763605472,
+  "dias_ate_reserva": 0.8805555555555555,
+  "km_bateria_cheia": 249.66557242751477,
+  "km_dia_regime": 17.181949198576685,
+  "h_dia_regime": 0.21477436498220856
+ }
+]

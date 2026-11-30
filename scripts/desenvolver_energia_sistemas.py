@@ -70,10 +70,15 @@ def main():
         # The comparator uses independent trackers; do not relabel the old
         # JA/150V single-tracker calculations as the new Maxeon hardware.
         source=ROOT/'entregas/desenvolvimento_2026-11-09/teto_maxeon'
-        pd.read_csv(source/'mppt_mismatch_72.csv').to_csv(out/'mppt_compartilhado_mismatch.csv',index=False)
+        comparison=source/'mppt_mismatch_72.csv'
+        if not comparison.exists():
+            # Arquivo original já arquivado na entrega integrada anterior.
+            # O estudo I–V não depende de Cd, massa ou da missão de tração.
+            comparison=ROOT/'entregas/integrado_maxeon1560/energia_sistemas/mppt_compartilhado_mismatch.csv'
+        pd.read_csv(comparison).to_csv(out/'mppt_compartilhado_mismatch.csv',index=False)
         electrical={'configuration':c['_execution'],'controller_roof_reference':'250/60 conservador35A',
             'portable_reference':'150/60 em2S2P','tracker_mode':'independente_somente_comparador_DEC054',
-            'shared_comparison_evidence':str(source.relative_to(ROOT)),'approved_topology':False,
+            'shared_comparison_evidence':str(comparison.relative_to(ROOT)),'approved_topology':False,
             'hv_connection_allowed':False,'reference_48v_output_feeds_hv':False}
         (out/'mppt_parecer.json').write_text(json.dumps(electrical,indent=2,ensure_ascii=False)+'\n')
     # I25 numerical curve: solar availability is an explicit upper bound.

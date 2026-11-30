@@ -1,0 +1,14 @@
+{
+ "elapsed_days": 209.7777777777778,
+ "km_dia": 33.36864406779661,
+ "totals": {
+  "pv_kwh": 3042.171803775226,
+  "traction_solar_kwh": 1270.0975881729755,
+  "service_solar_kwh": 1516.0012958133382,
+  "loss_kwh": 221.80272473726947,
+  "curtailed_kwh": 34.27019505166477,
+  "traction_used_kwh": 1355.1027694112256,
+  "service_used_kwh": 1516.4469276924697,
+  "driving_h": 312.5000000001468
+ }
+}

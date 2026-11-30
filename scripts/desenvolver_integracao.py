@@ -163,6 +163,11 @@ def main():
                          'estimated':True,'source':'agua_ja_incluida_no_total_limpa_DEC017'})
             work.append({'id':'base_oem','mass_kg':p['oem_tare_kg'],
                          'cg_m':[p['wheelbase_m']*rearfrac,0,baseheight]})
+            final_offsets=d.get('final_inventory_offsets',{})
+            if c.get('_execution',{}).get('scenario') in final_offsets.get('scenarios',[]):
+                for part in work:
+                    delta=final_offsets.get(label,{}).get(part['id'],[0,0,0])
+                    part['cg_m']=(np.asarray(part['cg_m'])+np.asarray(delta)).tolist()
             total,cg=centro_massa(work)
             axles=reacoes_eixos([(part['mass_kg'],part['cg_m'][0]) for part in work],p['wheelbase_m'])
             row={'layout':label,'estimated_mass_factor':factor,'oem_rear_fraction_assumed':rearfrac,

@@ -1,0 +1,35 @@
+{
+  "speed_kmh": 22.4,
+  "elapsed_days": 209.7777777777778,
+  "driving_h": 312.5000000001468,
+  "parked_h": 4722.1666666665205,
+  "mean_driving_h_day": 1.4896716101701912,
+  "mean_km_day": 33.36864406779661,
+  "battery_kw": 4.336328862115667,
+  "motor_shaft_kw": 3.3739133772207217,
+  "analytical_minimum_kwh_km_speed": 22.460777753569655,
+  "final_stored_kwh": 26.949186884431192,
+  "global_energy_residual_kwh": -1.8343797592024202e-09,
+  "totals": {
+    "pv_kwh": 3042.171803775226,
+    "traction_solar_kwh": 1270.0975881729755,
+    "service_solar_kwh": 1516.0012958133382,
+    "loss_kwh": 221.80272473726947,
+    "curtailed_kwh": 34.27019505166477,
+    "traction_used_kwh": 1355.1027694112256,
+    "service_used_kwh": 1516.4469276924697,
+    "driving_h": 312.5000000001468
+  },
+  "numerical_scope": "etapa A: 5 min, 12–40 km/h (1 km/h), início 0–23,5 h (0,5 h); etapa B: 1 min, ±1 km/h (0,1) e ±0,75 h (0,25) em torno do líder de A",
+  "global_optimum_claimed": false,
+  "milestone_7000_coordinates": {
+    "lat": -30.291205794582687,
+    "lon": -51.415808866408156
+  },
+  "source_hashes": {
+    "entregas/integrado_maxeon1560_cfd_modificado/i29_fechamento/resumo.json": "bc2b38482f65c688458e2d09c414abe4bbf753e3e8f4e941b4946a5e3c07f558",
+    "entregas/integrado_maxeon1560_cfd_modificado/i29_fechamento/etapa_a_5min.json": "d392c38f6c5181f3b93bd2a738872286ea8d5fac181ee844faeb622047c2e26e",
+    "entregas/integrado_maxeon1560_cfd_modificado/i29_fechamento/etapa_b_1min.json": "206ca970794446000bc3b8b3594c55384f0d0c0cb4cdaea486307a981b0a8ff3",
+    "relatorio/dados_revisao/rota_fontes/relevo.csv": "9bd86c5978f0ca464dd6dbf04ba29e7e012542fc6516ef0d368f47a9ed0a0f78"
+  }
+}

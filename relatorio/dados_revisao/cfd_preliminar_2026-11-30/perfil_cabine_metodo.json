@@ -1,0 +1,11 @@
+{
+  "model": "/home/hipolito/stf-aero-review/entregas/comparacao_carrocerias_2026-11-27/cad/modificado.glb",
+  "manufacturer_profile": "/home/hipolito/stf-aero-review/config/perfil_educato_ilustracao_2026-11-27.json",
+  "same_overall_dimensions_alignment": true,
+  "upper_vertical_scale": 1.4097916564125939,
+  "limits": [
+    "Manual illustration digitisation, not physical body measurement",
+    "Does not isolate drag contribution",
+    "No geometry modified"
+  ]
+}

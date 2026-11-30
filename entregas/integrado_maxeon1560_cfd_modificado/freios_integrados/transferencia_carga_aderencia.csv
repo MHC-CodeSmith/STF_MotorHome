@@ -1,0 +1,7 @@
+mass_kg,regen_hypothesis_kw,front_dynamic_kg,rear_dynamic_kg,front_mu_demand_upper_bound,rear_mu_demand_upper_bound,note
+4042.78262976,0,2385.754941637914,1657.0276881220861,0.48382902113107995,0.29854595835635167,"Repartição70/30estimada; sem dadosABS/pneus/limites regeneração. Valor inclui força total, conservador frente às resistências."
+4042.78262976,40,2385.754941637914,1657.0276881220861,0.48382902113107995,0.29854595835635167,"Repartição70/30estimada; sem dadosABS/pneus/limites regeneração. Valor inclui força total, conservador frente às resistências."
+4042.78262976,80,2385.754941637914,1657.0276881220861,0.48382902113107995,0.29854595835635167,"Repartição70/30estimada; sem dadosABS/pneus/limites regeneração. Valor inclui força total, conservador frente às resistências."
+4250.0,0,2508.0394942141775,1741.9605057858225,0.48382902113108006,0.29854595835635167,"Repartição70/30estimada; sem dadosABS/pneus/limites regeneração. Valor inclui força total, conservador frente às resistências."
+4250.0,40,2508.0394942141775,1741.9605057858225,0.48382902113108006,0.29854595835635167,"Repartição70/30estimada; sem dadosABS/pneus/limites regeneração. Valor inclui força total, conservador frente às resistências."
+4250.0,80,2508.0394942141775,1741.9605057858225,0.48382902113108006,0.29854595835635167,"Repartição70/30estimada; sem dadosABS/pneus/limites regeneração. Valor inclui força total, conservador frente às resistências."

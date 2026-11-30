@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-E = ROOT / "entregas/integrado_maxeon1560"
+from referencia_atual import E
 OUT = ROOT / "relatorio/figuras"
 plt.rcParams.update({"figure.dpi": 110, "savefig.dpi": 180, "font.size": 9, "axes.grid": True,
                      "grid.alpha": 0.3, "axes.spines.top": False, "axes.spines.right": False})
@@ -346,7 +346,9 @@ def motor():
     pm = T * W
     eta = pm / (pm + kc * T**2 + ki * W**1.5 + km * W + p0)
     eta[T > np.minimum(t_max, p_max / W)] = np.nan
-    rpm90 = 25.0 / 0.361262 * 10 * 60 / (2 * np.pi)
+    # Mesmo raio geométrico da referência de aceleração; raio de rolamento
+    # de catálogo é apresentado separadamente como sensibilidade.
+    rpm90 = 25.0 / 0.372 * 10 * 60 / (2 * np.pi)
     fig, axs = plt.subplots(1, 2, figsize=(10, 3.4))
     ax = axs[0]
     ax.plot(rpm, torque, color=C["azul"], lw=2, label="torque máximo [N m]")

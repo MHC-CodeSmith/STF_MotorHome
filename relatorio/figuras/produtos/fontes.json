@@ -27,5 +27,45 @@
     "sha256": "27bd6693f56b716f7e8da9a46a7c9e68647c5e2789b33b3041e28b02fb05e8b4",
     "license": "Copyright Victron Energy; fotografia atribuída para ilustração acadêmica, sem declaração de licença aberta.",
     "download_url": "https://www.victronenergy.com/_next/image?url=https%3A%2F%2Fwww.victronenergy.com%2Fupload%2Fdocuments%2FSmartSolar-MPPT-250-60-Tr-%2528top%2529.png&w=828&q=80"
+  },
+  {
+    "id": "splendide",
+    "path": "relatorio/figuras/produtos/splendide.jpg",
+    "source_page": "https://www.splendide.com/portfolio-details_WDV2200XCD.html",
+    "image_url": "https://www.splendide.com/assets/img/portfolio/portfolio-details-3.jpg",
+    "accessed": "2026-11-30",
+    "sha256": "5ca01bdf13043bba94132eeaf3ec6437330823f6834a11accf7530b203bbe1bf",
+    "license": "Copyright Westland Sales/Splendide; imagem de catálogo atribuída, sem declarar licença aberta."
+  },
+  {
+    "id": "us5000",
+    "path": "relatorio/figuras/produtos/us5000.jpeg",
+    "source_page": "Manual US5000/US5000-B V1.0, capa",
+    "source_document_sha256": "70ae894fc6f22bed50c51417c1b35d825ef88c02badb5f31f7694ef11c04b134",
+    "image_object": 2045,
+    "sha256": "825e39ca2ba633ed69442b9b7c4217f801140afff1952c666168b60ecb2394d4",
+    "accessed": "2026-11-30",
+    "license": "Copyright Pylontech; imagem original do manual atribuída, sem declarar licença aberta."
+  },
+  {
+    "id": "brembo",
+    "path": "relatorio/figuras/produtos/brembo.png",
+    "source_page": "https://www.bremboparts.com/asiapacific/en/catalogue/disc/09-D018-11",
+    "image_url": "https://www.bremboparts.com/en/media/product/images/1920-1920-Fix/570c4455-f534-400f-9926-ff154a91274f",
+    "accessed": "2026-11-30",
+    "license": "Copyright do fabricante; fotografia de catálogo atribuída para ilustração acadêmica, sem declaração de licença aberta.",
+    "original_path": "relatorio/figuras/produtos/brembo_original.webp",
+    "original_sha256": "e4d7e299ce6861d034662d28216f2eb8858e67ba64fcf2e89abd48e3937982db",
+    "sha256": "adef308dfb41ba7828d3843d38f18eba84396ba3d26694848b445667ff1d6e6c",
+    "conversion": "WebP original convertido para PNG RGB para compatibilidade com pdfTeX; sem alteração de conteúdo."
+  },
+  {
+    "id": "bosch_pce",
+    "path": "relatorio/figuras/produtos/bosch_pce.jpg",
+    "source_page": "https://www.bosch-ibusiness.com/products/product-categories/auxiliary-pumps-and-valves/pce-039202453g/",
+    "image_url": "https://www.bosch-ibusiness.com/media/images/new_product_images/auxiliary_pumps_and_valves/auxiliary_pumps/pce_039202453g/pce2xl_cooling_pump_039202453g_1.jpg",
+    "accessed": "2026-11-30",
+    "sha256": "6a01ea6e4fba0f8c213a16b50c1ab4202093651077126b59a4c606c33a085b1a",
+    "license": "Copyright do fabricante; fotografia de catálogo atribuída para ilustração acadêmica, sem declaração de licença aberta."
   }
 ]

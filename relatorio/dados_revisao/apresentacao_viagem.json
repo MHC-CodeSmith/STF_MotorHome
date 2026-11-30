@@ -1,0 +1,9 @@
+{
+  "scope": "presentation only; hourly sampled minima, not new simulations",
+  "inputs_sha256": {
+    "relatorio/dados_revisao/viagem_geografica.json": "4959d535adb3ef59148f260b9ad1013612f9c0069efad52dfa8ce93733bacbb4",
+    "relatorio/dados_revisao/viagem_clear_22.4_semanal1.csv": "950fd792239be4d7d6a7a9298b3fc6d1bce70decd1a253a99dff7c167d42ac1b",
+    "relatorio/dados_revisao/viagem_era5_22.4_semanal1.csv": "9de2a73e04e8c330f7e90f4234b1ecd34337a83d79067913fc9ad7a4545d6c6d",
+    "relatorio/apresentar_viagem.py": "2504d05762ed1ba2a3cc97f2c964be442a8abc0da7d73b8465f2fffbbccd979e"
+  }
+}

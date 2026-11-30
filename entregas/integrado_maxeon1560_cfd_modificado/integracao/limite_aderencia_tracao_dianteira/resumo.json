@@ -1,0 +1,168 @@
+{
+  "method": "quasi_static_front_axle_adhesion_limit; grade equilibrium; no torque/power cap",
+  "source_cases": 162,
+  "cases": 2430,
+  "drive_axle": "front; published for the studied SK MY25 reference sheet",
+  "mu_values": [
+    0.2,
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "mu_scope": "dimensionless sensitivities only; not measured Continental tire-road coefficients",
+  "grade_percent_values": [
+    -6.0,
+    0.0,
+    6.0
+  ],
+  "equation_acceleration_g": "(mu*(cos(theta)*(L-xcg)/L - zcg*sin(theta)/L) - sin(theta))/(1+mu*zcg/L), theta=atan(grade_percent/100)",
+  "ignored": [
+    "motor torque map",
+    "gear reduction",
+    "inverter limits",
+    "tire transient behavior",
+    "suspension compliance",
+    "aerodynamic drag",
+    "rolling resistance"
+  ],
+  "physical_validation": false,
+  "oem_acceleration_prediction": false,
+  "by_condition": {
+    "mu=0.2;grade=-6%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.14205828717491667,
+        0.16793370826771384
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 1.8189894035458565e-12
+    },
+    "mu=0.2;grade=0%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.08231376237071857,
+        0.10823571737858398
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 1.8189894035458565e-12
+    },
+    "mu=0.2;grade=6%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.022273705719023238,
+        0.04814912681182042
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 1.3642420526593924e-12
+    },
+    "mu=0.3;grade=-6%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.1801841789058517,
+        0.21880082664319392
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 3.637978807091713e-12
+    },
+    "mu=0.3;grade=0%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.12050821905375025,
+        0.1591943143104038
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 1.8189894035458565e-12
+    },
+    "mu=0.3;grade=6%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.06039959744995828,
+        0.0990162451873005
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 2.7284841053187847e-12
+    },
+    "mu=0.5;grade=-6%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.25119875942031017,
+        0.31481855631821437
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 3.637978807091713e-12
+    },
+    "mu=0.5;grade=0%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.19165051097612806,
+        0.25538472062947654
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 3.637978807091713e-12
+    },
+    "mu=0.5;grade=6%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.13141417796441673,
+        0.19503397486232102
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 2.7284841053187847e-12
+    },
+    "mu=0.7;grade=-6%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.3159947528131305,
+        0.4039023112228926
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 5.4569682106375694e-12
+    },
+    "mu=0.7;grade=0%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.25656303237606726,
+        0.3446286822364854
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 5.4569682106375694e-12
+    },
+    "mu=0.7;grade=6%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.19621017135723712,
+        0.2841177297669992
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 5.4569682106375694e-12
+    },
+    "mu=0.9;grade=-6%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.37535471719271934,
+        0.4867770269182351
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 7.275957614183426e-12
+    },
+    "mu=0.9;grade=0%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.31602974870110223,
+        0.4276524384041604
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 5.4569682106375694e-12
+    },
+    "mu=0.9;grade=6%": {
+      "cases": 162,
+      "acceleration_limit_g_range": [
+        0.2555701357368259,
+        0.3669924454623417
+      ],
+      "cases_unable_to_hold_grade": 0,
+      "max_abs_force_balance_residual_n": 5.4569682106375694e-12
+    }
+  }
+}

@@ -1,0 +1,162 @@
+A referência desta revisão é a campanha da carroceria modificada de
+29--30/11/2026, com os quatro painéis na posição prevista pelo CAD. Para todos os
+cálculos integrados usa-se o par
+\begin{equation}
+\boxed{C_d=0{,}4702347,\quad A_{ref}=\SI{5,014946}{m^2},\quad
+ C_dA=\SI{2,358202}{m^2}.}\label{eq:referencia_aero}
+\end{equation}
+O valor é a média das últimas 500 iterações da etapa de maior ordem, adotada como
+\emph{referência preliminar de projeto}. A solução não demonstrou convergência;
+adotá-la uniformiza os cálculos, mas não reduz essa limitação. A referência
+histórica deixa de alimentar dinâmica, freios, consumo e viagem. Alterar apenas
+$C_d$ e conservar a área antiga produziria outra força: é o produto $C_dA$ que
+deve ser transportado entre os modelos.
+
+\paragraph{Fenômeno e formulação.}
+A carroceria desloca o ar, produzindo diferenças de pressão e tensões viscosas.
+No referencial fixo ao veículo resolve-se escoamento incompressível, isotérmico
+e turbulento, com propriedades constantes. As equações médias são
+\begin{align}
+ \nabla\!\cdot\overline{\boldsymbol U}&=0,\\
+ \rho(\overline{\boldsymbol U}\!\cdot\nabla)\overline{\boldsymbol U}
+ &=-\nabla\overline p+\nabla\!\cdot\left[
+ \mu(\nabla\overline{\boldsymbol U}+\nabla\overline{\boldsymbol U}^{T})
+ -\rho\overline{\boldsymbol u'\boldsymbol u'}\right].
+\end{align}
+$\overline{\boldsymbol U}$ é a velocidade média [m/s], $\overline p$ a pressão
+estática [Pa], $\rho$ a densidade [kg/m³] e $\mu$ a viscosidade dinâmica [Pa\,s].
+O último termo representa o transporte turbulento. O fechamento RANS
+$k$--$\omega$ SST utiliza equações de energia cinética turbulenta $k$ [m²/s²]
+e frequência específica $\omega$ [s$^{-1}$]; não resolve cada flutuação
+instantânea da esteira. Integrando as tensões sobre a superfície externa,
+obtém-se a força de arrasto $F_d$. Sua normalização e a da pressão são
+\begin{equation}
+ C_d=\frac{F_d}{\tfrac12\rho U_\infty^2 A_{ref}},\qquad
+ C_p=\frac{p-p_\infty}{\tfrac12\rho U_\infty^2}.
+\end{equation}
+O campo \texttt{p} do solver incompressível é pressão cinemática [m²/s²]; para
+ele, $C_p=(p_{cin}-p_{cin,\infty})/(U_\infty^2/2)$, sem multiplicar novamente
+por $\rho$. O pós-processador usa \texttt{rhoInf=1.1} para recuperar forças
+em newtons. Essas unidades são distintas de uma pressão armazenada em pascals.
+
+\paragraph{Domínio, contornos e discretização.}
+O domínio tem 55×20×10 m: $-35\le x\le20$, $-10\le y\le10$ e $0\le z\le10$ m.
+O ar entra em $x=20$ m, com $\boldsymbol U=(-22{,}2222,0,0)$ m/s, e sai em
+$x=-35$ m. A entrada corresponde a 80 km/h; usam-se $\rho=1{,}1$ kg/m³ e
+$\nu=1{,}7\times10^{-5}$ m²/s. Para $L=5{,}998$ m,
+$Re=U_\infty L/\nu\simeq7{,}84\times10^6$. O solo acompanha a velocidade do ar
+nesse referencial; carroceria e rodas têm não deslizamento, sem rotação das
+rodas. Laterais e topo são fronteiras de simetria; a saída fixa a pressão de
+referência. A razão entre $A_{ref}$ e a seção de 200 m² do domínio é 2,51\%;
+esse indicador geométrico não é correção de bloqueio nem prova de domínio
+independente.
+
+As malhas têm cerca de 1,48 milhão de células sem painéis e 1,60 milhão com
+painéis. Há funções de parede, sem camadas prismáticas extrudadas; a adequação
+de $y^+$ não foi quantificada nesta campanha. O $y^+$ de uma malha histórica
+não pode preencher essa lacuna. O caso sem painéis serve à comparação
+aerodinâmica; não representa alternativa com a mesma geração solar.
+
+O OpenFOAM v2412 resolve o acoplamento pressão--velocidade por SIMPLEC, sem
+relaxação de pressão. A partir do campo anterior executaram-se 150 iterações
+upwind para estabilização, seguidas de 650 com \texttt{linearUpwind} na convecção
+de velocidade; $k$ e $\omega$ mantêm upwind. Portanto, não se deve chamar toda
+a solução de segunda ordem. As 150 iterações iniciais são descartadas;
+da etapa seguinte usam-se as últimas 500 para a média, sem associar o índice
+iterativo a segundos físicos. Os dicionários utilizados estão no
+Anexo~\ref{anexo:codigos}.
+\input{tabela_cfd_preliminar}
+
+\paragraph{Forças e efeito dos painéis.}
+Reintegraram-se independentemente os campos salvos nas iterações 8450 e 8500,
+selecionando carroceria, painéis e conjunto. Na última iteração,
+$C_{d,corpo}=0{,}444634$ e $C_{d,pv}=0{,}024477$ somam
+$C_{d,total}=0{,}469111$, reproduzindo o monitor original.
+O dicionário seleciona \texttt{(aurora|pv).*}; os painéis estavam incluídos.
+Essa conferência verifica a integração das superfícies, sem constituir nova
+solução ou demonstração de convergência.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\linewidth]{cfd_atual_forcas.png}
+\caption{Decomposição da força na iteração 8500. As barras usam o mesmo
+$A_{ref}$; são valores do último campo salvo, distintos das médias de 500
+iterações adotadas no cálculo integrado.}\label{fig:cfdforcas}
+\end{figure}
+
+Cerca de 94,9\% do arrasto final equipado é de pressão e 5,1\% é viscoso.
+A força direta nos painéis não equivale ao aumento entre configurações:
+eles também modificam a pressão e o atrito na carroceria. Pelas médias da
+tabela, o acréscimo de $C_dA$ é 0,3240 m², ou 15,9\%. A 80 km/h, isso
+corresponde a aproximadamente 552/640 N e 12,28/14,23 kW aerodinâmicos
+sem/com painéis; potência elétrica inclui ainda rolamento, rendimento e auxiliares.
+\input{tabela_deck}
+
+Para interpretar a troca entre geração e arrasto, os 5,94 kWh/dia do teto
+representariam no máximo 5,35 kWh na tração após conversão de 90\%, antes
+de serviços e cortes. Igualando esse crédito à energia adicional de arrasto,
+obtêm-se aproximadamente \DeckKmEmpateQuarenta\ km/dia a 40 km/h ou
+\DeckKmEmpateOitenta\ km/dia a 80 km/h. A comparação usa fronteiras iguais
+e a mesma massa; não é uma regra universal de escolha. O deck mantém a
+posição adotada no projeto; não se atribui o resultado a erro de montagem.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{cfd_atual_cp.png}
+\caption{Pressão nas superfícies, iteração 8500, mesma escala de $C_p$.
+A escala de cor é limitada a $[-2,1]$ para leitura; valores fora dela são
+saturados, sem alterar a integração de forças. São campos da nova campanha,
+não médias físicas convergidas.}\label{fig:cp}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{cfd_atual_velocidade.png}
+\caption{Campo de velocidade no plano $y=0$ do caso equipado, iteração 8500;
+escoamento da direita para a esquerda. O contraste evidencia a perturbação do escoamento sobre
+o teto e o déficit de velocidade na esteira.}\label{fig:cfdplano}
+\end{figure}
+
+\paragraph{Verificação e alcance do resultado.}
+Os critérios da campanha eram resíduos iniciais de $p<10^{-5}$ e
+$U,k,\omega<10^{-6}$, além de amplitude de $C_d$ nas últimas 50 iterações
+menor que 1\% da média nessa janela. Nenhum caso satisfaz o conjunto:
+os resíduos finais de $U_y$ são 0,00495/0,00553 e as amplitudes relativas,
+0,64/1,33\%. O residual de pressão da tabela é o inicial do primeiro
+corretor da última iteração, não o residual final de sua solução linear.
+Saída normal do programa e proximidade entre duas médias não bastam para
+aceitar uma solução estacionária.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{cfd_preliminar_iteracoes.png}
+\caption{Históricos da etapa com \texttt{linearUpwind} na velocidade.
+As últimas 500 iterações formam a média preliminar; oscilação iterativa não
+é intervalo de confiança nem média temporal física.}\label{fig:cfdpreliminar}
+\end{figure}
+
+Não se demonstrou independência de malha ou validação física nesta campanha
+\cite{stern,celik}. A adaptação geométrica alongou em 41,0\% a faixa acima de
+1,35 m, inclusive a cabine; isso descreve a geometria, mas não isola uma causa
+do arrasto. Os limites adicionais são rodas paradas, geometria equivalente,
+tratamento junto à parede e extensão de $C_d$ calculado a 80 km/h para outras
+velocidades. Nesta extensão assume-se $C_d$ constante, sem verificar sua
+dependência de Reynolds ou vento lateral.
+
+A faixa de $\pm10$\% em $C_d$ nas sensibilidades
+é hipótese de projeto, sem caráter de incerteza medida, GCI ou margem de
+confiança. Os cálculos reexecutados são coerentes com a
+Equação~\ref{eq:referencia_aero}; sua precisão física permanece condicionada
+à qualidade dessa referência.
+
+\paragraph{Comparação publicada e decisão de projeto.}
+A Fiat divulgou $C_d=0{,}31$ para o New Ducato em 2006
+\cite{fiatcd2006}. Os valores deste modelo modificado, 0,406 sem painéis e
+0,470 com painéis, são aproximadamente 31\% e 52\% maiores. A comparação
+situa a ordem de grandeza; não é um erro de validação calculado contra um
+ensaio equivalente. O comunicado não identifica a mesma variante MY25, área
+de referência, acessórios ou contornos desta simulação. Forma da cabine,
+suportes, rodas, fundo e tratamento numérico também diferem. Por isso não
+se substitui o resultado por 0,31 nem se ajusta o modelo para coincidir com
+esse número; permanece indicado aprimorar transições entre cabine, teto e
+painéis em uma evolução do projeto.
+
+Para concluir o dimensionamento dentro do prazo da disciplina, adotam-se
+$C_d\simeq0{,}406$ sem painéis e $C_d\simeq0{,}470$ com painéis como
+estimativas preliminares. O par equipado alimenta todos os cálculos de desempenho,
+sem misturar áreas ou campanhas. A diferença de 15,9\% permite comparar as duas
+configurações dentro do modelo empregado, mas ainda não estabelece a penalidade
+real no veículo: somente o caso sem painéis satisfez o critério de estabilidade
+de $C_d$, e os resíduos de ambos permaneceram acima dos limites definidos.

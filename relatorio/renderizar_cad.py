@@ -278,7 +278,12 @@ def cad() -> None:
     rotular(axs[0], lay, 0.06, so={"cama_colchao", "cassete", "geladeira_AC", "lava_seca", "US5000_2", "tampo"})
     salvar(fig, "cad_corte.png", aparar=True, dpi=400)     # título vai na legenda do relatório
 
-    # 8. banco de serviços na montagem final (sobre a caixa de roda, sob o estrado) e chapas de fixação
+    banco_montado(G)
+
+
+def banco_montado(G):
+    """Banco na montagem existente, sem a matriz de chapas sem contexto."""
+    lay = G["layoutA"]
     modulos = [p for p in lay if p.dono.startswith("US5000")]
     vb = np.vstack([p.v for p in modulos])
     lo, hi = vb.min(0) - [0.45, 0.35, 0], vb.max(0) + [0.45, 0.35, 0]
@@ -290,9 +295,7 @@ def cad() -> None:
         t = fatiar(p.tri, 0.04)
         corte.append((p.dono, t[np.all((t[..., :2] >= lo[:2]) & (t[..., :2] <= hi[:2]), axis=(1, 2))], p.rgb))
     corte = [c for c in corte if len(c[1])]
-    chapas = partes_step(E / "desenvolvimento_2026-11-09/fixacoes_redimensionadas/chapas_locais_condicionais.step",
-                         (0.62, 0.64, 0.68))
-    fig, axs = figura_3d(2, (12, 4.2))
+    fig, axs = figura_3d(1, (7.5, 4.6))
     tri = desenhar(axs[0], corte, alfa={"estrado": 0.35, "cama_colchao": 0.2}, lim=None)
     desenhar(axs[0], lista(modulos), aresta=(0.1, 0.1, 0.15, 0.25))
     enquadrar(axs[0], tri, 18, -55, zoom=1.15)
@@ -310,10 +313,7 @@ def cad() -> None:
                 axs[0].text(*v.mean(0) + [0, 0, 0.06] + np.asarray(desloc), txt, fontsize=8, ha="center", zorder=50,
                             bbox={"fc": "white", "ec": "0.6", "lw": 0.4, "pad": 1.5})
     axs[0].set_title("Banco de serviços: 3× US5000 no pedestal e na caixa de roda, sob o estrado", fontsize=9)
-    tri = desenhar(axs[1], chapas, aresta=(0.1, 0.1, 0.15, 0.25))
-    enquadrar(axs[1], tri, 30, -50, zoom=1.2)
-    axs[1].set_title("18 chapas de fixação dimensionadas (STEP, 33,1 kg)", fontsize=9)
-    salvar(fig, "cad_banco_fixacoes.png")
+    salvar(fig, "cad_banco_montado.png", aparar=True, dpi=220)
 
 
 def cfd(pasta: Path) -> None:

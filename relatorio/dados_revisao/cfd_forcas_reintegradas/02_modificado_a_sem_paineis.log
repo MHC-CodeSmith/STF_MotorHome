@@ -1,0 +1,179 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _b8cf4d35-20260127 OPENFOAM=2412 patch=260127 version=2412
+Arch   : "LSB;label=32;scalar=64"
+Exec   : simpleFoam -case /tmp/tibira_review/cfd_posprocessamento/02_modificado_a_sem_paineis -parallel -postProcess -time 8450,8500
+Date   : Nov 30 2026
+Time   : 13:44:38
+Host   : hipolito-Precision-5860-Tower
+PID    : 1752330
+I/O    : uncollated
+Case   : /tmp/tibira_review/cfd_posprocessamento/02_modificado_a_sem_paineis
+nProcs : 2
+Hosts  :
+(
+    (hipolito-Precision-5860-Tower 2)
+)
+Pstream initialized with:
+    floatTransfer      : false
+    maxCommsSize       : 0
+    nProcsSimpleSum    : 0
+    nonBlockingExchange: 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 8450
+
+
+SIMPLE: convergence criteria
+    field p	 tolerance 1e-05
+    field U	 tolerance 1e-06
+    field "(k|omega)"	 tolerance 1e-06
+
+forceCoeffs total:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.1
+    Not including porosity effects
+    magUInf: 22.222222
+    lRef   : 5.998
+    Aref   : 5.0149463
+    rhoInf : 1.1
+    Selecting all coefficients
+    - Drag force: Cd
+    - Drag force front: Cd(f)
+    - Drag force rear: Cd(r)
+    - Lift force: Cl
+    - Lift force front: Cl(f)
+    - Lift force rear: Cl(r)
+    - Pitch moment: CmPitch
+    - Roll moment: CmRoll
+    - Yaw moment: CmYaw
+    - Side force: Cs
+    - Side force front: Cs(f)
+    - Side force rear: Cs(r)
+
+
+Time = 8450
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type RAS
+Selecting RAS turbulence model kOmegaSST
+Selecting patchDistMethod meshWave
+RAS
+{
+    RASModel        kOmegaSST;
+    turbulence      on;
+    printCoeffs     on;
+    alphaK1         0.85;
+    alphaK2         1;
+    alphaOmega1     0.5;
+    alphaOmega2     0.856;
+    gamma1          0.55555556;
+    gamma2          0.44;
+    beta1           0.075;
+    beta2           0.0828;
+    betaStar        0.09;
+    a1              0.31;
+    b1              1;
+    c1              10;
+    F3              false;
+    decayControl    false;
+    kInf            0;
+    omegaInf        0;
+}
+
+No MRF models present
+
+No finite volume options present
+forceCoeffs total write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.40222181	0.38697464	0.015247164	0
+    Cd(f):	0.20183053	0.19417776	0.007652766	0
+    Cd(r):	0.20039128	0.19279688	0.0075943975	0
+    Cl:	-0.20469036	-0.20670043	0.0020100696	0
+    Cl(f):	-0.17535054	-0.17918916	0.0038386196	0
+    Cl(r):	-0.029339825	-0.027511275	-0.0018285501	0
+    CmPitch:	-0.073005357	-0.075838941	0.0028335848	0
+    CmRoll:	0.00071962515	0.00069044086	2.9184284e-05	0
+    CmYaw:	0.003300672	0.0032451942	5.5477796e-05	0
+    Cs:	-0.0050538137	-0.0050708558	1.7042106e-05	0
+    Cs(f):	0.00077376512	0.00070976627	6.3998849e-05	0
+    Cs(r):	-0.0058275788	-0.0057806221	-4.6956743e-05	0
+
+    writing force and moment coefficient files.
+
+
+Time = 8500
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type RAS
+Selecting RAS turbulence model kOmegaSST
+RAS
+{
+    RASModel        kOmegaSST;
+    turbulence      on;
+    printCoeffs     on;
+    alphaK1         0.85;
+    alphaK2         1;
+    alphaOmega1     0.5;
+    alphaOmega2     0.856;
+    gamma1          0.55555556;
+    gamma2          0.44;
+    beta1           0.075;
+    beta2           0.0828;
+    betaStar        0.09;
+    a1              0.31;
+    b1              1;
+    c1              10;
+    F3              false;
+    decayControl    false;
+    kInf            0;
+    omegaInf        0;
+}
+
+No MRF models present
+
+No finite volume options present
+forceCoeffs total write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.40276733	0.38765635	0.015110975	0
+    Cd(f):	0.20315158	0.19556838	0.0075832014	0
+    Cd(r):	0.19961575	0.19208797	0.0075277734	0
+    Cl:	-0.21993615	-0.22189077	0.0019546263	0
+    Cl(f):	-0.17931714	-0.18307174	0.0037546025	0
+    Cl(r):	-0.040619007	-0.038819031	-0.0017999762	0
+    CmPitch:	-0.069349066	-0.072126356	0.0027772893	0
+    CmRoll:	0.0017679169	0.0017402029	2.7713995e-05	0
+    CmYaw:	-0.00086583649	-0.00090249071	3.6654222e-05	0
+    Cs:	-0.0028667777	-0.0028727183	5.9405591e-06	0
+    Cs(f):	-0.0022992254	-0.0023388499	3.9624502e-05	0
+    Cs(r):	-0.00056755237	-0.00053386843	-3.3683943e-05	0
+
+    writing force and moment coefficient files.
+
+
+End
+
+Finalising parallel run

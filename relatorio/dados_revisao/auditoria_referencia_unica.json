@@ -1,0 +1,20 @@
+{
+  "configuration_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
+  "code_files": 35,
+  "code_lines": 4131,
+  "mission_energy_residual_kwh": -1.8343797592024202e-09,
+  "geographical_max_energy_residual_kwh": 3.838927398192027e-09,
+  "maximum_driving_h_day": 7.9999999999999885,
+  "brake_max_thermal_residual_j": 2.3865140974521637e-09,
+  "historical_snapshot_preserved": true,
+  "adopted_cd": 0.47023473324,
+  "adopted_area_m2": 5.014946338723832,
+  "strict_cfd_convergence": false,
+  "source_files_verified": true,
+  "pdf_check_pending": false,
+  "pdf_pages": 122,
+  "code_hash_prefixes_found": 35,
+  "pdf_bytes": 7109025,
+  "code_appendix_pdf_page": 64,
+  "eight_authors_preserved": true
+}
