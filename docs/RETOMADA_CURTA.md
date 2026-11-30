@@ -1,3 +1,7 @@
+> **Autorização adicional30/11:** usuário pediu aceitar/mesclar o PR11 e os links
+> da main. Correção Ruff e anexo atualizados; consultar o estado final no PR11.
+> Registros de "sem merge" abaixo são anteriores a esse pedido.
+
 > **Publicação autorizada e concluída30/11:** branch `revisao/relatorio-final-20261130`,
 > commit da revisão4fc482e, [PR11](https://github.com/MHC-CodeSmith/STF_MotorHome/pull/11).
 > PDF126p, fontes, resultados, destaques e antes/depois publicados; sem merge em main.

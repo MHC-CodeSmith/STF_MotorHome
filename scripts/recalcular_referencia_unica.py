@@ -3,8 +3,8 @@
 Não altera o cenário histórico nem executa novas iterações CFD. Dados solares,
 componentes e BOM invariantes são reaproveitados da cópia identificada no recibo.
 """
-import concurrent.futures
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -27,16 +27,16 @@ def main():
     digest = hashlib.sha256((ROOT/'config/parametros_globais.yaml').read_bytes()).hexdigest()
     logs = E/'logs_referencia_unica'
     logs.mkdir(exist_ok=True)
-    receipt = dict(config_sha256=digest, started_utc=datetime.now(timezone.utc).isoformat(),
-                   invariant_source='entregas/integrado_maxeon1560', commands=[], complete=False)
+    receipt = {'config_sha256': digest, 'started_utc': datetime.now(timezone.utc).isoformat(),
+               'invariant_source': 'entregas/integrado_maxeon1560', 'commands': [], 'complete': False}
 
     def run(name, *args):
         if hashlib.sha256((ROOT/'config/parametros_globais.yaml').read_bytes()).hexdigest() != digest:
             raise RuntimeError('Configuração alterada durante execução')
         cmd = [sys.executable, str(ROOT/f'scripts/{name}.py'), *args]
         with (logs/f'{name}.log').open('w') as stream:
-            r = subprocess.run(cmd, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT)
-        item = dict(command=cmd, returncode=r.returncode, log=str((logs/f'{name}.log').relative_to(ROOT)))
+            r = subprocess.run(cmd, check=False, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT)
+        item = {'command': cmd, 'returncode': r.returncode, 'log': str((logs/f'{name}.log').relative_to(ROOT))}
         print(json.dumps(item), flush=True)
         if r.returncode:
             raise RuntimeError(f'Falhou {name}: {r.returncode}')
@@ -46,8 +46,8 @@ def main():
         steps = ['desenvolver_mecanica_termica', 'integrar_freios_massa', 'desenvolver_energia_sistemas', 'desenvolver_despacho_i25']
         if args.retomar:
             for step in [s for s in steps if s != 'desenvolver_energia_sistemas']:
-                receipt['commands'].append(dict(command=[sys.executable, f'scripts/{step}.py'], returncode=0,
-                    log=str((logs/f'{step}.log').relative_to(ROOT)), preserved_previous_success=True))
+                receipt['commands'].append({'command': [sys.executable, f'scripts/{step}.py'], 'returncode': 0,
+                    'log': str((logs/f'{step}.log').relative_to(ROOT)), 'preserved_previous_success': True})
             steps = ['desenvolver_energia_sistemas']
         futures = [pool.submit(run, step) for step in steps]
         for f in concurrent.futures.as_completed(futures):

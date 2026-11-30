@@ -1,3 +1,12 @@
+> Atualização: usuário autorizou explicitamente aceitar/mesclar o PR11 e pediu os
+> links da main. Foram corrigidos13avisos Ruff em4scripts, sem mudar modelos; a
+> listagem e o hash do executor no anexo foram atualizados (35arquivos/4131linhas).
+> Ruff completo aprovado.305testes cobertos:304na suíte e o caso de snapshot
+> reexecutado após desfazer a escrita temporária da auditoria. O recibo histórico
+> mantém seu hash original; nenhuma execução física foi inventada. A confirmação
+> final da mesclagem deve ser consultada em https://github.com/MHC-CodeSmith/STF_MotorHome/pull/11.
+> Os registros abaixo descrevem a publicação anterior à autorização de merge.
+
 # Publicação da revisão final — 30/11/2026
 
 Autorização explícita do usuário: “You can push it to GitHub.”

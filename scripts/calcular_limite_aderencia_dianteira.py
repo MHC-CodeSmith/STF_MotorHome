@@ -19,8 +19,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 import os
 import sys
+
 sys.path.insert(0,str(ROOT/"src"))
-import yaml
 os.environ.setdefault("MOTORHOME_SCENARIO", "maxeon1560_independente")
 INTEGRATED = ROOT / yaml.safe_load((ROOT/"config/parametros_globais.yaml").read_text())["development"]["integrated_scenarios"][os.environ["MOTORHOME_SCENARIO"]]["output_directory"]
 INPUT = INTEGRATED / "integracao/massa_cg_eixos_sensibilidade.csv"

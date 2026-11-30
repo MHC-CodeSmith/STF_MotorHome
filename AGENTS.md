@@ -1,3 +1,8 @@
+# Mesclagem autorizada pelo usuário —30/11/2026
+Pedido explícito: "Just merge/accept the PR already and give me the links."
+Mesclar o PR11 após enviar a correção de estilo e o anexo atualizado. As restrições
+anteriores de não mesclar esta revisão estão revogadas. PR10 continua independente.
+
 # Publicação autorizada pelo usuário — 30/11/2026
 O usuário autorizou explicitamente: "You can push it to GitHub."
 Publicar a revisão atual na branch revisao/relatorio-final-20261130 e abrir PR
