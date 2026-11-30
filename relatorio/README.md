@@ -1,6 +1,8 @@
 # Relatório revisado pelas anotações do grupo
 
 - [Relatório final](relatorio.pdf):131p; memória técnica p69 e códigos p73.
+- [Projeto limpo para Overleaf](Aurora_Solar_Overleaf.zip): importe o ZIP, selecione `main.tex` e use pdfLaTeX. Inclui figuras e os36códigos do apêndice, sem destaques ou temporários.
+  [Conteúdo e validação do pacote](../docs/ENTREGA_OVERLEAF_2026-11-30.md).
 - [Alterações desta rodada em amarelo](Aurora_Solar_Revisado_Destaques_Amarelos.pdf), **somente PR13 → PR14**, usando o PDF limpo de126p publicado após o merge6bdea39.
   Sem acumular amarelos antigos; capa, sumário, cabeçalhos, paginação e sequências
   idênticas apenas deslocadas (oito palavras ou mais) ficam sem marcação.

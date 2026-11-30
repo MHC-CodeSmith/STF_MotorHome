@@ -1,0 +1,18 @@
+{
+  "source_commit": "6fa3c45234436bdce9b4a9c5b30414586c71ede0",
+  "zip_sha256": "ff3c2eec20e1a02df8d0ffc79cef34812de8567a9dc58c36350530242ce13b0a",
+  "zip_bytes": 8788581,
+  "tex_files": 28,
+  "figures": 54,
+  "code_files": 36,
+  "total_files": 123,
+  "compiler": "pdfTeX 1.40.25 / TeX Live 2023 Debian",
+  "clean_compilation": "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex",
+  "compile_exit_code": 0,
+  "pages": 131,
+  "text_identical_to_clean_report": true,
+  "yellow_annotations": 0,
+  "warnings": 0,
+  "external_project_inputs": [],
+  "tested_on_overleaf_server": false
+}

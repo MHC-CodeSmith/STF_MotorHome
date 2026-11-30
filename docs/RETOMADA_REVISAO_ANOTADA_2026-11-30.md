@@ -39,3 +39,9 @@ recibo dados_revisao/destaques_pr13_pr14.json. PDF amarelo substituído, sem
 acumular destaques: exclui sumário/paginação e filtra texto idêntico deslocado.
 PDF limpo continua SHA28aff01f…;131p,222anotações textuais e3bordas de figuras.
 Visual conferido; comparação de texto das131p é idêntica ao PDF limpo.
+
+Entrega Overleaf pedida depois:relatorio/Aurora_Solar_Overleaf.zip (8,8MB),
+main.tex na raiz;pdfLaTeX.123arquivos/28TeX/54imagens/36códigos;figuras prontas,
+sem arquivos externos ao projeto,sem destaques. Extração+compilação isolada
+produziu131p com texto idêntico,0avisos. Gerador empacotar_overleaf.py;
+recibo dados_revisao/validacao_overleaf.json;docs/ENTREGA_OVERLEAF_2026-11-30.md.
