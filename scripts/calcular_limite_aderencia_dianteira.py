@@ -17,8 +17,14 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUT = ROOT / "entregas/integrado_maxeon1560/integracao/massa_cg_eixos_sensibilidade.csv"
-OUT = ROOT / "entregas/integrado_maxeon1560/integracao/limite_aderencia_tracao_dianteira"
+import os
+import sys
+
+sys.path.insert(0,str(ROOT/"src"))
+os.environ.setdefault("MOTORHOME_SCENARIO", "maxeon1560_independente")
+INTEGRATED = ROOT / yaml.safe_load((ROOT/"config/parametros_globais.yaml").read_text())["development"]["integrated_scenarios"][os.environ["MOTORHOME_SCENARIO"]]["output_directory"]
+INPUT = INTEGRATED / "integracao/massa_cg_eixos_sensibilidade.csv"
+OUT = INTEGRATED / "integracao/limite_aderencia_tracao_dianteira"
 G = 9.80665
 MU_GRID = (0.2, 0.3, 0.5, 0.7, 0.9)
 GRADE_GRID_PERCENT = (-6.0, 0.0, 6.0)

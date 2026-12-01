@@ -19,8 +19,9 @@
   "shared_loop_including_reducer_sensitivity": {
     "reducer_loss_w": 6150.0000000000055,
     "total_heat_w": 29023.777777777796,
-    "inlet_at_ua1000_c": 78.0947538639495,
-    "ua_for_65c_w_k": 1952.2943196686497
+    "radiator_hot_inlet_c": 78.0947538639495,
+    "inverter_cold_inlet_c": 63.217426439823434,
+    "ua_for_65c_w_k": 939.2526628680788
   },
   "hydraulic_sensitivity": [
     {
@@ -42,7 +43,7 @@
       "component_pressure_pa": 76585.6771915104
     }
   ],
-  "ua_for_65c_w_k": 1093.3342951114105,
+  "ua_for_65c_w_k": 689.5589799533636,
   "battery_extreme_cases": [
     {
       "initial_c": 25,
@@ -90,11 +91,11 @@
   "ventilation_48v_m3_h": 144.58702331465744,
   "physical_validation": false,
   "inputs_sha256": {
-    "config/parametros_globais.yaml": "047c725c8f26f5dbf4c824aaffeb92d09272f12a4e5e181e5e059c5eb3a4396b",
+    "config/parametros_globais.yaml": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
     "config/cabos_tracao_proposta.yaml": "ab74a64157fc053fdb98b9ce32192f8218349495636bba38b362b76b42370395",
     "config/hidraulica_proposta.yaml": "0c6dc989cdcf6487b51efa71b0b75e44bfb2f981bf5a03de1bc256f9ce8e9972",
     "config/bateria_termica_proposta.yaml": "96ee85de644490efa6d2b04ccd6875650cb00ba2e8706a9733ef2cb4708d86ae",
-    "relatorio/gerar_complementos_termicos.py": "ceb9098ea5718adfb191008cc9b7f82e9730c80ec8437e56ece788ba559e4244",
-    "entregas/integrado_maxeon1560/mecanica_termica/I34_sensibilidades.csv": "b87fb3d18897ed84cec072da698299019eedf097a47802db150b1491a0fd668d"
+    "relatorio/gerar_complementos_termicos.py": "b90e4e6922674d3e4f3a26cf0ad04975c0d660d8a2b3051d4e8c0b98cfd8e0fb",
+    "entregas/integrado_maxeon1560_cfd_modificado/mecanica_termica/I34_sensibilidades.csv": "b87fb3d18897ed84cec072da698299019eedf097a47802db150b1491a0fd668d"
   }
 }

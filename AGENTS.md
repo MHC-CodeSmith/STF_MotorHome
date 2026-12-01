@@ -1,3 +1,45 @@
+# Identidade dos commits — 30/11/2026
+O usuário corrigiu a autoria: usar MHC-CodeSmith, nunca a identidade Murilo herdada
+da configuração global. Configuração local: user.name=MHC-CodeSmith;
+user.email=102363489+MHC-CodeSmith@users.noreply.github.com.
+Não reescrever histórico já publicado em main sem autorização específica.
+
+# Reparo do CI após PR11 — 30/11/2026
+Ver docs/REPARO_CI_POS_PR11.md. Regenerar resultados antes de registrar manifestos;
+auditorias sem --registrar devem ser somente leitura. PR12/roteiro pertencem à
+frente do Victor e ficam fora deste reparo. Cenário CFD do relatório preservado.
+
+# Mesclagem autorizada pelo usuário —30/11/2026
+Pedido explícito: "Just merge/accept the PR already and give me the links."
+Mesclar o PR11 após enviar a correção de estilo e o anexo atualizado. As restrições
+anteriores de não mesclar esta revisão estão revogadas. PR10 continua independente.
+
+# Publicação autorizada pelo usuário — 30/11/2026
+O usuário autorizou explicitamente: "You can push it to GitHub."
+Publicar a revisão atual na branch revisao/relatorio-final-20261130 e abrir PR
+para main. Proibições anteriores de commit/push abaixo são históricas para esta
+publicação. Preservar o trabalho CFD da outra frente; não realizar merge em main.
+
+# Ajuste editorial pedido pelo usuário — 30/11/2026, após a edição122p
+Remover menções, nota e citação ao relatório de Baratto/Cuca do texto entregue;
+redigir a justificativa com voz própria e fontes teóricas pertinentes.
+Introdução deve partir da proposta da disciplina e apresentar o Aurora Solar.
+Melhorar figura das chapas; acrescentar fotos reais atribuídas e gráficos úteis.
+Template recebido por texto e logotipos: fonte Computer Modern, 12 pt e capa
+institucional; manter as seções e a organização próprias do relatório. Os nomes
+completos da capa seguem o template, com as correções explícitas abaixo; Herick
+sem NUSP informado. Não inserir a referência fictícia Silva2024 do exemplo.
+Correção explícita: Mateus Alonso, USP13695553; Eduardo Guimarães, USP13679040.
+Demais nomes conforme o template mais recente. Sem mudar parâmetros ou reabrir CFD nesta etapa.
+
+# Instruções do usuário — 30/11/2026 (prevalecem sobre histórico abaixo)
+Incluir códigos no anexo do próprio PDF, conforme enunciado; a proibição anterior foi revogada.
+Adotar uma única referência CFD nova e recalcular os resultados dependentes; não chamar
+médias não convergidas de validadas. Cenário do relatório: maxeon1560_cfd_modificado_20261130.
+Deck está corretamente montado e sua posição deve ser preservada. Introdução deve explicar
+conversão para duas pessoas; ampliar figuras úteis, fotos reais com fontes e didática da apostila.
+Sem publicação/commit/push nesta rodada. Oito autores preservados. Vídeo continua fora do escopo.
+
 # Leitura integrada e comparações — estado vigente
 
 O relatório deve fluir como texto explicativo, seguindo Cuca: grupos de componentes,

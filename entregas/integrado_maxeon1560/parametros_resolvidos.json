@@ -10,6 +10,12 @@
   "policy": "Fonte única ativa; revisão1.1 integra geometria/massa/CG e auxiliares de tração estimados. Baseline29defc4 permanece histórico reproduzível naquele commit. Nenhum componente ou interface recebe aprovação final por esta revisão.",
   "units_policy": "SI nos cálculos; unidades práticas kWh/km/h/L/EUR explicitadas e convertidas; SOC do serviço nominal, tração útil.",
   "sources": {
+    "cfd_modificado_20261130": {
+      "path": "relatorio/dados_revisao/cfd_preliminar_2026-11-30/auditoria.json",
+      "kind": "simulacao_preliminar_nao_convergida",
+      "date": "2026-11-30",
+      "evidence": "SIMPLEC150upwind+650linearUpwind; média500; adotado pelo usuário para referência comum."
+    },
     "dec": {
       "path": "docs/decisoes_motorhome_2026-10-28.md",
       "sha256": "1e082c4961a57b865f008fa1daadd37e696bdb060f22c922596715096c793969",
@@ -3440,9 +3446,75 @@
     }
   ],
   "development": {
+    "final_inventory_offsets": {
+      "scenarios": [
+        "maxeon1560_cfd_modificado_20261130"
+      ],
+      "note": "Deslocamentos já usados na montagem detalhada; inventário aplica uma única vez antes dos momentos.",
+      "A_fixa": {
+        "US5000_1": [
+          -0.006,
+          0,
+          0.32
+        ],
+        "US5000_2": [
+          -0.006,
+          0,
+          0.32
+        ],
+        "US5000_3": [
+          -0.006,
+          0,
+          0.32
+        ],
+        "cooktop_armazenado": [
+          0.06,
+          0,
+          0
+        ]
+      },
+      "B_conversivel_noite": {
+        "US5000_1": [
+          0,
+          -0.185,
+          0
+        ],
+        "US5000_2": [
+          0,
+          -0.185,
+          0
+        ],
+        "US5000_3": [
+          0,
+          -0.185,
+          0
+        ],
+        "tanque_limpa": [
+          0,
+          -0.045,
+          0
+        ],
+        "agua0": [
+          0,
+          -0.045,
+          0
+        ],
+        "divisoria_2.54": [
+          -0.112,
+          0,
+          0
+        ],
+        "cooktop_armazenado": [
+          0.06,
+          0,
+          0
+        ]
+      }
+    },
     "bed_structure": {
       "scenarios": [
-        "maxeon1560_independente"
+        "maxeon1560_independente",
+        "maxeon1560_cfd_modificado_20261130"
       ],
       "plywood_thickness_m": 0.03,
       "plywood_density_kg_m3": 600.0,
@@ -5485,6 +5557,146 @@
             "mass_accounted_in": "development.mass_allowances.suportes_eletricos"
           }
         ]
+      },
+      "maxeon1560_cfd_modificado_20261130": {
+        "version": "1.2.0-cfd-modificado-preliminar",
+        "reference_date": "2026-11-30",
+        "source": "cfd_modificado_20261130",
+        "status": "referencia_adotada_usuario_cfd_ainda_nao_convergida",
+        "owner": "P1-P2-P3-P4-P5",
+        "output_directory": "entregas/integrado_maxeon1560_cfd_modificado",
+        "note": "Referência única do relatório adotada pelo usuário em30/11. Mesma conversão/massa/FV; Cd0.47023473324 eAref5.014946338723832m² da campanha modificada com painéis. Média iterativa preliminar não convergida. FaixaCd±10% é sensibilidade assumida, não intervalo estatístico ou GCI. InterfaceCC0.38kW continua hipótese separada.",
+        "parameter_sources": {
+          "assembled_typical_mass_kg": "hyp",
+          "roof_arrangement_provisional": "hyp",
+          "cd_range": "cfd_modificado_20261130",
+          "area_m2": "cfd_modificado_20261130"
+        },
+        "parameter_values": {
+          "roof_power_48v_study_wp": 1560,
+          "pv_gamma": -0.0027,
+          "assembled_typical_mass_kg": 4042.78262976,
+          "roof_arrangement_provisional": "4Maxeon390_2S2P_comparador_independente",
+          "cd_range": [
+            0.423211259916,
+            0.47023473324,
+            0.517258206564
+          ],
+          "area_m2": 5.014946338723832
+        },
+        "allowance_overrides": {
+          "suportes_eletricos": {
+            "mass_kg": 18,
+            "note": "Reserva anterior15kg+MPPT250/60 3kg para teto independente;150/60 preservado para portáteis. Diferença de suportes não demonstrada."
+          }
+        },
+        "roof_inventory": [
+          {
+            "id": "MAXEON_1",
+            "model": "SPR-MAX3-390-COM",
+            "mass_kg": 19,
+            "position_m": [
+              0.025,
+              0.065,
+              2.0
+            ],
+            "dimensions_m": [
+              1.046,
+              1.69,
+              0.04
+            ],
+            "source": "maxeon3_2022"
+          },
+          {
+            "id": "MAXEON_2",
+            "model": "SPR-MAX3-390-COM",
+            "mass_kg": 19,
+            "position_m": [
+              1.091,
+              0.065,
+              2.0
+            ],
+            "dimensions_m": [
+              1.046,
+              1.69,
+              0.04
+            ],
+            "source": "maxeon3_2022"
+          },
+          {
+            "id": "MAXEON_3",
+            "model": "SPR-MAX3-390-COM",
+            "mass_kg": 19,
+            "position_m": [
+              2.157,
+              0.065,
+              2.0
+            ],
+            "dimensions_m": [
+              1.046,
+              1.69,
+              0.04
+            ],
+            "source": "maxeon3_2022"
+          },
+          {
+            "id": "MAXEON_4",
+            "model": "SPR-MAX3-390-COM",
+            "mass_kg": 19,
+            "position_m": [
+              3.2230000000000003,
+              0.065,
+              2.0
+            ],
+            "dimensions_m": [
+              1.046,
+              1.69,
+              0.04
+            ],
+            "source": "maxeon3_2022"
+          }
+        ],
+        "bom_remove_ids": [
+          "pv_teto",
+          "pv_cabine"
+        ],
+        "bom_add": [
+          {
+            "id": "SPR-MAX3-390-COM",
+            "model": "SPR-MAX3-390-COM",
+            "quantity": 4,
+            "unit_mass_kg": 19,
+            "owner": "P5",
+            "source": "maxeon3_2022",
+            "scope": "conversao",
+            "status": "provisorio_instalacao_nao_validada",
+            "unit_reference_price": null,
+            "installed_price_brl": null,
+            "price_currency": "EUR",
+            "dimensions_m": [
+              1.046,
+              1.69,
+              0.04
+            ]
+          },
+          {
+            "id": "mppt_teto_250",
+            "model": "SmartSolar250/60-Tr comparador teto independente",
+            "quantity": 1,
+            "unit_mass_kg": 3,
+            "owner": "P2",
+            "source": "mppt250_60",
+            "scope": "conversao",
+            "status": "provisorio_comparador_independente_nao_HV",
+            "unit_reference_price": 465,
+            "installed_price_brl": null,
+            "price_currency": "USD",
+            "price_source": "victron_price_2026q2",
+            "part_number": "SCC125060221",
+            "price_status": "lista_2026Q2_exVAT_nao_cotacao_atual",
+            "mass_accounted_in": "development.mass_allowances.suportes_eletricos"
+          }
+        ]
       }
     },
     "selected_roof_inventory": [
@@ -5556,10 +5768,10 @@
   },
   "_execution": {
     "scenario": "maxeon1560_independente",
-    "source_sha256": "047c725c8f26f5dbf4c824aaffeb92d09272f12a4e5e181e5e059c5eb3a4396b",
+    "source_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
     "output_directory": "entregas/integrado_maxeon1560",
     "physical_validation": false,
     "note": "Teto vigente da revisão P5 (PR9) com quatro SPR-MAX3-390-COM em 2S2P, duas strings iguais; rastreadores independentes 250/60 teto+150/60 portáteis. InterfaceDCtração e alocaçãoFV hipotéticas;nenhuma ligação entre bancos. Mesmas dimensões e massa 76kg do arranjo1540, que fica preservado como histórico.",
-    "resolved_sha256": "ff46bf2d090b8485a9b41dc487b01868010c7849de01db28de566dac2a3e5712"
+    "resolved_sha256": "dc0a5c03d6246d8b9f396799a9fb23df06f4bde5a66790bdd4ff45d1c9799ead"
   }
 }

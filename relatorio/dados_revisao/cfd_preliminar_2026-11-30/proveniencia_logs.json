@@ -1,0 +1,14 @@
+{
+  "02_modificado_a_sem_paineis": {
+    "original_log": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_a_sem_paineis/log.high_order",
+    "sha256": "7e313f58f62dff5a93a492f935b72127d1504148d879055aa458d5faa3da4f29",
+    "saved_excerpt": "Time = 8500 through End / Finalising parallel run",
+    "pressure_convention": "initial residual of first pressure correction in final outer iteration"
+  },
+  "02_modificado_b_com_paineis": {
+    "original_log": "/home/hipolito/stf-aero-cache/steady_simplec_deadline_20261129/02_modificado_b_com_paineis/log.high_order",
+    "sha256": "71bb83df95c75244b63a6ada0b365433344bfd5784eb828f8e5f7a72c49e6831",
+    "saved_excerpt": "Time = 8500 through End / Finalising parallel run",
+    "pressure_convention": "initial residual of first pressure correction in final outer iteration"
+  }
+}

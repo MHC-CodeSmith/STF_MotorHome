@@ -1,0 +1,131 @@
+{
+  "scenario": "maxeon1560_cfd_modificado_20261130",
+  "source_config_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
+  "resolved_config_sha256": "cd17ce731961be7b257cd3ee333dbd5fd8b32935eebd3a8f3dab2a2ad35bc0bf",
+  "script": "scripts/sensibilizar_resistencias_rota.py",
+  "method": "equilíbrio longitudinal em velocidade constante: rolamento + gravidade da rampa + arrasto relativo ao ar; sem mapas OEM e sem crédito de regeneração",
+  "cases": 8100,
+  "mass_kg": [
+    4042.78262976,
+    4250
+  ],
+  "speed_kmh": [
+    10,
+    20,
+    40,
+    60,
+    80,
+    90
+  ],
+  "grade_percent": [
+    -6,
+    -3,
+    0,
+    3,
+    6
+  ],
+  "headwind_m_s_positive_headwind": [
+    -10,
+    -5,
+    0,
+    5,
+    10
+  ],
+  "crr_assumed": [
+    0.008,
+    0.012,
+    0.016
+  ],
+  "cd_assumed": [
+    0.423211259916,
+    0.47023473324,
+    0.517258206564
+  ],
+  "air_density_kg_m3": [
+    1.05,
+    1.1,
+    1.15
+  ],
+  "traction_efficiency_assumed": 0.9,
+  "traction_auxiliary_kw_assumed": 0.7,
+  "max_positive_wheel_demand": {
+    "mass_kg": 4250.0,
+    "speed_kmh": 90.0,
+    "grade_percent": 6.0,
+    "headwind_m_s": 10.0,
+    "crr_assumed": 0.016,
+    "cd_assumed": 0.517258206564,
+    "air_density_kg_m3": 1.15,
+    "traction_efficiency_assumed": 0.9,
+    "traction_auxiliary_kw_assumed": 0.7,
+    "rolling_force_n": 665.6550972495145,
+    "grade_force_n": 2496.206614685679,
+    "aerodynamic_force_n": 1827.1643513307667,
+    "relative_air_speed_m_s": 35.0,
+    "total_road_load_n": 4989.026063265961,
+    "wheel_power_signed_kw": 124.72565158164903,
+    "positive_wheel_demand_kw": 124.72565158164903,
+    "mechanical_braking_demand_kw_no_regen_credit": 0.0,
+    "estimated_battery_demand_kw_no_regen_credit": 139.28405731294336,
+    "estimated_battery_kwh_per_km_no_regen_credit": 1.5476006368104818
+  },
+  "max_signed_braking_demand_without_regen": {
+    "mass_kg": 4250.0,
+    "speed_kmh": 90.0,
+    "grade_percent": -6.0,
+    "headwind_m_s": -10.0,
+    "crr_assumed": 0.008,
+    "cd_assumed": 0.423211259916,
+    "air_density_kg_m3": 1.05,
+    "traction_efficiency_assumed": 0.9,
+    "traction_auxiliary_kw_assumed": 0.7,
+    "rolling_force_n": 332.82754862475724,
+    "grade_force_n": -2496.206614685679,
+    "aerodynamic_force_n": 250.70634521365128,
+    "relative_air_speed_m_s": 15.0,
+    "total_road_load_n": -1912.6727208472707,
+    "wheel_power_signed_kw": -47.81681802118177,
+    "positive_wheel_demand_kw": 0.0,
+    "mechanical_braking_demand_kw_no_regen_credit": 47.81681802118177,
+    "estimated_battery_demand_kw_no_regen_credit": 0.7,
+    "estimated_battery_kwh_per_km_no_regen_credit": 0.0077777777777777776
+  },
+  "flat_reference_mass_kg": 4042.78262976,
+  "flat_reference_kwh_per_km_by_speed": [
+    {
+      "speed_kmh": 10,
+      "estimated_battery_kwh_per_km_no_regen_credit": 0.21992643605404583
+    },
+    {
+      "speed_kmh": 20,
+      "estimated_battery_kwh_per_km_no_regen_credit": 0.19419291892578433
+    },
+    {
+      "speed_kmh": 40,
+      "estimated_battery_kwh_per_km_no_regen_credit": 0.21375885041273826
+    },
+    {
+      "speed_kmh": 60,
+      "estimated_battery_kwh_per_km_no_regen_credit": 0.2697020695576616
+    },
+    {
+      "speed_kmh": 80,
+      "estimated_battery_kwh_per_km_no_regen_credit": 0.35327257636055415
+    },
+    {
+      "speed_kmh": 90,
+      "estimated_battery_kwh_per_km_no_regen_credit": 0.40481042374485016
+    }
+  ],
+  "road_grade_or_wind_is_approved_mission_input": false,
+  "oem_motor_map_used": false,
+  "physical_validation": false,
+  "limits": [
+    "Grade, wind, Crr, Cd, density, and efficiency are explicit sensitivities, not measured conditions.",
+    "Constant-speed model omits transient acceleration, tire limits, shifting, and thermal derating.",
+    "Negative wheel power is reported as braking demand; no regenerative energy is credited.",
+    "The combined traction efficiency and auxiliary draw do not substitute for motor/inverter maps.",
+    "OEM continuous power, reduction ratio, and axle limits are unavailable; no performance approval is implied."
+  ],
+  "configuration_file_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048"
+}

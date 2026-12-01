@@ -181,3 +181,22 @@ massa nominal: 4042.782630 kg. A configuração e a geometria do estrado são at
 explicitamente, com reexecução de massa/CG, dinâmica, freios e energia (I17–I29/I33).
 O cenário 1540 permanece histórico. As chapas gerais de 33,1 kg do I15 continuam
 como envelope adicional porque a substituição das reservas não é conhecida.
+
+
+## REV-2026-11-30 — revisão integral do memorial autorizada pelo usuário
+
+Aplicar as correções e comparações do plano consolidado, com PDF limpo, destaques
+amarelos e quadro antes/depois. Preservar YAML, massa nominal e resultados históricos;
+saídas corrigidas próprias em `relatorio/dados_revisao/`. Corrigir momentos da montagem
+final e critério frio do radiador; comparação solar usa orientação comum45°N. Acrescentar
+I27 solar e I29 geográfica com dadosERA5/cache, sem duplicar a nova campanhaCFD.
+Usar referências comerciais para fundamentar conceitos, sem atribuir dados alheios
+aoOEM ou exigir ensaio físico nesta entrega acadêmica. Não selecionar silenciosamente
+lavanderia ou interfaceHV incompatíveis. Ver `REVISAO_INTEGRAL_2026-11-30.md`.
+
+##30/11/2026 — referência única e códigos por pedido explícito do usuário
+Novo cenário maxeon1560_cfd_modificado_20261130:Cd0.47023473324,Aref5.014946338723832,
+CdA2.35820195380m²; média iterativa500 ainda não convergida. ±10%Cd é hipótese de
+sensibilidade, não incerteza. Histórico1560 preservado; massa/FV/conversão inalterados.
+Reexecutar dependentes e usar os mesmos resultados no texto/figuras/conclusão.
+Código passa ao anexo do PDF; deck mantido em posição. Sem inventar aprovação física.

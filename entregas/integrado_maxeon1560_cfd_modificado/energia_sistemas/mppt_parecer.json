@@ -1,0 +1,17 @@
+{
+  "configuration": {
+    "scenario": "maxeon1560_cfd_modificado_20261130",
+    "source_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
+    "output_directory": "entregas/integrado_maxeon1560_cfd_modificado",
+    "physical_validation": false,
+    "note": "Referência única do relatório adotada pelo usuário em30/11. Mesma conversão/massa/FV; Cd0.47023473324 eAref5.014946338723832m² da campanha modificada com painéis. Média iterativa preliminar não convergida. FaixaCd±10% é sensibilidade assumida, não intervalo estatístico ou GCI. InterfaceCC0.38kW continua hipótese separada.",
+    "resolved_sha256": "cd17ce731961be7b257cd3ee333dbd5fd8b32935eebd3a8f3dab2a2ad35bc0bf"
+  },
+  "controller_roof_reference": "250/60 conservador35A",
+  "portable_reference": "150/60 em2S2P",
+  "tracker_mode": "independente_somente_comparador_DEC054",
+  "shared_comparison_evidence": "entregas/integrado_maxeon1560/energia_sistemas/mppt_compartilhado_mismatch.csv",
+  "approved_topology": false,
+  "hv_connection_allowed": false,
+  "reference_48v_output_feeds_hv": false
+}

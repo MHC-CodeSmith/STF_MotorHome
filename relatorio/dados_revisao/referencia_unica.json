@@ -1,0 +1,142 @@
+{
+  "scenario": "maxeon1560_cfd_modificado_20261130",
+  "configuration_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
+  "p_reference": {
+    "assembled_typical_mass_kg": 4042.78262976,
+    "cd_range": [
+      0.423211259916,
+      0.47023473324,
+      0.517258206564
+    ],
+    "area_m2": 5.014946338723832,
+    "rho_range": [
+      1.05,
+      1.1,
+      1.15
+    ],
+    "crr_range": [
+      0.008,
+      0.012,
+      0.016
+    ],
+    "eta_traction_range": [
+      0.85,
+      0.9,
+      0.95
+    ]
+  },
+  "road_40": {
+    "aerodinamica_n": 160.1248240236412,
+    "rolamento_n": 475.75385131363083,
+    "rodas_kw": 7.065318614858578,
+    "bateria_kw": 8.55035401650953,
+    "kwh_km": 0.21375885041273826,
+    "km_kwh": 4.678168871460249
+  },
+  "road_80": {
+    "aerodinamica_n": 640.4992960945648,
+    "rolamento_n": 475.75385131363083,
+    "rodas_kw": 24.805625497959902,
+    "bateria_kw": 28.261806108844333,
+    "kwh_km": 0.35327257636055415,
+    "km_kwh": 2.830675424348218
+  },
+  "leader": {
+    "time_step_min": 1,
+    "start_hour": 18.0,
+    "speed_kmh": 22.4,
+    "reserve_traction": 0.1,
+    "reserve_service": 0.2,
+    "portable_tilt_deg": 45,
+    "portable_azimuth_deg": 0,
+    "kwh_per_km": 0.193586109915878,
+    "status": "chegada_condicional",
+    "mode": "direta_hipotese",
+    "allocation": "flexivel",
+    "distance_km": 7000.0,
+    "elapsed_days": 209.7777777777778,
+    "elapsed_resolution_h": 0.016666666666666666,
+    "initial_energy_kwh": 112.4,
+    "soc_initial_traction": 1.0,
+    "soc_initial_service": 1.0,
+    "soc_final_traction": 0.13260019144280627,
+    "soc_final_service": 0.9690533418775125,
+    "buffer_final_kwh": 0.0,
+    "energy_residual_kwh": -1.8343797592024202e-09,
+    "external_electric_energy_kwh": 0.0,
+    "totals": {
+      "pv_kwh": 3042.171803775226,
+      "traction_solar_kwh": 1270.0975881729755,
+      "service_solar_kwh": 1516.0012958133382,
+      "loss_kwh": 221.80272473726947,
+      "curtailed_kwh": 34.27019505166477,
+      "traction_used_kwh": 1355.1027694112256,
+      "service_used_kwh": 1516.4469276924697,
+      "driving_h": 312.5000000001468
+    },
+    "physical_mission_demonstrated": false
+  },
+  "first_reserve": {
+    "day": 4,
+    "hour_end": 1.15,
+    "distance_km": 518.3948577176919,
+    "soc_traction": 0.1,
+    "soc_service": 0.8334431432198406,
+    "buffer_kwh": 0.0,
+    "driving_h_interval": 0.009294243349254617,
+    "pv_kwh_interval": 0.0,
+    "traction_solar_kwh_interval": 0.0,
+    "service_consumed_kwh_interval": 0.005020017636684303,
+    "elapsed_days": 3.0479166666666666
+  },
+  "solar_before_first_reserve_kwh": 12.154043905961423,
+  "motor_map_same_policy": {
+    "time_step_min": 1,
+    "start_hour": 18.0,
+    "speed_kmh": 22.4,
+    "reserve_traction": 0.1,
+    "reserve_service": 0.2,
+    "portable_tilt_deg": 45,
+    "portable_azimuth_deg": 0,
+    "kwh_per_km": 0.25045083085483283,
+    "status": "chegada_condicional",
+    "mode": "direta_hipotese",
+    "allocation": "flexivel",
+    "distance_km": 7000.0,
+    "elapsed_days": 274.7944444444444,
+    "elapsed_resolution_h": 0.016666666666666666,
+    "initial_energy_kwh": 112.4,
+    "soc_initial_traction": 1.0,
+    "soc_initial_service": 1.0,
+    "soc_final_traction": 0.10151223604401485,
+    "soc_final_service": 0.9606866458163708,
+    "buffer_final_kwh": 0.0,
+    "energy_residual_kwh": -8.688139985224552e-09,
+    "external_electric_energy_kwh": 0.0,
+    "totals": {
+      "pv_kwh": 3983.796409705807,
+      "traction_solar_kwh": 1665.1040151167479,
+      "service_solar_kwh": 1985.8749466083498,
+      "loss_kwh": 290.4225198780804,
+      "curtailed_kwh": 42.394928103707876,
+      "traction_used_kwh": 1753.155815984849,
+      "service_used_kwh": 1986.4410589157883,
+      "driving_h": 312.5000000001435
+    },
+    "physical_mission_demonstrated": false
+  },
+  "standby_sensitivity": [
+    {
+      "extra_w": 25,
+      "elapsed_days": 231.76041666666666,
+      "status": "chegada_condicional"
+    },
+    {
+      "extra_w": 50,
+      "elapsed_days": 257.79513888888886,
+      "status": "chegada_condicional"
+    }
+  ],
+  "max_brake_mechanical_residual_j": 1.1641532182693481e-09,
+  "max_brake_thermal_residual_j": 2.3865140974521637e-09
+}

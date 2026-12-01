@@ -1,4 +1,38 @@
+> **Autorização adicional30/11:** usuário pediu aceitar/mesclar o PR11 e os links
+> da main. Correção Ruff e anexo atualizados; consultar o estado final no PR11.
+> Registros de "sem merge" abaixo são anteriores a esse pedido.
+
+> **Publicação autorizada e concluída30/11:** branch `revisao/relatorio-final-20261130`,
+> commit da revisão4fc482e, [PR11](https://github.com/MHC-CodeSmith/STF_MotorHome/pull/11).
+> PDF126p, fontes, resultados, destaques e antes/depois publicados; sem merge em main.
+> Registros anteriores de proibição de push/ausência de publicação são históricos.
+
+> **30/11 — ajuste visual concluído:**126p, capa/template e fonte12pt, nomes completos,
+> redação própria e novas figuras; ver `docs/AJUSTE_EDITORIAL_VISUAL_2026-11-30.md`.
+> Entrega na mesma pasta; códigos no PDF67 em diante. Sem novas simulações/push.
+
+**30/11 — revisão integral aplicada:** [passagem rápida, arquivos e pendências](REVISAO_INTEGRAL_2026-11-30.md). Pedido atual é o relatório completo com alterações em amarelo e quadro antes/depois; estados anteriores abaixo são históricos.
+
+**29/11 — etapa2 concluída:** [pneus, rodas e freios](ETAPA_02_PNEUS_FREIOS_2026-11-29.md), com [antes/depois](ETAPA_02_ANTES_E_DEPOIS_2026-11-29.md). Usuário quer esse formato emcadaetapa. Próximo:motor/transmissão.
+
+**29/11 — implementação textual iniciada:** [etapa1: introdução e metodologia](ETAPA_01_REDACAO_2026-11-29.md). Usuário quer reescrita por etapas; preview compilado, correções técnicas ainda abertas.
+
+Plano vigente de revisão: [consolidação de28/11](PLANO_CONSOLIDADO_REVISAO_2026-11-28.md), incluindo observações da equipe.
+
+Atualização da revisão: [critérios e conclusões](REVISAO_CRITERIOS_E_CONCLUSOES_2026-11-26.md), incluindo recusa de cargas no inversor.
+
+> **Retomada desta sessão (26/11):** [handoff curto da revisão independente](HANDOFF_REVISAO_INDEPENDENTE_2026-11-26.md). Quatro pareceres entregues; correções técnicas ainda não aplicadas.
+
+> Terceira revisão: [novos achados de integração e seleção](REVISAO_ADICIONAL_INTEGRACAO_2026-11-26.md), incluindo restrição LG a aplicações móveis e sensibilidade a cargas contínuas.
+
+> Complemento de avaliação das hipóteses e explicações: [parecer por seção](REVISAO_HIPOTESES_E_EXPLICACOES_2026-11-26.md), com exemplos de redação e perguntas de defesa.
+
 # Retomada rápida — STF, 25/11/2026
+
+> **Revisão independente posterior (26/11):** ler
+> [HANDOFF_REVISAO_INDEPENDENTE_2026-11-26.md](HANDOFF_REVISAO_INDEPENDENTE_2026-11-26.md).
+> Parecer entregue, sem correções técnicas aplicadas; novos achados de coerência do mapa
+> de eficiência, critério térmico I35 e posições CAD/CG qualificam os resultados abaixo.
 
 **Estado:** relatório publicado em `adb794dc3d5da2ff7085114c6d218365fe57a710`, nas refs
 `main` e `hub/tarefas-motorhome-com-codex`. CI verde: 45613552886 / 45613552731.

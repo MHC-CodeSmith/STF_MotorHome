@@ -9,5 +9,5 @@ Execução integrada: `entregas/desenvolvimento_2026-11-09/fixacoes_redimensiona
 
 Limite: Chassi/ancoragensOEM/furação/contato/fadiga não demonstrados;seleções locais não homologam carroceria.
 
-Índice local: `execucao_integrada.json`;SHA256da evidência: `7de83c9196601bd6182bdcddd32d5b3aaa792b379c424b870b698c0a17ea02c7`. Não aprovado fisicamente.
+Índice local: `execucao_integrada.json`;SHA256da evidência: `ebe45cdf8cd25a2fa194fd88ba3be868cfbe27ace67e9ee3c69b047094c6bea7`. Não aprovado fisicamente.
 <!-- execucao-integrada:fim -->

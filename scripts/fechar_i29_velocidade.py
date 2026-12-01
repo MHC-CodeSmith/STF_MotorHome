@@ -36,7 +36,7 @@ _CTX: dict = {}
 
 
 def preparar(step_min: int) -> dict:
-    os.environ["MOTORHOME_SCENARIO"] = "maxeon1560_independente"
+    os.environ.setdefault("MOTORHOME_SCENARIO", "maxeon1560_independente")
     config = carregar_configuracao(ROOT)
     params = {key: value["value"] for key, value in config["parameters"].items()}
     grid = config["development"]["mission_grid"]
@@ -117,15 +117,17 @@ def lider(rows: list[dict], reserve: tuple[float, float]) -> dict | None:
 
 def main() -> None:
     # The parent process resolves the output directory, so the scenario is fixed here too.
-    os.environ["MOTORHOME_SCENARIO"] = "maxeon1560_independente"
+    os.environ.setdefault("MOTORHOME_SCENARIO", "maxeon1560_independente")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--teste", action="store_true", help="time one candidate per step and exit")
     parser.add_argument("--figura", action="store_true",
                         help="replay the 1-minute leader with its trace; write figure and report macros")
+    parser.add_argument("--sem-relatorio", action="store_true",
+                        help="regenerate replay data without replacing the active report macros")
     args = parser.parse_args()
     if args.figura:
-        figura()
+        figura(publicar_relatorio=not args.sem_relatorio)
         return
     if args.teste:
         import time
@@ -155,7 +157,7 @@ def main() -> None:
     for name, rows in (("etapa_a_5min.json", stage_a), ("etapa_b_1min.json", stage_b)):
         (out / name).write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     summary = {
-        "scenario": "maxeon1560_independente",
+        "scenario": os.environ["MOTORHOME_SCENARIO"],
         "script": "scripts/fechar_i29_velocidade.py",
         "method": "etapa A: 5 min, 12–40 km/h (1 km/h), início 0–23,5 h (0,5 h); etapa B: 1 min, ±1 km/h (0,1) e ±0,75 h (0,25) em torno do líder de A",
         "candidates_stage_a": len(stage_a), "candidates_stage_b": len(stage_b),
@@ -187,7 +189,7 @@ def primeira_reserva(resultado: dict, reserva: float) -> dict | None:
     return {**row, "elapsed_days": row["day"] - 1 + row["hour_end"] / 24}
 
 
-def figura() -> None:
+def figura(*, publicar_relatorio: bool = True) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -262,7 +264,7 @@ def figura() -> None:
         "Nos casos comparados, rodar mais rápido aumenta o consumo e os dias de espera. Partir no fim da tarde deixa todo o período de "
         "sol com o veículo parado e os portáteis abertos. A Tabela~\\ref{tab:i29comparacao} compara a "
         "melhor velocidade com 40 e \\SI{80}{km/h} sob a mesma partida, as mesmas reservas e a mesma "
-        "geração. A distância até a primeira vez que a tração atinge a reserva mede a autonomia com a "
+        "geração. A distância até a primeira vez que a tração atinge a reserva inclui a carga inicial e a geração solar já recebida; não mede a autonomia exclusiva da "
         "bateria inicialmente cheia; o ritmo depois disso é o que a geração diária sustenta.\n"
         "\\IbComparacao\n\n"
         "Em pista plana, o mínimo de consumo específico pode ser calculado diretamente (item 27), mas o "
@@ -283,8 +285,8 @@ def figura() -> None:
         "Essa política pode reduzir montagens, mas também altera o SOC, o espaço disponível nos bancos "
         "e o corte por capacidade; não se atribui a ela uma duração sem simulação específica. Devem ser "
         "mantidos o teto de 1560 Wp, o mínimo de 0,38 kW, as reservas e a ausência de energia da rede. A hipótese de dias claros repetidos, a "
-        "recarga só pela interface CC e a operação diária dos portáteis continuam valendo; esse cenário não "
-        "foi simulado.\n"
+        "recarga só pela interface CC e a operação diária dos portáteis continuam valendo; esse cenário "
+        "é apresentado separadamente na tabela de acumulação do relatório.\n"
         "\\begin{figure}[H]\\centering\\includegraphics[width=\\linewidth]{i29_missao.png}\n"
         "\\caption{Item 29 — distância acumulada e SOC da tração ao longo da viagem, e um dia típico.}\\end{figure}}\n"
     )
@@ -315,7 +317,8 @@ def figura() -> None:
         "$v$ & Viagem & Ao volante & Consumo & Até a reserva & \\multicolumn{2}{c}{Depois da reserva} \\\\\n"
         "{}[km/h] & [dias] & [h] & [kWh/km] & [km] & [km/dia] & [h/dia] \\\\\n\\midrule\n"
         + linhas + " \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}}\n")
-    (ROOT / "relatorio/valores_i29.tex").write_text(tex, encoding="utf-8")
+    if publicar_relatorio:
+        (ROOT / "relatorio/valores_i29.tex").write_text(tex, encoding="utf-8")
     print(json.dumps({"elapsed_days": r["elapsed_days"], "km_dia": km_dia, "totals": r["totals"]}, indent=1))
 
 

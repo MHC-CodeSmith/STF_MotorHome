@@ -1,0 +1,61 @@
+{
+  "base_commit": "dcc3531d57c3d726a73f2b6dfff1d58352db9eb0",
+  "configuration_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
+  "tests_passed": 307,
+  "test_warnings": 8,
+  "ruff_version": "0.17.5",
+  "integrated_checks": 360,
+  "development_checks": 426,
+  "read_only_audits": {
+    "unchanged": true,
+    "files_checked": 1458,
+    "changed": [],
+    "added": [],
+    "commands": [
+      {
+        "script": "verificar_cenario_integrado",
+        "returncode": 0,
+        "stdout": "{\"status\": \"PASSOU\", \"errors\": [], \"scenario\": \"maxeon1560_independente\", \"physical_mission_demonstrated\": false, \"human_approved\": 0, \"scope\": \"Verificação numérica do cenário condicional;sem homologação ou completude físicaOEM.\"}\n"
+      },
+      {
+        "script": "verificar_desenvolvimento",
+        "returncode": 0,
+        "stdout": "{\"status\": \"PASSOU\", \"errors\": [], \"input_hashes\": 215, \"output_hashes\": 1535, \"stage_complete\": false, \"final_human_approved\": 0, \"physical_mission_demonstrated\": false}\n"
+      }
+    ]
+  },
+  "preserved_report_data": {
+    "macros": {
+      "files": 9,
+      "unchanged": true,
+      "changed": []
+    },
+    "active_outputs": {
+      "files": 454,
+      "unchanged": true,
+      "changed": []
+    }
+  },
+  "pdf_comparison": {
+    "old_pages": 126,
+    "new_pages": 126,
+    "changed_text_pages": [
+      69,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95
+    ],
+    "body_1_to_66_unchanged": true
+  },
+  "new_cfd_run": false,
+  "physical_validation": false
+}

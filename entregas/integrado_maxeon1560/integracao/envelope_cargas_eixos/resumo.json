@@ -171,35 +171,35 @@
       "main_effect_variance_shares": {
         "front_kg": {
           "layout": 0.0,
-          "estimated_mass_factor": 0.01928091314474706,
-          "oem_rear_fraction_assumed": 0.9798760610547641,
-          "oem_cg_height_assumed_m": 4.3322042416901416e-29,
-          "water_clean_grey_black_l": 0.000843025800487399,
-          "interactions_and_residual": 1.3322676295501878e-15
+          "estimated_mass_factor": 0.0192809131447472,
+          "oem_rear_fraction_assumed": 0.979876061054766,
+          "oem_cg_height_assumed_m": 1.732881696676056e-30,
+          "water_clean_grey_black_l": 0.0008430258004872115,
+          "interactions_and_residual": 0.0
         },
         "rear_kg": {
           "layout": 0.0,
-          "estimated_mass_factor": 0.16741822734610845,
+          "estimated_mass_factor": 0.1674182273461077,
           "oem_rear_fraction_assumed": 0.8318660856393618,
-          "oem_cg_height_assumed_m": 5.296069631926634e-29,
-          "water_clean_grey_black_l": 0.0007156870145286617,
-          "interactions_and_residual": 1.1102230246251565e-15
+          "oem_cg_height_assumed_m": 0.0,
+          "water_clean_grey_black_l": 0.0007156870145285871,
+          "interactions_and_residual": 1.887379141862766e-15
         },
         "cg_x_m": {
           "layout": 0.0,
-          "estimated_mass_factor": 0.02204371642707029,
-          "oem_rear_fraction_assumed": 0.9765093557652882,
-          "oem_cg_height_assumed_m": 2.6419758444211915e-29,
-          "water_clean_grey_black_l": 0.0008401292919035702,
-          "interactions_and_residual": 0.0006067985157379718
+          "estimated_mass_factor": 0.02204371642707028,
+          "oem_rear_fraction_assumed": 0.9765093557652856,
+          "oem_cg_height_assumed_m": 6.604939611052977e-30,
+          "water_clean_grey_black_l": 0.000840129291903629,
+          "interactions_and_residual": 0.0006067985157404143
         },
         "cg_z_m": {
           "layout": 0.0,
-          "estimated_mass_factor": 0.021170111365944738,
-          "oem_rear_fraction_assumed": 9.691762207770454e-30,
-          "oem_cg_height_assumed_m": 0.9769432995756694,
-          "water_clean_grey_black_l": 0.0012792484915714133,
-          "interactions_and_residual": 0.0006073405668144405
+          "estimated_mass_factor": 0.021170111365944915,
+          "oem_rear_fraction_assumed": 2.4229405519426117e-30,
+          "oem_cg_height_assumed_m": 0.9769432995756687,
+          "water_clean_grey_black_l": 0.001279248491571323,
+          "interactions_and_residual": 0.0006073405668149956
         }
       },
       "pbt_all_grid_cases_below_4250kg": true,
@@ -281,7 +281,7 @@
             "oem_cg_height_assumed_m": "0.65",
             "water_clean_grey_black_l": "[100, 0, 0]"
           },
-          "max": 2242.902407907506,
+          "max": 2242.902407907505,
           "max_case": {
             "estimated_mass_factor": "1.2",
             "oem_rear_fraction_assumed": "0.35",
@@ -290,7 +290,7 @@
           }
         },
         "rear_kg": {
-          "min": 1693.0967637748265,
+          "min": 1693.0967637748263,
           "min_case": {
             "estimated_mass_factor": "0.8",
             "oem_rear_fraction_assumed": "0.35",
@@ -341,35 +341,35 @@
       "main_effect_variance_shares": {
         "front_kg": {
           "layout": 0.0,
-          "estimated_mass_factor": 0.018110171565514904,
-          "oem_rear_fraction_assumed": 0.9811636353097761,
-          "oem_cg_height_assumed_m": 2.776253973576646e-29,
-          "water_clean_grey_black_l": 0.0007261931247093557,
-          "interactions_and_residual": 0.0
+          "estimated_mass_factor": 0.018110171565513467,
+          "oem_rear_fraction_assumed": 0.9811636353097767,
+          "oem_cg_height_assumed_m": 0.0,
+          "water_clean_grey_black_l": 0.0007261931247094955,
+          "interactions_and_residual": 3.3306690738754696e-16
         },
         "rear_kg": {
           "layout": 0.0,
-          "estimated_mass_factor": 0.14072612344744337,
-          "oem_rear_fraction_assumed": 0.8586383686133501,
-          "oem_cg_height_assumed_m": 0.0,
-          "water_clean_grey_black_l": 0.0006355079392052093,
-          "interactions_and_residual": 1.3322676295501878e-15
+          "estimated_mass_factor": 0.14072612344744376,
+          "oem_rear_fraction_assumed": 0.8586383686133513,
+          "oem_cg_height_assumed_m": 1.5184764402063539e-30,
+          "water_clean_grey_black_l": 0.0006355079392052177,
+          "interactions_and_residual": 0.0
         },
         "cg_x_m": {
           "layout": 0.0,
           "estimated_mass_factor": 0.018051596500964773,
-          "oem_rear_fraction_assumed": 0.9806958772314911,
-          "oem_cg_height_assumed_m": 6.469799697229736e-30,
-          "water_clean_grey_black_l": 0.0007258469207855446,
-          "interactions_and_residual": 0.0005266793467585407
+          "oem_rear_fraction_assumed": 0.9806958772314867,
+          "oem_cg_height_assumed_m": 0.0,
+          "water_clean_grey_black_l": 0.0007258469207856498,
+          "interactions_and_residual": 0.0005266793467628705
         },
         "cg_z_m": {
           "layout": 0.0,
-          "estimated_mass_factor": 0.02571299641579306,
-          "oem_rear_fraction_assumed": 2.3528851083751264e-30,
-          "oem_cg_height_assumed_m": 0.9726649760634432,
-          "water_clean_grey_black_l": 0.0010994574541687418,
-          "interactions_and_residual": 0.0005225700665950628
+          "estimated_mass_factor": 0.02571299641579347,
+          "oem_rear_fraction_assumed": 2.3528851083751274e-30,
+          "oem_cg_height_assumed_m": 0.9726649760634436,
+          "water_clean_grey_black_l": 0.0010994574541687533,
+          "interactions_and_residual": 0.0005225700665941746
         }
       },
       "pbt_all_grid_cases_below_4250kg": true,

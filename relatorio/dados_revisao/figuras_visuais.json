@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-30",
+  "new_simulations": false,
+  "brakes": {
+    "mechanical_residual_j": 1.6298145055770874e-09,
+    "regeneration_is_hypothetical": true,
+    "peak_surface_c": [
+      300.73809016357075,
+      259.8998878316555,
+      220.32297941315068
+    ]
+  },
+  "battery": {
+    "20": {
+      "final_battery_c": 25.870512419728357,
+      "max_generated_kw": 0.1828051401551914,
+      "duration_h": 2.9628734922592446
+    },
+    "80": {
+      "final_battery_c": 31.966317640767556,
+      "max_generated_kw": 2.7759354080769447,
+      "duration_h": 0.7558038888581157
+    }
+  },
+  "mission": {
+    "global_residual_kwh": -1.8344508134759963e-09,
+    "driving_equivalent_days": 13.020833333339452,
+    "parked_equivalent_days": 196.75694444443835,
+    "initial_kwh": 112.4,
+    "destinations_kwh": [
+      1355.1027694112256,
+      1516.4469276924697,
+      221.80272473726947,
+      34.27019505166477,
+      26.949186884431192
+    ]
+  },
+  "input_hashes": {
+    "entregas/integrado_maxeon1560_cfd_modificado/freios_integrados/convergencia.csv": "f602757c7a25f008e88edefe37a2bbf8d8dd3fd7dd006fa068cc27b4d2de6b37",
+    "config/bateria_termica_proposta.yaml": "96ee85de644490efa6d2b04ccd6875650cb00ba2e8706a9733ef2cb4708d86ae",
+    "equipe/P7_arrefecimento/I34_temperatura_da_bateria_em_carga/resultados/resumo_bateria_carga.json": "f7a08cc0e6d2b1870736b931e6645804c299e9e85ae96e2d75f033c886a2b665",
+    "equipe/P7_arrefecimento/I34_temperatura_da_bateria_em_carga/resultados/historico_20kw.csv": "9d34f2b5373cb12d0445a4c3e42285d7ce37964bcddb708fc5b8cc9d288efddb",
+    "equipe/P7_arrefecimento/I34_temperatura_da_bateria_em_carga/resultados/historico_80kw.csv": "a37ac0c8d9015dcbde1d58540670788fc1222bc2efc5a29378e6148dd2dff703",
+    "relatorio/dados_revisao/memorial_missao.json": "5d15f69ca516ca7e2a4edc2acbf0619158bf68b9d9661006a91d8c4b5b65ea05",
+    "entregas/parcial_2026-10-24/aurora_L3H2_proposta_m.glb": "1ba262344eb2700340a7e9f6474b9386392b10e7c1c7afb89e4d19950f2f6e2d",
+    "entregas/parcial_2026-10-24/interior_equipado.glb": "03cd02f9c6ade89cd28710050487a9b10cb473a15dc9d22d7afd37f1f9492136",
+    "entregas/parcial_2026-10-24/tracao_e_servicos.glb": "e63dd7df4b47f78b8c6860e95384dd2621b1c9cdbfc85e16a382ad5bd4478111",
+    "entregas/parcial_2026-10-24/solar_portatil_transporte.glb": "62dd8b98a9d9ee8f9e97d79fdb38a54cf4eff49b9629674d4fbd8d24a138af64",
+    "entregas/integrado_maxeon1560/integracao/A_fixa.glb": "b1219747ab228357083ed946599cbbd381725feafebae26438e40a3b4cff9ed8"
+  }
+}

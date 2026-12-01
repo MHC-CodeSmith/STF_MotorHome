@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-30",
+  "source_lane": "Acelera\u00e7\u00e3o CFD no Hip\u00f3lito",
+  "source_session": "cd3935d2b3d0495f8cfb801cdf9b6491",
+  "method": "iterative averages; not physical-time averages",
+  "physical_validation": false,
+  "mesh_independence": false,
+  "energy_configuration_changed": true,
+  "cases": [
+    {
+      "case": "02_modificado_a_sem_paineis",
+      "label": "Sem pain\u00e9is",
+      "mean_cd_last500": 0.4056232132,
+      "range_over_mean_last50": 0.006434515107311866,
+      "area_ref_m2": 5.014946338723832,
+      "speed_ms": 22.222222,
+      "rho_kgm3": 1.1,
+      "cda_m2": 2.0341786479387363,
+      "force_n": 552.492955056958,
+      "power_kw": 12.277621100711741,
+      "residuals": {
+        "p": 0.0034068996,
+        "Ux": 0.00031503355,
+        "Uy": 0.0049475312,
+        "Uz": 0.0016808293,
+        "k": 0.00049923848,
+        "omega": 0.00010200415
+      },
+      "accepted": false
+    },
+    {
+      "case": "02_modificado_b_com_paineis",
+      "label": "Com pain\u00e9is",
+      "mean_cd_last500": 0.47023473324,
+      "range_over_mean_last50": 0.013310254097087505,
+      "area_ref_m2": 5.014946338723832,
+      "speed_ms": 22.222222,
+      "rho_kgm3": 1.1,
+      "cda_m2": 2.3582019538027157,
+      "force_n": 640.499283284579,
+      "power_kw": 14.2333172639908,
+      "residuals": {
+        "p": 0.003523827,
+        "Ux": 0.00042151908,
+        "Uy": 0.0055319691,
+        "Uz": 0.0021242503,
+        "k": 0.0010658053,
+        "omega": 5.3265657e-05
+      },
+      "accepted": false
+    }
+  ],
+  "panel_relative_increase": 0.15928950301013,
+  "hashes": {
+    "02_modificado_a_sem_paineis/coefficient_high_order.dat": "1f8f7b427de6c5a3a62af5ce5891fb14c9d730aea219a48d7ea0aed0bd438489",
+    "02_modificado_a_sem_paineis/high_order/controlDict": "45f8015b536e28f30281f0101dccb4e2e395ebf89b5b7ec51300950adbcba0d1",
+    "02_modificado_a_sem_paineis/high_order/fvSchemes": "e77b511554a01e7c517496a8311b13ca9cadb312db398ae25f0022f02db06e4e",
+    "02_modificado_a_sem_paineis/high_order/fvSolution": "13f611af400dfc722f155eb6cd163342abab37b22817664d819122757333147e",
+    "02_modificado_a_sem_paineis/ultima_iteracao_log.txt": "6ae5f7031f65989cb1ce30199a1d11d59171f5a51d4435ac95ab9fe680e89ad0",
+    "02_modificado_a_sem_paineis/upwind_stabilisation/controlDict": "933aa37fd634d38981b8e3fb1beaf76c2dae99d7b4bc22023f69a273f4938e49",
+    "02_modificado_a_sem_paineis/upwind_stabilisation/fvSchemes": "5dfaad3da2e252e6db87ba9d9188f93b0510653a40d1a3701b1ad2677248f491",
+    "02_modificado_a_sem_paineis/upwind_stabilisation/fvSolution": "13f611af400dfc722f155eb6cd163342abab37b22817664d819122757333147e",
+    "02_modificado_a_sem_paineis_steady_history.csv": "980f9ab252693248a053024d707d0fb0c607e7f76ccab385e668cc0d03fab8ab",
+    "02_modificado_b_com_paineis/coefficient_high_order.dat": "05a966856f19350f0a8d944af319044bf05e5573145d8762914d40acd9a7996a",
+    "02_modificado_b_com_paineis/high_order/controlDict": "654f3dcde89aefdaebf31fb108685327df72f7d89539ab8b72860484c04b0826",
+    "02_modificado_b_com_paineis/high_order/fvSchemes": "e77b511554a01e7c517496a8311b13ca9cadb312db398ae25f0022f02db06e4e",
+    "02_modificado_b_com_paineis/high_order/fvSolution": "13f611af400dfc722f155eb6cd163342abab37b22817664d819122757333147e",
+    "02_modificado_b_com_paineis/ultima_iteracao_log.txt": "9affc3941564e6872420025c9e3a9cf5715d73019fa5f1063a9473540e6bf1ea",
+    "02_modificado_b_com_paineis/upwind_stabilisation/controlDict": "5a8d003c750f1f81c2e29ee7280cdf9be275f71fac2f206992288ef61890d8c0",
+    "02_modificado_b_com_paineis/upwind_stabilisation/fvSchemes": "5dfaad3da2e252e6db87ba9d9188f93b0510653a40d1a3701b1ad2677248f491",
+    "02_modificado_b_com_paineis/upwind_stabilisation/fvSolution": "13f611af400dfc722f155eb6cd163342abab37b22817664d819122757333147e",
+    "02_modificado_b_com_paineis_steady_history.csv": "d6ee87ef8b4d86842a9f478f549c2f654639904640c0317f4c4c3f383d24ce6e",
+    "FECHAMENTO.md": "e53654051aa4a4870b2a15b49a55c6fbf61d81761ae3c69eaf75c96dff13a9c2",
+    "final_status.json": "2958af51b881348007fa90dd3df6335a0776ed84789704a8d03ac050c9e2c866",
+    "perfil_cabine_metodo.json": "a5ed4853ccf6e60c9113f8b1d7c3ae5a0283e4b351190a504684bbddfb8fb6fe",
+    "proveniencia_logs.json": "4e2355e73b2b37f55a083f18383530b218bb37d4b6f78a1a1e343880265b66c4",
+    "steady_status.json": "9a12332ed3bc36af588551c2247e953b2c9a027e9f40fba69c040de2596b19ce"
+  }
+}

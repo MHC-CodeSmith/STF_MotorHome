@@ -1,0 +1,62 @@
+{
+  "02_modificado_a_sem_paineis": {
+    "8450": {
+      "total": {
+        "Cd": 0.40222181,
+        "pressure": 0.38697464,
+        "viscous": 0.015247164,
+        "internal": 0.0
+      }
+    },
+    "8500": {
+      "total": {
+        "Cd": 0.40276733,
+        "pressure": 0.38765635,
+        "viscous": 0.015110975,
+        "internal": 0.0
+      }
+    }
+  },
+  "02_modificado_b_com_paineis": {
+    "8450": {
+      "corpo": {
+        "Cd": 0.44487738,
+        "pressure": 0.42852026,
+        "viscous": 0.016357115,
+        "internal": 0.0
+      },
+      "total": {
+        "Cd": 0.46900843,
+        "pressure": 0.44533811,
+        "viscous": 0.023670313,
+        "internal": 0.0
+      },
+      "paineis": {
+        "Cd": 0.024131047,
+        "pressure": 0.016817849,
+        "viscous": 0.0073131977,
+        "internal": 0.0
+      }
+    },
+    "8500": {
+      "corpo": {
+        "Cd": 0.44463399,
+        "pressure": 0.42804771,
+        "viscous": 0.016586282,
+        "internal": 0.0
+      },
+      "total": {
+        "Cd": 0.46911129,
+        "pressure": 0.445161,
+        "viscous": 0.023950296,
+        "internal": 0.0
+      },
+      "paineis": {
+        "Cd": 0.024477305,
+        "pressure": 0.017113291,
+        "viscous": 0.0073640135,
+        "internal": 0.0
+      }
+    }
+  }
+}

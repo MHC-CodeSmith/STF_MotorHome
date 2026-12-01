@@ -1,0 +1,32 @@
+[
+  {
+    "path": "entregas/parcial_2026-10-24/aurora_L3H2_proposta_m.glb",
+    "bytes": 719396,
+    "sha256": "1ba262344eb2700340a7e9f6474b9386392b10e7c1c7afb89e4d19950f2f6e2d",
+    "source": "/home/hipolito/stf-aero-review/entregas/parcial_2026-10-24/aurora_L3H2_proposta_m.glb"
+  },
+  {
+    "path": "entregas/parcial_2026-10-24/interior_equipado.glb",
+    "bytes": 140616,
+    "sha256": "03cd02f9c6ade89cd28710050487a9b10cb473a15dc9d22d7afd37f1f9492136",
+    "source": "/home/hipolito/stf-aero-review/entregas/parcial_2026-10-24/interior_equipado.glb"
+  },
+  {
+    "path": "entregas/parcial_2026-10-24/tracao_e_servicos.glb",
+    "bytes": 202596,
+    "sha256": "e63dd7df4b47f78b8c6860e95384dd2621b1c9cdbfc85e16a382ad5bd4478111",
+    "source": "/home/hipolito/stf-aero-review/entregas/parcial_2026-10-24/tracao_e_servicos.glb"
+  },
+  {
+    "path": "entregas/parcial_2026-10-24/solar_portatil_transporte.glb",
+    "bytes": 10928,
+    "sha256": "62dd8b98a9d9ee8f9e97d79fdb38a54cf4eff49b9629674d4fbd8d24a138af64",
+    "source": "/home/hipolito/stf-aero-review/entregas/parcial_2026-10-24/solar_portatil_transporte.glb"
+  },
+  {
+    "path": "entregas/integrado_maxeon1560/integracao/A_fixa.glb",
+    "bytes": 23260,
+    "sha256": "b1219747ab228357083ed946599cbbd381725feafebae26438e40a3b4cff9ed8",
+    "source": "/home/hipolito/stf-aero-review/entregas/integrado_maxeon1560/integracao/A_fixa.glb"
+  }
+]

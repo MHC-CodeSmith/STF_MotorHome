@@ -57,7 +57,10 @@ def main():
               "iteracoes_convergencia_simple": {k: r.get("last_completed_iteration") for k, r in casos.items()},
               "cd_energia": cd_energia, "massa_kg": massa, "por_velocidade_kmh": velocidades,
               "geracao_teto_kwh_dia": teto,
-              "km_dia_para_empatar": {v: teto / velocidades[v]["diferenca_kwh_km"] for v in velocidades},
+              # Economia já está no lado da bateria. Aplicar a conversão à
+              # geração FV para manter a mesma fronteira elétrica.
+              "km_dia_para_empatar": {v: teto*p['eta_dc'] / velocidades[v]["diferenca_kwh_km"] for v in velocidades},
+              "fronteira_empate": "máximo de energia solar entregue à tração; sem restrições de agenda ou serviços",
               "limites": ["Rodas paradas e solo móvel: a rotação das rodas não é resolvida nos dois casos.",
                           "A malha sem deck tem menos células porque o refinamento 5-6 do deck não existe; a malha do casco é a mesma.",
                           "Três malhas não estabelecem independência de malha (item 19); a diferença é entre casos com o mesmo tratamento numérico.",

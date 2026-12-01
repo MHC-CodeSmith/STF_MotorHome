@@ -1,3 +1,52 @@
+# PDFs desta revisão
+
+- [Relatório final](relatorio.pdf):126p, códigos no anexo a partir da página67.
+- [Alterações em amarelo](Aurora_Solar_Revisado_Destaques_Amarelos.pdf).
+- [Quadro antes/depois](Aurora_Solar_Antes_e_Depois.pdf).
+
+As fontes, resultados e recibos de execução estão neste repositório; o ZIP local
+é apenas uma cópia de entrega, sem necessidade de duplicá-lo no Git.
+Publicação autorizada pelo usuário em30/11/2026 na branch
+`revisao/relatorio-final-20261130`; sem merge automático em main.
+
+# Apresentação atual — template adaptado em30/11/2026
+
+Capa institucional com os logotipos recebidos, Computer Modern12pt e identificação
+atualizada. Organização própria preservada. PDF126p; anexo de35arquivos/4136linhas
+começa na página67. Duas fotos novas e três gráficos adicionais com fontes e
+balanços auditáveis; nenhuma entrada de simulação alterada nesta rodada.
+`ilustrar_revisao_visual.py` reproduz os gráficos e a vista do banco. Detalhes:
+`docs/AJUSTE_EDITORIAL_VISUAL_2026-11-30.md`. Instruções antigas abaixo são histórico.
+
+# Versão ativa — referência única em 30/11/2026
+
+Cenário `maxeon1560_cfd_modificado_20261130`; resultados em
+`entregas/integrado_maxeon1560_cfd_modificado`. Cd=0,47023473324,
+Aref=5,014946338723832m²: média500 preliminar aceita para o escopo acadêmico,
+sem afirmar convergência ou validação física. Deck mantido.
+
+`anexo_codigos.tex` é gerado por `gerar_anexo_codigos.py`: códigos no próprio
+PDF, conforme pedido mais recente. As proibições antigas abaixo são históricas.
+Recalcular: `PYTHONPATH=src <python> scripts/recalcular_referencia_unica.py`.
+Recompilar resultados arquivados: `PYTHON=<python> bash relatorio/compilar.sh`.
+Não executar o solver CFD para recompilar. Evidências de integração de forças
+em `dados_revisao/cfd_forcas_reintegradas` (corpo+painéis reproduzem o total).
+Entrada de continuidade: `docs/REVISAO_INTEGRAL_2026-11-30.md`.
+
+# Revisão integral de29–30/11/2026
+
+Estado e entregáveis atuais: [passagem rápida](../docs/REVISAO_INTEGRAL_2026-11-30.md).
+A revisão mantém seção própria de revisão bibliográfica, inclui metodologia e corrige
+hipóteses, fronteiras, comparações e conclusões. Os registros de25/11 abaixo são históricos.
+
+Os acréscimos reproduzem com `python relatorio/revisar_calculos.py` e
+`python relatorio/revisar_viagem.py --cache relatorio/dados_revisao/clima`.
+Depois da viagem, `python relatorio/apresentar_viagem.py` formata tabela e figura.
+A segunda rotina usa os14 cachesERA5 comprimidos e não precisa acessar a rede.
+Não executar a missão histórica como substituta da nova arquitetura.
+Para a marcação: `python relatorio/gerar_entrega_revisada.py --original ORIGINAL.pdf
+--revisado REVISADO.pdf --destino PASTA` (comando em uma linha). RequerPyMuPDF/ReportLab.
+
 # Relatório Aurora Solar — revisão de 25/11/2026
 
 O memorial utiliza frases da introdução/revisão/objetivos do Cuca, com atribuição e adaptação ao motorhome, e segue sua organização: Introdução com Objetivos,
@@ -82,3 +131,25 @@ em `referencias_fornecidas.json`. O enunciado determina os requisitos, e o relat
 de Baratto et al. orienta a estrutura e a redação, sem transferir dados entre projetos.
 A tabela de custos distingue aquisições/componentes da reserva mista de montagem;
 o custo de materiais não é confundido com todo o investimento instalado.
+
+### Complemento CFD recebido em 30/11/2026
+
+`revisar_cfd_preliminar.py` audita offline os históricos, forceCoeffs, dicionários e trechos finais de logs em `dados_revisao/cfd_preliminar_2026-11-30/`, gerando tabela e figura. Não executa CFD nem muda o YAML: médias 0,405623/0,470235 sobre Aref=5,014946m² são preliminares não convergidas. A energia e a viagem continuam usando a configuração histórica. Ver `docs/INTEGRACAO_CFD_PRELIMINAR_2026-11-30.md`.
+
+### Fechamento do enunciado — 30/11/2026
+
+A revisão bibliográfica tem seção própria em `revisao_bibliografica.tex`.
+A viagem foi reescrita como seção principal em `viagem_7000.tex`, com mapa,
+formulação, busca, perfil, balanço e distinção7000/7511,3km. `explicar_missao.py`
+reproduz mapa, gráfico da busca e `valores_missao_explicados.tex` a partir das
+saídas existentes, sem executar nova missão ou CFD. A síntese35itens inclui
+páginas com links ao memorial. As fontes primárias novas constam da bibliografia
+e do catálogo. Ver `docs/FECHAMENTO_ENUNCIADO_2026-11-30.md`.
+
+### Sensibilidade de arrasto na viagem — 30/11/2026
+`/relatorio/sensibilizar_arrasto_viagem.py` repete I29 com CdA preliminar2,358m²
+e metas−10/−20%, mantendo FV e demais parâmetros. Saídas versionadas:
+`tabela_sensibilidade_arrasto.tex`, `valores_arrasto_missao.tex` e
+`dados_revisao/sensibilidade_arrasto_viagem.json`. A compilação usa essas saídas;
+a simulação não é refeita a cada PDF. Melhor local com nova CFD:22,4km/h e209,8dias,
+sem substituir o nominal nem afirmar convergência ou melhoria geométrica comprovada.

@@ -1,0 +1,22 @@
+[
+  {
+    "script": "resumir_envelope_eixos",
+    "exit": 0
+  },
+  {
+    "script": "calcular_envelope_frenagem_eixos",
+    "exit": 0
+  },
+  {
+    "script": "calcular_limite_aderencia_dianteira",
+    "exit": 0
+  },
+  {
+    "script": "modelar_envelope_subida_condicional",
+    "exit": 0
+  },
+  {
+    "script": "sensibilizar_resistencias_rota",
+    "exit": 0
+  }
+]

@@ -1,0 +1,71 @@
+\subsection{Formulação comum e definições}
+O procedimento segue a sequência física: identificar o sistema, fixar a
+fronteira, explicitar as hipóteses e aplicar os balanços. A solução é então
+comparada ao critério de projeto. Nos modelos térmicos, a apostila apresenta
+a lei de Fourier e a lei de Newton (Equações 1 e 2, páginas 9--10 do PDF):
+\begin{equation}
+ q''=-k\frac{dT}{dx},\qquad q''_{conv}=h(T_s-T_\infty).
+\end{equation}
+$q''$ é fluxo de calor [W/m²], $k$ a condutividade [W/(m\,K)], $h$ o
+coeficiente de convecção [W/(m²\,K)], $T_s$ a temperatura superficial e
+$T_\infty$ a do fluido. O sinal negativo indica calor no sentido de
+temperatura decrescente. O balanço local com armazenamento e geração é
+\begin{equation}
+ \rho c_p\frac{\partial T}{\partial t}
+ =\nabla\!\cdot(k\nabla T)+q'''.\label{eq:energia_local}
+\end{equation}
+Nessa equação, $\rho$ [kg/m³] e $c_p$ [J/(kg\,K)] representam a capacidade
+térmica volumétrica; $q'''$ [W/m³] é a geração interna. Nos cabos a geração
+é Joule; no disco de freio o calor entra pela pista de contato. A mesma
+equação exige, portanto, fontes e contornos diferentes para cada componente.
+
+A radiação é $\dot Q_{rad}=\varepsilon\sigma A(T_s^4-T_{viz}^4)$ para a
+aproximação de superfície cinza diante de uma vizinhança extensa
+(Equação 30 da apostila). $\varepsilon$ é a emissividade e
+$\sigma=5{,}6704\times10^{-8}$ W/(m²\,K$^4$); aqui as temperaturas são
+\textbf{absolutas, em kelvin}. Já diferenças de temperatura têm o mesmo
+valor numérico em kelvin e graus Celsius. Absortividade solar e emissividade
+térmica pertencem a faixas espectrais distintas e não são igualadas por conveniência.
+
+Para a envoltória da cabine, a analogia de resistências das Equações 36--42
+da apostila permite escrever
+\begin{equation}
+ R_{cond}=\frac{L}{kA},\quad R_{conv}=\frac1{hA},\quad
+ R_{eq}=\sum R_j,\quad \dot Q=\frac{\Delta T}{R_{eq}}=UA\Delta T.
+\end{equation}
+$R$ tem unidade K/W; $U$ é o coeficiente global [W/(m²\,K)] e $UA$ a
+condutância [W/K]. Camadas em série somam resistências; paredes e janelas
+em paralelo somam condutâncias. Esses conceitos fundamentam os balanços
+de cabine e ar-condicionado; os campos multidimensionais dos sólidos
+conservam a distribuição espacial da Equação~\ref{eq:energia_local}.
+
+No circuito hidráulico, as Equações 83--90 da apostila distinguem perda de
+energia específica $h_l$ [J/kg] de altura de carga $H_l=h_l/g$ [m]:
+\begin{equation}
+ Re=\frac{\rho VD}{\mu},\qquad
+ \Delta p_l=\left(f\frac LD+\sum K_j\right)\frac{\rho V^2}{2}
+             +\Delta p_{componentes},\qquad
+ H_l=\frac{\Delta p_l}{\rho g}.
+\end{equation}
+$V$ é a velocidade média no tubo, $D$ seu diâmetro interno e $f$ o fator
+de Darcy. No código utiliza-se Haaland para incluir a rugosidade; a
+correlação de Petukhov da apostila é apresentada para tubos lisos.
+Para escoamento laminar desenvolvido, ambos usam $f=64/Re$.
+O ponto de operação é a interseção entre curva da bomba e curva do sistema
+(Equações 92--93). Em circuito fechado, o desnível líquido do percurso
+completo é zero, embora o posicionamento do vaso afete a pressão local.
+
+No radiador definem-se $C=\dot m c_p$ [W/K],
+$\varepsilon=\dot Q/[C_{min}(T_{q,e}-T_{f,e})]$ e
+$NUT=UA/C_{min}$, conforme as Equações 59--62 da apostila. A temperatura de
+saída decorre do balanço em cada fluido, não de um rendimento elétrico.
+A geometria e a hipótese de mistura determinam a relação
+$\varepsilon(NUT,C_{min}/C_{max})$ utilizada no item 35.
+
+Nos cálculos de energia, $1$ kWh corresponde a $3{,}6\times10^6$ J;
+potência [kW], capacidade [kWh] e potência solar de referência [Wp] são
+grandezas distintas. O rendimento agregado bateria--rodas de 90\% inclui
+a cadeia de tração; o rendimento hipotético da recarga CC, também de 90\%,
+é aplicado em outra fronteira. Não se multiplicam ambos para representar
+uma descarga comum da bateria. As definições específicas e as exceções
+de cada item acompanham seus resultados \cite{apostila}.

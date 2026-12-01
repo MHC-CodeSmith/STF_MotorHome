@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-E = ROOT/'entregas/integrado_maxeon1560'
+from referencia_atual import E
 R = ROOT/'relatorio'
 
 
@@ -107,19 +107,7 @@ def main():
         rows.append([label,fmt(minimum,2),fmt(generation,2),fmt(domestic,2),fmt(generation-domestic-hv,2),fmt(hv,2),fmt(a['distance_km']),fmt(b['distance_km'])])
     table(R/'tabela_i25.tex','Energia do dia e distância; passo de 5 min e mínimo na saída CC.','tab:i25',
           ['Caso','Mínimo','Geração','Serviços','Perdas/corte','Tração','40 km/h','80 km/h'],rows,'Xrrrrrrr')
-    deck=json.loads((ROOT/'entregas/aero_equipado1540/comparacao_deck/resumo.json').read_text())
-    deck_rows=[]
-    for mode,label in [('com_deck','Com deck'),('sem_deck','Sem deck')]:
-        r40=deck['por_velocidade_kmh']['40'][mode];r80=deck['por_velocidade_kmh']['80'][mode]
-        deck_rows.append([label,fmt(deck['cd_cfd'][mode],4),fmt(deck['cda_m2'][mode],3),fmt(r40['potencia_bateria_kw'],2),fmt(r80['potencia_bateria_kw'],2),fmt(r40['kwh_km'],3),fmt(r80['kwh_km'],3)])
-    table(R/'tabela_deck.tex','Itens19/20/26 — comparação aerodinâmica com a mesma massa; potências no lado da bateria.','tab:deck',
-          ['Caso','$C_d$','$C_dA$ [m²]','$P_{40}$ [kW]','$P_{80}$ [kW]','$e_{40}$ [kWh/km]','$e_{80}$ [kWh/km]'],deck_rows,'Xrrrrrr')
-    for speed,name in [('40','Quarenta'),('80','Oitenta')]:
-        row=deck['por_velocidade_kmh'][speed]
-        values['SemDeckCons'+name]=(row['sem_deck']['kwh_km'],3)
-        values['SemDeckBat'+name]=(row['sem_deck']['potencia_bateria_kw'],2)
-        values['DeckPercentual'+name]=(row['diferenca_percentual'],1)
-        values['DeckKmEmpate'+name]=(deck['km_dia_para_empatar'][speed],0)
+    # A comparação de painéis da nova CFD é gerada por consolidar_referencia.py.
     inventory=[x for x in csvs(E/'integracao/inventario_massas.csv') if x['layout']=='A_fixa']
     # Partição disjunta: cada id é contado uma única vez.
     groups={}
@@ -162,7 +150,7 @@ def main():
         util=max(v.get('utilizacao',0),v.get('utilizacao_flambagem',0),v.get('utilizacao_compressao',0))
         rows.append([escape(key).replace(r'\_', ' '),fmt(util,3),fmt(v['flecha_mm'],2) if 'flecha_mm' in v else '--',fmt(v['limite_flecha_mm'],2) if 'limite_flecha_mm' in v else '--'])
     table(R/'tabela_cama.tex','Verificação da cama por elementos idealizados; utilização 1 é o limite.','tab:cama',['Caso','Utilização','Flecha [mm]','Limite [mm]'],rows,'Xrrr')
-    (R/'valores_integrados.tex').write_text('% Gerado por relatorio/atualizar_tabelas.py; cenário maxeon1560_independente.\n'+''.join('\\newcommand{\\'+name+'}{'+fmt(v,n)+'}\n' for name,(v,n) in values.items()))
+    (R/'valores_integrados.tex').write_text('% Gerado por relatorio/atualizar_tabelas.py; cenário maxeon1560_cfd_modificado_20261130.\n'+''.join('\\newcommand{\\'+name+'}{'+fmt(v,n)+'}\n' for name,(v,n) in values.items()))
     print(json.dumps({'mass_kg':mass,'macros':len(values),'cost_rows':len(rows)}))
 
 

@@ -1,0 +1,142 @@
+[
+  {
+    "node": 0,
+    "distance_km": 0.0,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-1.455576&longitude=-48.489884&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 399023,
+    "sha256": "1539d7711230efbc3020a263dcd4b7994898812b35f50a85862de9bb033e50ab",
+    "file": "era5_00.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  },
+  {
+    "node": 1,
+    "distance_km": 577.7909314336416,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-3.6148689341608704&longitude=-45.138816962127585&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 399255,
+    "sha256": "bd09640bb3fe3b5cce97b0eba124c008944493139ef2889cb2f15d8eb2a58028",
+    "file": "era5_01.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  },
+  {
+    "node": 2,
+    "distance_km": 1155.5818628672832,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-3.073203854871941&longitude=-42.16709699148963&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 399596,
+    "sha256": "d2993b84f88db2745ab920c2cac692a690a93a2157b689a897f37b736a64d702",
+    "file": "era5_02.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  },
+  {
+    "node": 3,
+    "distance_km": 1733.3727943009249,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-3.944348456739787&longitude=-38.38856600688751&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 399567,
+    "sha256": "ce1b942c5788ef280c87479cc4779899f44820b74e6981adae54d1c956b01456",
+    "file": "era5_03.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  },
+  {
+    "node": 4,
+    "distance_km": 2311.1637257345665,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-6.605717120934695&longitude=-35.139889711535865&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 399415,
+    "sha256": "1d0b5f337d93aa3f00f39c603b83586708ff42ebd307e33da7b14cc4f40f7a6c",
+    "file": "era5_04.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  },
+  {
+    "node": 5,
+    "distance_km": 2888.954657168208,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-9.933160466215263&longitude=-36.51488082607286&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 399201,
+    "sha256": "45c6ab90579512e9d7b7a9aefa1ce4278b7bbac8dd655534eaa4a5bec2bfcf7b",
+    "file": "era5_05.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  },
+  {
+    "node": 6,
+    "distance_km": 3466.7455886018497,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-12.570449650772176&longitude=-38.905355142181634&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 399001,
+    "sha256": "4cf63d88273df022c747f2424bab72a4a57f751e65cd0181ef265a15fd181887",
+    "file": "era5_06.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  },
+  {
+    "node": 7,
+    "distance_km": 4044.5365200354913,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-16.39022464126577&longitude=-39.38789121591261&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 398311,
+    "sha256": "1112d4f962c8ed4bcd08bb8e9dc66090a0d29134e9475a93c6ac22753c1aa02a",
+    "file": "era5_07.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  },
+  {
+    "node": 8,
+    "distance_km": 4622.327451469133,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-19.97861274932445&longitude=-40.408092029927104&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 398177,
+    "sha256": "6863b51c51e12b37e973eab24218a34fb572854bc3a828455822c8b0624ece8d",
+    "file": "era5_08.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  },
+  {
+    "node": 9,
+    "distance_km": 5200.118382902774,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-22.87469330669309&longitude=-43.24327909960731&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 397075,
+    "sha256": "fe1df2599b21c294defeead336631febe8adc9c80f899b4ee3a6cedcf0e69b2a",
+    "file": "era5_09.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  },
+  {
+    "node": 10,
+    "distance_km": 5777.909314336416,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-23.887296755125302&longitude=-46.48009337389972&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 397324,
+    "sha256": "9b4da762a828e2bd9a9d5452aab0a23450a420b788487834fdca53ef999bcde5",
+    "file": "era5_10.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  },
+  {
+    "node": 11,
+    "distance_km": 6355.700245770058,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-26.584959916523527&longitude=-48.7219701110561&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 396167,
+    "sha256": "3b6a7d1ce66b04c3779d585e89ecee81c9f693630f0e46e86bcc7aa7e1d12c8b",
+    "file": "era5_11.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  },
+  {
+    "node": 12,
+    "distance_km": 6933.491177203699,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-29.968267156816463&longitude=-51.11557155262736&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 396550,
+    "sha256": "33017af5aa1cf8631b7ea9c19d33dc9667e40a2e38d210bb03c51166925a5451",
+    "file": "era5_12.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  },
+  {
+    "node": 13,
+    "distance_km": 7511.282108637341,
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.686004&longitude=-53.460193&start_date=2025-06-21&end_date=2026-10-26&hourly=shortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation&timezone=America%2FSao_Paulo&models=era5",
+    "bytes": 396739,
+    "sha256": "76f5a6887a268a576899080581099831ab10d9b7c00aab5f73ed2a28ca49ac1c",
+    "file": "era5_13.json",
+    "source": "ERA5 via Open-Meteo; CC BY 4.0",
+    "accessed": "2026-11-29"
+  }
+]

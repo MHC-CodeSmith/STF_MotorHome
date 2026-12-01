@@ -1,0 +1,177 @@
+[
+  {
+    "path": "relatorio/referencia_atual.py",
+    "sha256": "92143981ac3e29398df05b6ba45362fafdd09cd713b7488081b99f388fd5b2fc",
+    "lines": 10
+  },
+  {
+    "path": "scripts/recalcular_referencia_unica.py",
+    "sha256": "340b6734339f2e7d6ca08aa5fe9ee99a3c712f3e9c7ad04e7b2421dcc00ec2c9",
+    "lines": 65
+  },
+  {
+    "path": "src/motorhome/cenarios.py",
+    "sha256": "467109b69c7029f01624825774e383eb71afd55303d6a930d1f50b5b5fbc7ff6",
+    "lines": 51
+  },
+  {
+    "path": "scripts/executar_openfoam.py",
+    "sha256": "6dd98c1beb0c499899aa70023468a23b721516a49591432c81d8bc2cce486f99",
+    "lines": 67
+  },
+  {
+    "path": "relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/controlDict",
+    "sha256": "654f3dcde89aefdaebf31fb108685327df72f7d89539ab8b72860484c04b0826",
+    "lines": 14
+  },
+  {
+    "path": "relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/fvSchemes",
+    "sha256": "e77b511554a01e7c517496a8311b13ca9cadb312db398ae25f0022f02db06e4e",
+    "lines": 10
+  },
+  {
+    "path": "relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/fvSolution",
+    "sha256": "13f611af400dfc722f155eb6cd163342abab37b22817664d819122757333147e",
+    "lines": 7
+  },
+  {
+    "path": "relatorio/auditar_forcas_cfd.py",
+    "sha256": "0b7ccc1289237190e9c370875249c05d8ae8b1151fab2100413dd20a7065c7ec",
+    "lines": 77
+  },
+  {
+    "path": "relatorio/revisar_cfd_preliminar.py",
+    "sha256": "ebab2913063b9dc97274704281cafcc8d70de2028440e93f5d537bec4afa4d3f",
+    "lines": 95
+  },
+  {
+    "path": "src/motorhome/solar.py",
+    "sha256": "fc3ec7ead5d0e7ba11dac9f7e4fe45d6c837570bcc85ee9cd307d7b4c1238400",
+    "lines": 59
+  },
+  {
+    "path": "src/motorhome/reconciliacao.py",
+    "sha256": "2ba4cab46d02bd2a00f09a45c89a1b356a7ecd070fefb2d7332af8471327e152",
+    "lines": 272
+  },
+  {
+    "path": "src/motorhome/despacho_diario.py",
+    "sha256": "10cd0122a1e41f473eecc5ecaf832b810a2f7a2d36d94ae208da5469bd6031a5",
+    "lines": 70
+  },
+  {
+    "path": "scripts/desenvolver_energia_sistemas.py",
+    "sha256": "78c873b2820792ad16b757142ae171ffa8518c70701686a334ec4ca265e8c731",
+    "lines": 156
+  },
+  {
+    "path": "scripts/desenvolver_despacho_i25.py",
+    "sha256": "9af76492e0dcbce80d512f6a74a3042df8f9d0567c3e33de1bb9d8ca3aa98ef7",
+    "lines": 133
+  },
+  {
+    "path": "scripts/fechar_i29_velocidade.py",
+    "sha256": "0db98a96b4f68c10b066293b6852e82e70bdae27214837d24e84ae645470a60f",
+    "lines": 326
+  },
+  {
+    "path": "scripts/desenvolver_mecanica_termica.py",
+    "sha256": "c8235ea535ceb36340954bb1326103801162c45128e20b8ebd35918767e7393a",
+    "lines": 96
+  },
+  {
+    "path": "relatorio/revisar_viagem.py",
+    "sha256": "4282a41b8b45c191e9704e6ac0d03b62c9e1d5a9656796958542bbb586d3d27d",
+    "lines": 244
+  },
+  {
+    "path": "relatorio/revisar_calculos.py",
+    "sha256": "2e177c651d3c7a01ce28cec8c48c37e7079195e4d1631270f28805deda791b4b",
+    "lines": 216
+  },
+  {
+    "path": "src/motorhome/cabos_polares.py",
+    "sha256": "58f5f3033573be55c77cc0868afe28946281b094c263c6404bb4940bc2dd687f",
+    "lines": 121
+  },
+  {
+    "path": "src/motorhome/cabo_hv.py",
+    "sha256": "77d018889286b23e0582ac2676236570586823781ecdd8970e64b67d1c23ed1e",
+    "lines": 275
+  },
+  {
+    "path": "scripts/fechar_i30_corrente_maxima.py",
+    "sha256": "a333b4cf6bad5fa5dadc0e10585d66afcd5ea20cb20355cc8cb2529da228a60b",
+    "lines": 233
+  },
+  {
+    "path": "src/motorhome/cabine.py",
+    "sha256": "00106dd8167b81632ab50bf4a92a78a30d48d531756b81a47970f0b700d3152e",
+    "lines": 79
+  },
+  {
+    "path": "src/motorhome/sistemas_termicos.py",
+    "sha256": "76910e081b74fd9d4a4ef198ba9630cafa1f35a6c1d9fb52a9a879e09fffec8a",
+    "lines": 208
+  },
+  {
+    "path": "scripts/calcular_cabine.py",
+    "sha256": "1e05c811d3f043c37010410375d92056e0d6da4ac1377f88f60f094addf70d41",
+    "lines": 165
+  },
+  {
+    "path": "scripts/desenvolver_cabine_cfd.py",
+    "sha256": "0a51b90d02600a6d9a89e73cf26ac9dfbc8577820f7459e935adbda6f81aaae5",
+    "lines": 167
+  },
+  {
+    "path": "scripts/refinar_cabine_transiente.py",
+    "sha256": "325c33e9e2cee14dafec64c2189df52c0ca02ecabcb9aab8a091bf27a696c83f",
+    "lines": 82
+  },
+  {
+    "path": "scripts/calcular_i32_protecao_parabrisa.py",
+    "sha256": "c579f926d84d0551dcd9479a43393e41a0b9fb1eda1890016f06e4dbc0cfc092",
+    "lines": 96
+  },
+  {
+    "path": "src/motorhome/freios_axisimetricos.py",
+    "sha256": "35594cc44165416b9f82b403e3269a74646fc11517dbfdc1a7a4179bc36fc04a",
+    "lines": 166
+  },
+  {
+    "path": "scripts/integrar_freios_massa.py",
+    "sha256": "5ca347d34e638a2a742ddf86243a91a7a30f658778e2f5d08a21189d38d8fbd2",
+    "lines": 67
+  },
+  {
+    "path": "src/motorhome/bateria_carga.py",
+    "sha256": "d00b26a51b06eec8b729babb8203edd45717faa42f3fcd8a379e3840c61d3fd3",
+    "lines": 93
+  },
+  {
+    "path": "src/motorhome/hidraulica.py",
+    "sha256": "39053d195cb81dc15c23df755a54b46ad2f08818677c9426e4fcdc95e1b09901",
+    "lines": 83
+  },
+  {
+    "path": "src/motorhome/radiador_cruzado.py",
+    "sha256": "d390f45f8a74f2a3169798005430f6e4c9bcb631fd65a3f07ce602b4918921be",
+    "lines": 64
+  },
+  {
+    "path": "scripts/calcular_bateria_carga.py",
+    "sha256": "1abcc3d0b3b661b3a5d6daf9ebab483fdd1badc0c97224bd1ff3159f570b57ac",
+    "lines": 76
+  },
+  {
+    "path": "scripts/calcular_radiador_cruzado.py",
+    "sha256": "f04835adadcb51bd68f4dcc2b98de242d7f61353cb6453f8bc420bf1a4823f9e",
+    "lines": 88
+  },
+  {
+    "path": "relatorio/gerar_complementos_termicos.py",
+    "sha256": "b90e4e6922674d3e4f3a26cf0ad04975c0d660d8a2b3051d4e8c0b98cfd8e0fb",
+    "lines": 105
+  }
+]
