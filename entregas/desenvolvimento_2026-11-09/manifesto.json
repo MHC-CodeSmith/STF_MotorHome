@@ -215,7 +215,8 @@
     "entregas/etapa_pos_dec061/matriz_itens_35.json": "2cfcdfd40c2f7919318cfd48d6abcdd9833d65b32e513cb6740b1ad5c05c649c",
     "entregas/etapa_pos_dec061/cabine_31_32_reexecutada.json": "684f80e0fc3680653ed0835126b313b92fae6c123ee1e6c81dd629dc65edad6a",
     "entregas/etapa_pos_dec061/solar_fixo_08_16.csv": "21c68a80a6461e381653340518fb171e369e3e539bad15729f6c56199d0be8f7",
-    "entregas/etapa_pos_dec061/solar_alternativo_00_08.csv": "439f85a5cb68755a539f69c7854bb46bb867ea1b7d1a572a4f2f226ec4e620cf"
+    "entregas/etapa_pos_dec061/solar_alternativo_00_08.csv": "439f85a5cb68755a539f69c7854bb46bb867ea1b7d1a572a4f2f226ec4e620cf",
+    "tests/test_agenda_servicos_final.py": "77ef3e9dae6c31e43af9d4367bfd87b20674d8d9e7a8e96f35f60483250eb608"
   },
   "outputs_sha256": {
     "entregas/desenvolvimento_2026-11-09/revisao_35_itens.json": "7fe0d65b8e17bc32c9bfd513dbc15e35eaa723b15201af3745348ff68b08339d",

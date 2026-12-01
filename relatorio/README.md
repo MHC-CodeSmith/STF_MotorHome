@@ -1,33 +1,39 @@
-# Aurora Solar — revisão com montagem e viagem concluídas
+# Aurora Solar — fechamento do texto final
 
-- [Relatório limpo](relatorio.pdf):140p; memórias complementares p72 e códigos p78.
+- [Relatório limpo](relatorio.pdf): **136 páginas**, memórias p73 e códigos p79.
+- [Mudanças em amarelo](Aurora_Solar_Revisado_Destaques_Amarelos.pdf): somente esta
+  rodada contra a main11e8bfc, após o PR14. Sem acumular destaques anteriores.
+  Texto inserido/substituído destacado; imagens novas/regeneradas com borda.
+  Sumário, rodapés e texto apenas deslocado não são marcados.
+- [Antes/depois](Aurora_Solar_Antes_e_Depois.pdf): inclui exclusões e motivos.
 - [Projeto limpo para Overleaf](Aurora_Solar_Overleaf.zip): importar, selecionar
-  `main.tex` e compilar com pdfLaTeX. Figuras e38códigos incluídos.
-  [Conteúdo e conferência](../docs/ENTREGA_OVERLEAF_2026-11-30.md).
-- [Mudanças em amarelo](Aurora_Solar_Revisado_Destaques_Amarelos.pdf): somente
-  PR13→PR14, sem acumular marcações antigas. Texto apenas deslocado não é destacado.
-- [Antes/depois](Aurora_Solar_Antes_e_Depois.pdf) e
-  [checklist dos69apontamentos](../docs/ANOTACOES_E_PERGUNTAS_REVISAO_RELATORIO.md).
+  `main.tex` e compilar com pdfLaTeX. [Conferência](../docs/ENTREGA_OVERLEAF_2026-11-30.md).
+- [Checklist dos69apontamentos](../docs/ANOTACOES_E_PERGUNTAS_REVISAO_RELATORIO.md)
+  e [validação final](../docs/VALIDACAO_FECHAMENTO_TEXTO_FINAL.json).
 
-Retenção especificada e calculada; dois4418N/dutos200mm selecionados por curva/rede;
-inversor rebaixado25mm, acesso100mm livre. A reconstituiçãoERA5 adotada chega a
-Chuí7511,3km em228,8dias;7000km em217,9dias. Usa perfil horário e conserva a energia
-semanal, as reservas, oito horas/dia e zero recarga externa. A comparação que
-interrompe é alternativa rejeitada. Resultado nominal no dia prescrito:209,8dias.
+Retenção, ventilação e acesso ao inversor dimensionados; redação final sem
+recados de revisão. Lavanderia representada por envelope elétrico explícito:
+768combinações,504patamares e agenda semanal admitida pelo inversor. O comparável
+RV120V não é declarado instalado na rede220V. Energia semanal preservada.
+A agenda final9–12h leva a7000km em218,8dias eChuí7511,3km em230,8dias,
+com reservas respeitadas, zero recarga externa e toda a demanda atendida no modelo.
+O nominal no dia prescrito continua209,8dias. A CFD permanece preliminar.
 
-Memória e comandos: [fechamento de montagem e chegada](../docs/FECHAMENTO_MONTAGEM_E_CHEGADA_2026-11-30.md).
-Anexo com38arquivos/4579linhas.311testes passam;Ruff e dois verificadores aprovados.
-Mantidos a referênciaCFD preliminar, o deck e o PR12/roteiro. Os geradores e os
-hashes de saída dos manifestos históricos não foram alterados; apenas o hash do
-arquivo de testes expandido foi atualizado após as verificações.
+Apêndice:40originais/4823linhas;24arquivos de apoio abreviados com`...`,
+4117linhas exibidas;13núcleos numéricos e3dicionáriosCFD integrais.
+Todos os40arquivos completos continuam no repositório e noZIP.
+313testes,Ruff e dois verificadores aprovados;zero avisos LaTeX/overfull.
 
-Para recompilar o PDF: `python relatorio/gerar_anexo_codigos.py` e
+Retomada: [estado e comandos](../docs/RETOMADA_FECHAMENTO_TEXTO_FINAL.md).
+Compilar sem recalcular: `python relatorio/gerar_anexo_codigos.py` e
 `latexmk -cd -pdf -interaction=nonstopmode -halt-on-error relatorio/relatorio.tex`.
-Não rodar a cadeia completa para uma edição editorial. Para a comparação amarela,
-usar `destacar_revisao_pr13_pr14.py --original BASE.pdf` com o PDF limpo do merge
-6bdea39 (SHA286a664d…). Recibo em`dados_revisao/destaques_pr13_pr14.json`.
+Amarelo: `python relatorio/destacar_fechamento_final.py --original BASE_PR14.pdf`;
+baseSHA-256bb830b940c9940b97066a420bf12f70790d1bc19aafb1a4f086416c08049ae88.
+Recibo: `dados_revisao/destaques_fechamento_final.json`. Não executar a cadeia
+completa apenas para editar o texto. Limitações acadêmicas não são ensaios físicos.
 
 Os registros abaixo descrevem as etapas anteriores.
+
 
 # Apresentação atual — template adaptado em30/11/2026
 

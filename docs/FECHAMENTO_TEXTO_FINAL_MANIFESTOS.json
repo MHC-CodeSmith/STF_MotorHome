@@ -1,0 +1,19 @@
+{
+  "reason": "Adição exclusiva do teste da agenda; nenhum gerador histórico ou configuração foi alterado. Evidências locais ausentes restauradas com os SHA registrados.",
+  "manifests": [
+    {
+      "path": "entregas/integrado_maxeon1560/manifesto.json",
+      "added_test": "tests/test_agenda_servicos_final.py",
+      "sha256": "77ef3e9dae6c31e43af9d4367bfd87b20674d8d9e7a8e96f35f60483250eb608",
+      "all_prior_inputs_and_outputs_sha256_preserved": true,
+      "preserved_output_count": 451
+    },
+    {
+      "path": "entregas/desenvolvimento_2026-11-09/manifesto.json",
+      "added_test": "tests/test_agenda_servicos_final.py",
+      "sha256": "77ef3e9dae6c31e43af9d4367bfd87b20674d8d9e7a8e96f35f60483250eb608",
+      "all_prior_inputs_and_outputs_sha256_preserved": true,
+      "preserved_output_count": 1535
+    }
+  ]
+}

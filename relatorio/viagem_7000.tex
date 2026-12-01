@@ -98,8 +98,8 @@ prazo desejado.}
 
 O mínimo analítico de consumo fica próximo de \MissaoVanalitica\ km/h
 (Apêndice~\ref{ap:memorias}): andar mais devagar prolonga o consumo auxiliar
-por quilômetro; andar mais rápido aumenta o arrasto. A agenda solar explica
-por que esse mínimo ainda precisa ser comparado pelo simulador de viagem.
+por quilômetro; andar mais rápido aumenta o arrasto. O simulador de viagem
+compara as velocidades incluindo também a agenda solar, que altera o prazo.
 
 \subsection{Quanto uma redução de arrasto altera o prazo}
 Para medir o benefício possível da aerodinâmica, repetiu-se a missão alterando
@@ -312,7 +312,7 @@ o ar-condicionado opera no período diurno. Os 16 W da ventilação são contín
 a iluminação é distribuída entre 18--22h, a bomba tem provisão às 7/19h e a
 recarga dos eletrônicos entre 18--20h. A diferença entre o detalhamento CC e
 o limite antigo é mantida como reserva de consumo contínua. A lavagem é
-concentrada entre 12--13h e a secagem entre 13--15h do sétimo dia, preservando
+concentrada entre 9--10h e a secagem entre 10--12h do sétimo dia, preservando
 os 2,29 kWh CA por semana e os 7,2288 kWh/dia médios no banco. A tabela distingue
 esse caso das comparações com carga base uniforme. Assim se verifica a
 trajetória com os picos horários assumidos, sem transformar a média diária
@@ -321,7 +321,7 @@ em potência constante no resultado final.
 
 \input{tabela_viagem_fechada}
 O caso adotado \textbf{completa 7000 km em \ChegadaSeteMil\ dias e os 7511,3 km
-até Chuí em \ChegadaChuiDias\ dias}. A chegada ocorre em 4/2/2026, na
+até Chuí em \ChegadaChuiDias\ dias}. A chegada ocorre em \ChegadaData, na
 reconstituição iniciada em 21/6/2025. São \ChegadaVolante\ h efetivamente ao
 volante até Chuí; o limite diário é de 8 h. O menor SOC dos serviços ao longo
 de todos os passos é de \ChegadaSocMin\%, contra reserva de 20\%, e não há

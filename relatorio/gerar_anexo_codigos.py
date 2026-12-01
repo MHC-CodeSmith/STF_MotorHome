@@ -4,13 +4,15 @@ import json
 import unicodedata
 from pathlib import Path
 
+from excertos_codigos import excerpt
+
 ROOT=Path(__file__).resolve().parents[1]
 R=ROOT/'relatorio'
 GROUPS=[
  ('Referência e reprodução', [('relatorio/referencia_atual.py','Caminho único dos resultados'),('scripts/recalcular_referencia_unica.py','Cadeia dos recálculos'),('src/motorhome/cenarios.py','Resolução do cenário canônico'),('scripts/executar_openfoam.py','Ambiente local do OpenFOAM')]),
  ('Aerodinâmica — item 19',[(f'relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/{name}',name) for name in ['controlDict','fvSchemes','fvSolution']]+[('relatorio/auditar_forcas_cfd.py','Integração independente das superfícies'),('relatorio/revisar_cfd_preliminar.py','Médias e critérios de verificação')]),
  ('Solar, consumo, despacho e viagem — itens 25 a 29',[(f'src/motorhome/{name}.py',name) for name in ['solar','reconciliacao','despacho_diario']]+[(f'scripts/{name}.py',name) for name in ['desenvolver_energia_sistemas','desenvolver_despacho_i25','fechar_i29_velocidade','desenvolver_mecanica_termica']]+[('relatorio/revisar_viagem.py','Reconstituição geográfica'),('relatorio/revisar_calculos.py','Hipóteses integradas e política diária com solar'),('relatorio/revisar_anotacoes_visuais.py','Curva até100 km/h e diagnóstico da interrupção')]),
- ('Fechamento de montagem e chegada', [('relatorio/dimensionar_montagem.py','Retenção, ventilação e espaço de serviço'),('relatorio/fechar_viagem_chegada.py','Operação final e chegada a Chuí')]),
+ ('Fechamento de montagem e chegada', [('relatorio/dimensionar_montagem.py','Retenção, ventilação e espaço de serviço'),('relatorio/fechar_viagem_chegada.py','Operação final e chegada a Chuí'),('relatorio/fechar_potencias_servicos.py','Potências e agenda dos serviços'),('src/motorhome/protecoes.py','Alocação por prioridade e triagem elétrica')]),
  ('Cabos — item 30',[(f'src/motorhome/{name}.py',name) for name in ['cabos_polares','cabo_hv']]+[('scripts/fechar_i30_corrente_maxima.py','Execução na corrente de pico')]),
  ('Cabine e climatização — itens 31 e 32',[(f'src/motorhome/{name}.py',name) for name in ['cabine','sistemas_termicos']]+[(f'scripts/{name}.py',name) for name in ['calcular_cabine','desenvolver_cabine_cfd','refinar_cabine_transiente','calcular_i32_protecao_parabrisa']]),
  ('Freios — item 33',[('src/motorhome/freios_axisimetricos.py','Modelo de condução r--z'),('scripts/integrar_freios_massa.py','Massa, forças e estudos de malha')]),
@@ -21,10 +23,15 @@ def main():
     text=r'''
 \clearpage\section{Códigos utilizados nas simulações}\label{anexo:codigos}
 Este anexo atende à exigência do enunciado de incluir os códigos no próprio
-relatório. As listagens são lidas diretamente dos arquivos utilizados; cada
-entrada informa seu caminho e o início do SHA-256. O pacote de fontes acompanha
-também a configuração completa, dados, dependências e históricos, permitindo
-copiar os arquivos sem depender da extração do PDF.
+relatório. Os núcleos numéricos e os dicionários CFD são apresentados integralmente.
+Nos executores de apoio, \texttt{...} substitui trechos de importação,
+configuração de gráficos, mensagens e exportação de arquivos; equações,
+parâmetros, balanços e decisões de cálculo são preservados. Esses excertos
+são para leitura, não arquivos autossuficientes de execução; sua numeração
+de linhas é editorial. Cada entrada
+informa o caminho e o início do SHA-256 do arquivo completo. Os originais
+integrais, a configuração e os dados acompanham o pacote de fontes e
+permanecem no repositório, sem depender da extração do PDF.
 
 O cenário é \texttt{maxeon1560\_cfd\_modificado\_20261130}; as entradas
 resolvidas estão em \path{entregas/integrado_maxeon1560_cfd_modificado/parametros_resolvidos.json}.
@@ -54,17 +61,21 @@ Item & Modelo e arquivos principais \\\midrule
         for name,title in entries:
             path=ROOT/name
             digest=hashlib.sha256(path.read_bytes()).hexdigest()
-            manifest.append(dict(path=name,sha256=digest,lines=len(path.read_text().splitlines())))
+            view=excerpt(ROOT,name)
+            manifest.append(dict(path=name,sha256=digest,lines=len(path.read_text().splitlines()),**view))
             text+='\\subsubsection*{'+title.replace('_',r'\_')+'}\n'
             text+='\\noindent\\path{'+name+'}\\par\n'
-            text+='\\noindent{\\footnotesize SHA-256: \\texttt{'+digest[:16]+'} (prefixo).}\\par\n'
+            text+='\\noindent{\\footnotesize SHA-256 do arquivo completo: \\texttt{'+digest[:16]+'} (prefixo).}\\par\n'
             options='language=Python' if path.suffix=='.py' else 'language={}'
             if path.name=='gerar_complementos_termicos.py':
                 options+=r',basicstyle={\ttfamily\fontsize{7}{8}\selectfont}'
-            text+='\\lstinputlisting['+options+']{../'+name+'}\n'
+            display=view.get('excerpt_path',name)
+            if view['display_mode']=='excerpt':
+                text+='\\noindent{\\footnotesize Excerto: trechos de apoio substituídos por \\texttt{...}.}\\par\n'
+            text+='\\lstinputlisting['+options+']{../'+display+'}\n'
     (R/'anexo_codigos.tex').write_text(text)
     (R/'dados_revisao/indice_codigos_anexo.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    chars=sorted({c for row in manifest for c in (ROOT/row['path']).read_text() if ord(c)>127})
+    chars=sorted({c for row in manifest for c in (ROOT/row.get('excerpt_path',row['path'])).read_text() if ord(c)>127})
     special={'°':r'\ensuremath{^\circ}','±':r'\ensuremath{\pm}','²':r'\ensuremath{^2}','³':r'\ensuremath{^3}',
              '·':r'\ensuremath{\cdot}','¹':r'\ensuremath{^1}','×':r'\ensuremath{\times}',
              'Δ':r'\ensuremath{\Delta}','Σ':r'\ensuremath{\Sigma}','Ω':r'\ensuremath{\Omega}',
@@ -95,7 +106,7 @@ keywordstyle=\color{blue!60!black},commentstyle=\color{green!35!black},
 stringstyle=\color{orange!45!black},literate=
 '''+ '\n'.join(mappings)+'}\n'
     (R/'listings_caracteres.tex').write_text(style)
-    print(json.dumps(dict(files=len(manifest),lines=sum(row['lines'] for row in manifest))))
+    print(json.dumps(dict(files=len(manifest),source_lines=sum(row['lines'] for row in manifest),display_lines=sum(row['display_lines'] for row in manifest),excerpt_files=sum(row['display_mode']=='excerpt' for row in manifest))))
 
 
 if __name__=='__main__':main()

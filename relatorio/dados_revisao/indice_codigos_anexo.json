@@ -2,191 +2,1125 @@
   {
     "path": "relatorio/referencia_atual.py",
     "sha256": "92143981ac3e29398df05b6ba45362fafdd09cd713b7488081b99f388fd5b2fc",
-    "lines": 10
+    "lines": 10,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/relatorio/referencia_atual.py",
+    "display_lines": 7,
+    "omitted_ranges": [
+      [
+        1,
+        4
+      ]
+    ],
+    "excerpt_sha256": "f91fe4d04a1379ed965f0ee5c0329fa50a02838f6bfcb1b009aa3c34960bbd4b"
   },
   {
     "path": "scripts/recalcular_referencia_unica.py",
     "sha256": "340b6734339f2e7d6ca08aa5fe9ee99a3c712f3e9c7ad04e7b2421dcc00ec2c9",
-    "lines": 65
+    "lines": 65,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/recalcular_referencia_unica.py",
+    "display_lines": 48,
+    "omitted_ranges": [
+      [
+        1,
+        14
+      ],
+      [
+        21,
+        21
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        29,
+        29
+      ],
+      [
+        40,
+        40
+      ],
+      [
+        55,
+        55
+      ],
+      [
+        61,
+        65
+      ]
+    ],
+    "excerpt_sha256": "af1685f56a468e2dac349c9143d854154cc9d9c27c3546a5070e3e92017e1409"
   },
   {
     "path": "src/motorhome/cenarios.py",
     "sha256": "467109b69c7029f01624825774e383eb71afd55303d6a930d1f50b5b5fbc7ff6",
-    "lines": 51
+    "lines": 51,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/src/motorhome/cenarios.py",
+    "display_lines": 35,
+    "omitted_ranges": [
+      [
+        1,
+        13
+      ],
+      [
+        17,
+        17
+      ],
+      [
+        39,
+        39
+      ],
+      [
+        41,
+        45
+      ]
+    ],
+    "excerpt_sha256": "7f760f756f8de887f6c89ea3b76a770ae4bc051cda244e9e1d947e587979d746"
   },
   {
     "path": "scripts/executar_openfoam.py",
     "sha256": "6dd98c1beb0c499899aa70023468a23b721516a49591432c81d8bc2cce486f99",
-    "lines": 67
+    "lines": 67,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/executar_openfoam.py",
+    "display_lines": 61,
+    "omitted_ranges": [
+      [
+        1,
+        6
+      ],
+      [
+        31,
+        31
+      ],
+      [
+        37,
+        37
+      ],
+      [
+        58,
+        58
+      ],
+      [
+        66,
+        67
+      ]
+    ],
+    "excerpt_sha256": "a1b358458d18027549229aef94fb160be3e63ac4a1257713603f30756b5dcbf9"
   },
   {
     "path": "relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/controlDict",
     "sha256": "654f3dcde89aefdaebf31fb108685327df72f7d89539ab8b72860484c04b0826",
-    "lines": 14
+    "lines": 14,
+    "display_mode": "full",
+    "display_lines": 14
   },
   {
     "path": "relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/fvSchemes",
     "sha256": "e77b511554a01e7c517496a8311b13ca9cadb312db398ae25f0022f02db06e4e",
-    "lines": 10
+    "lines": 10,
+    "display_mode": "full",
+    "display_lines": 10
   },
   {
     "path": "relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/fvSolution",
     "sha256": "13f611af400dfc722f155eb6cd163342abab37b22817664d819122757333147e",
-    "lines": 7
+    "lines": 7,
+    "display_mode": "full",
+    "display_lines": 7
   },
   {
     "path": "relatorio/auditar_forcas_cfd.py",
     "sha256": "0b7ccc1289237190e9c370875249c05d8ae8b1151fab2100413dd20a7065c7ec",
-    "lines": 77
+    "lines": 77,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/relatorio/auditar_forcas_cfd.py",
+    "display_lines": 61,
+    "omitted_ranges": [
+      [
+        1,
+        11
+      ],
+      [
+        17,
+        18
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        28,
+        28
+      ],
+      [
+        34,
+        34
+      ],
+      [
+        57,
+        57
+      ],
+      [
+        72,
+        77
+      ]
+    ],
+    "excerpt_sha256": "ade7503ee2ef6640161acd43069460a37029503232b3d3e013d90082614dfad1"
   },
   {
     "path": "relatorio/revisar_cfd_preliminar.py",
     "sha256": "bce85ecd7798edf7ea0ce0126a5cdeb027ff5139ad6a24947577d08317661a8c",
-    "lines": 95
+    "lines": 95,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/relatorio/revisar_cfd_preliminar.py",
+    "display_lines": 69,
+    "omitted_ranges": [
+      [
+        1,
+        15
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        59,
+        59
+      ],
+      [
+        61,
+        68
+      ],
+      [
+        78,
+        78
+      ],
+      [
+        90,
+        95
+      ]
+    ],
+    "excerpt_sha256": "ff0eb676de00d5d50ebf83a4f08d7e576b8fc381ca16a8a742fe659a51151fb7"
   },
   {
     "path": "src/motorhome/solar.py",
     "sha256": "fc3ec7ead5d0e7ba11dac9f7e4fe45d6c837570bcc85ee9cd307d7b4c1238400",
-    "lines": 59
+    "lines": 59,
+    "display_mode": "full",
+    "display_lines": 59
   },
   {
     "path": "src/motorhome/reconciliacao.py",
     "sha256": "2ba4cab46d02bd2a00f09a45c89a1b356a7ecd070fefb2d7332af8471327e152",
-    "lines": 272
+    "lines": 272,
+    "display_mode": "full",
+    "display_lines": 272
   },
   {
     "path": "src/motorhome/despacho_diario.py",
     "sha256": "10cd0122a1e41f473eecc5ecaf832b810a2f7a2d36d94ae208da5469bd6031a5",
-    "lines": 70
+    "lines": 70,
+    "display_mode": "full",
+    "display_lines": 70
   },
   {
     "path": "scripts/desenvolver_energia_sistemas.py",
     "sha256": "78c873b2820792ad16b757142ae171ffa8518c70701686a334ec4ca265e8c731",
-    "lines": 156
+    "lines": 156,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/desenvolver_energia_sistemas.py",
+    "display_lines": 125,
+    "omitted_ranges": [
+      [
+        1,
+        19
+      ],
+      [
+        22,
+        24
+      ],
+      [
+        28,
+        28
+      ],
+      [
+        33,
+        33
+      ],
+      [
+        35,
+        35
+      ],
+      [
+        58,
+        58
+      ],
+      [
+        68,
+        68
+      ],
+      [
+        78,
+        78
+      ],
+      [
+        83,
+        83
+      ],
+      [
+        98,
+        104
+      ],
+      [
+        132,
+        133
+      ],
+      [
+        150,
+        150
+      ],
+      [
+        152,
+        156
+      ]
+    ],
+    "excerpt_sha256": "dc610d80f502525ffcc0b74183dceea34bf50075400de79cb8333b5c5c08c52a"
   },
   {
     "path": "scripts/desenvolver_despacho_i25.py",
     "sha256": "9af76492e0dcbce80d512f6a74a3042df8f9d0567c3e33de1bb9d8ca3aa98ef7",
-    "lines": 133
+    "lines": 133,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/desenvolver_despacho_i25.py",
+    "display_lines": 103,
+    "omitted_ranges": [
+      [
+        1,
+        19
+      ],
+      [
+        22,
+        26
+      ],
+      [
+        30,
+        30
+      ],
+      [
+        98,
+        98
+      ],
+      [
+        101,
+        103
+      ],
+      [
+        111,
+        112
+      ],
+      [
+        117,
+        119
+      ],
+      [
+        130,
+        133
+      ]
+    ],
+    "excerpt_sha256": "a88985a43b67f226036372bb35e8a5d0ed1d966ee78f6e0a14108a60eb0839fc"
   },
   {
     "path": "scripts/fechar_i29_velocidade.py",
     "sha256": "0db98a96b4f68c10b066293b6852e82e70bdae27214837d24e84ae645470a60f",
-    "lines": 326
+    "lines": 326,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/fechar_i29_velocidade.py",
+    "display_lines": 281,
+    "omitted_ranges": [
+      [
+        1,
+        25
+      ],
+      [
+        28,
+        31
+      ],
+      [
+        121,
+        121
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        133,
+        133
+      ],
+      [
+        138,
+        138
+      ],
+      [
+        156,
+        158
+      ],
+      [
+        177,
+        181
+      ],
+      [
+        185,
+        185
+      ],
+      [
+        193,
+        196
+      ],
+      [
+        205,
+        205
+      ],
+      [
+        207,
+        207
+      ],
+      [
+        210,
+        211
+      ],
+      [
+        217,
+        217
+      ],
+      [
+        220,
+        222
+      ],
+      [
+        307,
+        307
+      ],
+      [
+        320,
+        326
+      ]
+    ],
+    "excerpt_sha256": "e4fa71831f1167c2e699f42bd08954585770a606e21d7667d6e1606b461680b1"
   },
   {
     "path": "scripts/desenvolver_mecanica_termica.py",
     "sha256": "c8235ea535ceb36340954bb1326103801162c45128e20b8ebd35918767e7393a",
-    "lines": 96
+    "lines": 96,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/desenvolver_mecanica_termica.py",
+    "display_lines": 71,
+    "omitted_ranges": [
+      [
+        1,
+        10
+      ],
+      [
+        13,
+        16
+      ],
+      [
+        20,
+        20
+      ],
+      [
+        55,
+        59
+      ],
+      [
+        70,
+        70
+      ],
+      [
+        87,
+        96
+      ]
+    ],
+    "excerpt_sha256": "d6dc160a869e6b5dc9d67cbfec35cf84165edd64293e650561ac20dcbf82ca37"
   },
   {
     "path": "relatorio/revisar_viagem.py",
-    "sha256": "1401aaac36ce39750c1f5ea90d8bd78b5590b75f159f2c591894896d979c5b04",
-    "lines": 260
+    "sha256": "02c55eaaf88b4330adbb7729568891b6d538b97d0d925643688f09ccbc34cb64",
+    "lines": 260,
+    "display_mode": "full",
+    "display_lines": 260
   },
   {
     "path": "relatorio/revisar_calculos.py",
     "sha256": "6e0726603e81f7c010a80c1294d56210602fbf2d1dd0f59ec97a77a953ef024f",
-    "lines": 217
+    "lines": 217,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/relatorio/revisar_calculos.py",
+    "display_lines": 168,
+    "omitted_ranges": [
+      [
+        1,
+        19
+      ],
+      [
+        23,
+        30
+      ],
+      [
+        39,
+        43
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        96,
+        101
+      ],
+      [
+        127,
+        128
+      ],
+      [
+        151,
+        151
+      ],
+      [
+        166,
+        173
+      ],
+      [
+        177,
+        180
+      ],
+      [
+        188,
+        188
+      ],
+      [
+        192,
+        192
+      ],
+      [
+        200,
+        201
+      ],
+      [
+        214,
+        217
+      ]
+    ],
+    "excerpt_sha256": "8b3bb7d4321be9a275945104fc5f18463a331cc23bbbd363aa3a9b9501ce3fe5"
   },
   {
     "path": "relatorio/revisar_anotacoes_visuais.py",
     "sha256": "f74a537cb8b611720e5acad347f36a97ba31f4a5c63bf99a30147021cdffefa1",
-    "lines": 111
+    "lines": 111,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/relatorio/revisar_anotacoes_visuais.py",
+    "display_lines": 62,
+    "omitted_ranges": [
+      [
+        1,
+        19
+      ],
+      [
+        22,
+        22
+      ],
+      [
+        50,
+        50
+      ],
+      [
+        53,
+        65
+      ],
+      [
+        67,
+        67
+      ],
+      [
+        72,
+        75
+      ],
+      [
+        80,
+        91
+      ],
+      [
+        106,
+        111
+      ]
+    ],
+    "excerpt_sha256": "73a18d9432f059c849dfc4b56d1bb23f94f43605aa056f5549b8fce5338205ca"
   },
   {
     "path": "relatorio/dimensionar_montagem.py",
     "sha256": "792995fa797cf287b8f42fd747212aa0d57b4a565b4f11090ad1abfc5bab8c1d",
-    "lines": 186
+    "lines": 186,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/relatorio/dimensionar_montagem.py",
+    "display_lines": 147,
+    "omitted_ranges": [
+      [
+        1,
+        16
+      ],
+      [
+        19,
+        20
+      ],
+      [
+        145,
+        145
+      ],
+      [
+        154,
+        154
+      ],
+      [
+        159,
+        162
+      ],
+      [
+        164,
+        169
+      ],
+      [
+        171,
+        186
+      ]
+    ],
+    "excerpt_sha256": "f7a859d27e6a0b64f27a0bea6311f01ee2b378872d45a29b65dabcb00c5c5032"
   },
   {
     "path": "relatorio/fechar_viagem_chegada.py",
-    "sha256": "2b582b55a2bc8a221c3899943986b649182c3de08709f4a5204a6e280ea33102",
-    "lines": 129
+    "sha256": "b57b889e1e60a7be3203e5026cde89492a1adec6e285dfbf64cd06c6baba538b",
+    "lines": 131,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/relatorio/fechar_viagem_chegada.py",
+    "display_lines": 94,
+    "omitted_ranges": [
+      [
+        1,
+        17
+      ],
+      [
+        20,
+        21
+      ],
+      [
+        27,
+        27
+      ],
+      [
+        29,
+        30
+      ],
+      [
+        69,
+        69
+      ],
+      [
+        81,
+        81
+      ],
+      [
+        83,
+        83
+      ],
+      [
+        104,
+        117
+      ],
+      [
+        125,
+        131
+      ]
+    ],
+    "excerpt_sha256": "cbe28b84f7c41f9e6c9f620f29fdf78aadec4c03337a79e5eb6c9a8a6d868e91"
+  },
+  {
+    "path": "relatorio/fechar_potencias_servicos.py",
+    "sha256": "e7b0f4de0af5112be5267e34ce19dfc40540bfddcff63ed2599abf855c11ae5b",
+    "lines": 119,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/relatorio/fechar_potencias_servicos.py",
+    "display_lines": 82,
+    "omitted_ranges": [
+      [
+        1,
+        18
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        97,
+        100
+      ],
+      [
+        103,
+        119
+      ]
+    ],
+    "excerpt_sha256": "4a500628211fb35de828305287433daa976d2916883e8a7ec006ad12a94d0ec0"
+  },
+  {
+    "path": "src/motorhome/protecoes.py",
+    "sha256": "124d623d30c6b5306c4c0dd99c411339263d9a216abb5886b20ce1ae0608743b",
+    "lines": 123,
+    "display_mode": "full",
+    "display_lines": 123
   },
   {
     "path": "src/motorhome/cabos_polares.py",
     "sha256": "58f5f3033573be55c77cc0868afe28946281b094c263c6404bb4940bc2dd687f",
-    "lines": 121
+    "lines": 121,
+    "display_mode": "full",
+    "display_lines": 121
   },
   {
     "path": "src/motorhome/cabo_hv.py",
     "sha256": "77d018889286b23e0582ac2676236570586823781ecdd8970e64b67d1c23ed1e",
-    "lines": 275
+    "lines": 275,
+    "display_mode": "full",
+    "display_lines": 275
   },
   {
     "path": "scripts/fechar_i30_corrente_maxima.py",
     "sha256": "a333b4cf6bad5fa5dadc0e10585d66afcd5ea20cb20355cc8cb2529da228a60b",
-    "lines": 233
+    "lines": 233,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/fechar_i30_corrente_maxima.py",
+    "display_lines": 185,
+    "omitted_ranges": [
+      [
+        1,
+        27
+      ],
+      [
+        30,
+        36
+      ],
+      [
+        46,
+        46
+      ],
+      [
+        54,
+        54
+      ],
+      [
+        59,
+        59
+      ],
+      [
+        63,
+        63
+      ],
+      [
+        102,
+        102
+      ],
+      [
+        152,
+        152
+      ],
+      [
+        160,
+        160
+      ],
+      [
+        169,
+        178
+      ],
+      [
+        226,
+        233
+      ]
+    ],
+    "excerpt_sha256": "d4791ab4be89d577a99d1b5024c6542d1b50cb07af25c6490ad0db059072ad57"
   },
   {
     "path": "src/motorhome/cabine.py",
     "sha256": "00106dd8167b81632ab50bf4a92a78a30d48d531756b81a47970f0b700d3152e",
-    "lines": 79
+    "lines": 79,
+    "display_mode": "full",
+    "display_lines": 79
   },
   {
     "path": "src/motorhome/sistemas_termicos.py",
     "sha256": "76910e081b74fd9d4a4ef198ba9630cafa1f35a6c1d9fb52a9a879e09fffec8a",
-    "lines": 208
+    "lines": 208,
+    "display_mode": "full",
+    "display_lines": 208
   },
   {
     "path": "scripts/calcular_cabine.py",
     "sha256": "1e05c811d3f043c37010410375d92056e0d6da4ac1377f88f60f094addf70d41",
-    "lines": 165
+    "lines": 165,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/calcular_cabine.py",
+    "display_lines": 125,
+    "omitted_ranges": [
+      [
+        1,
+        22
+      ],
+      [
+        26,
+        26
+      ],
+      [
+        113,
+        113
+      ],
+      [
+        117,
+        117
+      ],
+      [
+        139,
+        142
+      ],
+      [
+        144,
+        148
+      ],
+      [
+        153,
+        165
+      ]
+    ],
+    "excerpt_sha256": "5d893704939fe60e88d6e8ef1bc44b7408f4939f84b4e754d92c3defbf2486c2"
   },
   {
     "path": "scripts/desenvolver_cabine_cfd.py",
     "sha256": "0a51b90d02600a6d9a89e73cf26ac9dfbc8577820f7459e935adbda6f81aaae5",
-    "lines": 167
+    "lines": 167,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/desenvolver_cabine_cfd.py",
+    "display_lines": 139,
+    "omitted_ranges": [
+      [
+        1,
+        19
+      ],
+      [
+        22,
+        23
+      ],
+      [
+        42,
+        42
+      ],
+      [
+        46,
+        46
+      ],
+      [
+        63,
+        63
+      ],
+      [
+        70,
+        71
+      ],
+      [
+        74,
+        74
+      ],
+      [
+        143,
+        143
+      ],
+      [
+        145,
+        149
+      ],
+      [
+        163,
+        167
+      ]
+    ],
+    "excerpt_sha256": "72e78b9ee6ef5add81e9f30152500bd438eff33e4eb6728bad06cd1f1678037d"
   },
   {
     "path": "scripts/refinar_cabine_transiente.py",
     "sha256": "325c33e9e2cee14dafec64c2189df52c0ca02ecabcb9aab8a091bf27a696c83f",
-    "lines": 82
+    "lines": 82,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/refinar_cabine_transiente.py",
+    "display_lines": 48,
+    "omitted_ranges": [
+      [
+        1,
+        15
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        34,
+        40
+      ],
+      [
+        42,
+        42
+      ],
+      [
+        44,
+        51
+      ],
+      [
+        75,
+        82
+      ]
+    ],
+    "excerpt_sha256": "e361a2888f65e4acd19ce710d56676ee0504320107ab2c3b30201127ab4a379e"
   },
   {
     "path": "scripts/calcular_i32_protecao_parabrisa.py",
     "sha256": "c579f926d84d0551dcd9479a43393e41a0b9fb1eda1890016f06e4dbc0cfc092",
-    "lines": 96
+    "lines": 96,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/calcular_i32_protecao_parabrisa.py",
+    "display_lines": 79,
+    "omitted_ranges": [
+      [
+        1,
+        12
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        22,
+        22
+      ],
+      [
+        54,
+        54
+      ],
+      [
+        90,
+        96
+      ]
+    ],
+    "excerpt_sha256": "96bc07f91d9ba214e534f4a4aec4fb9d78936aa4a23841d59a56b8c37dbe0629"
   },
   {
     "path": "src/motorhome/freios_axisimetricos.py",
     "sha256": "35594cc44165416b9f82b403e3269a74646fc11517dbfdc1a7a4179bc36fc04a",
-    "lines": 166
+    "lines": 166,
+    "display_mode": "full",
+    "display_lines": 166
   },
   {
     "path": "scripts/integrar_freios_massa.py",
     "sha256": "5ca347d34e638a2a742ddf86243a91a7a30f658778e2f5d08a21189d38d8fbd2",
-    "lines": 67
+    "lines": 67,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/integrar_freios_massa.py",
+    "display_lines": 43,
+    "omitted_ranges": [
+      [
+        1,
+        13
+      ],
+      [
+        16,
+        18
+      ],
+      [
+        22,
+        22
+      ],
+      [
+        49,
+        50
+      ],
+      [
+        52,
+        53
+      ],
+      [
+        59,
+        67
+      ]
+    ],
+    "excerpt_sha256": "72383e54d1549df7e0327a02b35298e4e858246dca8db78a64d6f522fc010d7c"
   },
   {
     "path": "src/motorhome/bateria_carga.py",
     "sha256": "d00b26a51b06eec8b729babb8203edd45717faa42f3fcd8a379e3840c61d3fd3",
-    "lines": 93
+    "lines": 93,
+    "display_mode": "full",
+    "display_lines": 93
   },
   {
     "path": "src/motorhome/hidraulica.py",
     "sha256": "39053d195cb81dc15c23df755a54b46ad2f08818677c9426e4fcdc95e1b09901",
-    "lines": 83
+    "lines": 83,
+    "display_mode": "full",
+    "display_lines": 83
   },
   {
     "path": "src/motorhome/radiador_cruzado.py",
     "sha256": "d390f45f8a74f2a3169798005430f6e4c9bcb631fd65a3f07ce602b4918921be",
-    "lines": 64
+    "lines": 64,
+    "display_mode": "full",
+    "display_lines": 64
   },
   {
     "path": "scripts/calcular_bateria_carga.py",
     "sha256": "1abcc3d0b3b661b3a5d6daf9ebab483fdd1badc0c97224bd1ff3159f570b57ac",
-    "lines": 76
+    "lines": 76,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/calcular_bateria_carga.py",
+    "display_lines": 47,
+    "omitted_ranges": [
+      [
+        1,
+        19
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        26,
+        26
+      ],
+      [
+        29,
+        29
+      ],
+      [
+        31,
+        31
+      ],
+      [
+        39,
+        41
+      ],
+      [
+        57,
+        61
+      ],
+      [
+        71,
+        76
+      ]
+    ],
+    "excerpt_sha256": "75eb19b625cd0753c3304af40e8cb703e89f384431f2234a26e87a4483833570"
   },
   {
     "path": "scripts/calcular_radiador_cruzado.py",
     "sha256": "f04835adadcb51bd68f4dcc2b98de242d7f61353cb6453f8bc420bf1a4823f9e",
-    "lines": 88
+    "lines": 88,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/scripts/calcular_radiador_cruzado.py",
+    "display_lines": 61,
+    "omitted_ranges": [
+      [
+        1,
+        19
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        26,
+        26
+      ],
+      [
+        31,
+        31
+      ],
+      [
+        65,
+        65
+      ],
+      [
+        70,
+        74
+      ],
+      [
+        83,
+        88
+      ]
+    ],
+    "excerpt_sha256": "7df2265b9fe0e38c817f6c37a0832d81876b5a38b721145aba999a7341389f33"
   },
   {
     "path": "relatorio/gerar_complementos_termicos.py",
     "sha256": "b90e4e6922674d3e4f3a26cf0ad04975c0d660d8a2b3051d4e8c0b98cfd8e0fb",
-    "lines": 105
+    "lines": 105,
+    "display_mode": "excerpt",
+    "excerpt_path": "relatorio/codigos_apendice/relatorio/gerar_complementos_termicos.py",
+    "display_lines": 72,
+    "omitted_ranges": [
+      [
+        1,
+        15
+      ],
+      [
+        19,
+        24
+      ],
+      [
+        32,
+        33
+      ],
+      [
+        44,
+        45
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        71,
+        71
+      ],
+      [
+        75,
+        75
+      ],
+      [
+        80,
+        80
+      ],
+      [
+        85,
+        90
+      ],
+      [
+        95,
+        98
+      ],
+      [
+        101,
+        105
+      ]
+    ],
+    "excerpt_sha256": "9ffad4c4314a68a1d8f57f7ef0d591f3c7895ad1c747ac77d6e7b8a1f56621bc"
   }
 ]

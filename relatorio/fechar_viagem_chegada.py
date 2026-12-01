@@ -75,7 +75,8 @@ def main():
         ('adotado_0_45',old_port,True,True)]:
         result=reference.replay(times,roof,portable,nodes,22.4,5,True,
             portable_horizontal=horizontal if calendar else None,
-            service_profile_kw=profile if hourly else None)
+            service_profile_kw=profile if hourly else None,
+            laundry_start_hour=9 if hourly else 12)
         trace=result.pop('trace');result['policy']=name
         pd.DataFrame(trace).to_csv(OUT/(name+'.csv'),index=False)
         cases.append(result);traces.append(pd.DataFrame(trace))
@@ -94,7 +95,7 @@ def main():
               'hourly_profile_base_kwh_day':float(profile.sum()),
               'weekly_laundry_kwh':2.29/.9,
               'daily_mean_services_kwh':float(profile.sum()+2.29/.9/7),
-              'weekly_laundry_hours':'wash12-13,dry13-15 on day7',
+              'weekly_laundry_hours':'adopted:wash09-10,dry10-12 on day7;comparisons:uniform weekly pulse12-15',
               'dinner_prepared_before_driving':True,
               'dc_usage_budget': 'cabinet fan16W24h,LED40Wh,pump25Wh,electronics150Wh; within previous600Wh/day LV allocation',
               'source_configuration_sha256': hashlib.sha256((ROOT / 'config/parametros_globais.yaml').read_bytes()).hexdigest(),
@@ -119,7 +120,8 @@ def main():
               'ChegadaChuiDias': fmt(final['elapsed_days']),
               'ChegadaSocMin': fmt(100 * final['minimum_service_soc']),
               'ChegadaSocFinal': fmt(100 * final['soc_s_end']),
-              'ChegadaVolante': fmt(final['totals_kwh_except_drive_h']['drive_h'], 2)}
+              'ChegadaVolante': fmt(final['totals_kwh_except_drive_h']['drive_h'], 2),
+              'ChegadaData':pd.Timestamp(final['date_end']).strftime('%d/%m/%Y')}
     (ROOT / 'relatorio/valores_chegada.tex').write_text(
         '% Gerado por fechar_viagem_chegada.py\n' +
         ''.join('\\newcommand{\\' + key + '}{' + value + '}\n' for key, value in values.items()))

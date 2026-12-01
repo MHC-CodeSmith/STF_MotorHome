@@ -109,7 +109,7 @@ def powers(cache,nodes,step,weather):
     return t,np.array(roof),np.array(port)
 
 
-def replay(t,roof,port,nodes,speed,step,weekly=False,threshold=.38,eta=.9,target=7511.282108637341,extra_service_kw=0,portable_horizontal=None,service_profile_kw=None):
+def replay(t,roof,port,nodes,speed,step,weekly=False,threshold=.38,eta=.9,target=7511.282108637341,extra_service_kw=0,portable_horizontal=None,service_profile_kw=None,laundry_start_hour=12):
     dt=step/60;T=98.;S=14.4;d=0.;rt=9.8;rs=2.88
     c=json.loads((ROOT/'entregas/integrado_maxeon1560_cfd_modificado/parametros_resolvidos.json').read_text())
     p={k:v['value'] for k,v in c['parameters'].items()}
@@ -149,8 +149,8 @@ def replay(t,roof,port,nodes,speed,step,weekly=False,threshold=.38,eta=.9,target
         if service_profile_kw is not None:
             need=float(service_profile_kw[stamp.hour])*dt
             if weekly and day%7==6:
-                need+=(.29/p['eta_inverter']*dt if 12<=hour<13
-                       else (1/p['eta_inverter']*dt if 13<=hour<15 else 0))
+                need+=(.29/p['eta_inverter']*dt if laundry_start_hour<=hour<laundry_start_hour+1
+                       else (1/p['eta_inverter']*dt if laundry_start_hour+1<=hour<laundry_start_hour+3 else 0))
         need+=extra_service_kw*dt
         service_pv=min(pv,max(0,14.4-S+need)/.95)
         service_in=service_pv*.95

@@ -63,6 +63,12 @@ def build(destination):
     code_index = json.loads((REPORT / 'dados_revisao/indice_codigos_anexo.json').read_text())
     for item in code_index:
         path = 'codigos/' + item['path']
+        if path not in files:
+            source = ROOT / item['path']
+            files[path] = source.read_bytes()
+            mapping.append({'source': item['path'], 'target': path,
+                            'source_sha256': item['sha256'],
+                            'package_sha256': hashlib.sha256(files[path]).hexdigest()})
         assert path in files, f'Código ausente: {path}'
         assert hashlib.sha256(files[path]).hexdigest() == item['sha256'], path
     # Include the canonical inputs as useful editable references, without the
@@ -75,6 +81,7 @@ def build(destination):
         ('relatorio/dados_revisao/fechamento_montagem/entradas.json','dados/fechamento_montagem/entradas.json'),
         ('relatorio/dados_revisao/fechamento_montagem/resultados.json','dados/fechamento_montagem/resultados.json'),
         ('relatorio/dados_revisao/fechamento_viagem/resultados.json','dados/fechamento_viagem/resultados.json'),
+        ('relatorio/dados_revisao/potencias_servicos_finais/resultados.json','dados/potencias_servicos_finais/resultados.json'),
     ]:
         files[target] = (ROOT / source).read_bytes()
         mapping.append({'source': source, 'target': target,
@@ -104,11 +111,13 @@ ONDE EDITAR
 
 Este pacote é editorial: as figuras e tabelas estão prontas. Recompilar o
 LaTeX NÃO executa novas simulações nem atualiza automaticamente os números.
-As listagens conservam os bytes e os hashes dos códigos originais; apenas os
+O anexo usa reticências nas partes de apoio dos executores. Esses excertos
+estão em codigos/relatorio/codigos_apendice/. Os arquivos originais completos
+também estão em codigos/, com seus bytes e hashes preservados. Apenas os
 caminhos de leitura do LaTeX foram ajustados para ficarem dentro do projeto.
 As dependências e os dados necessários para reexecutar cálculos estão no
 repositório completo, não neste pacote de edição:
-https://github.com/MHC-CodeSmith/STF_MotorHome/pull/14
+https://github.com/MHC-CodeSmith/STF_MotorHome
 
 Versão limpa, sem destaques amarelos e sem arquivos temporários de compilação.
 Organização, conteúdo, fontes, atribuições, resultados e códigos preservados.

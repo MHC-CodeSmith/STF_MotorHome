@@ -1,0 +1,40 @@
+{
+  "case_count": 768,
+  "scheduled_cases": 504,
+  "inverter_limits": {
+    "w_at_40c": 3700,
+    "va": 5000
+  },
+  "laundry_design": {
+    "nominal_envelope_w": 1500,
+    "assumed_minimum_pf": 0.8,
+    "sensitivity_w": [
+      1300,
+      1500,
+      2000
+    ],
+    "energy_wash_kwh": 0.29,
+    "energy_dry_kwh": 2,
+    "cycle_energy_is_assumed": true,
+    "weekly_hours": "day7,wash09-10,dry10-12",
+    "commercial_120v_unit_selected_for_220v": false
+  },
+  "nominal_schedule_max_w": 2460.6,
+  "nominal_schedule_max_va": 2535.6,
+  "sensitivity_schedule_max_w": 2460.6,
+  "sensitivity_schedule_max_va": 3035.6,
+  "all_scheduled_loads_accepted": true,
+  "weekly_phases_completed": 3,
+  "physical_startup_measurement": false,
+  "reference": {
+    "product": "Splendide WDV2200XCD, RV/Marine,120V",
+    "datasheet_maximum_absorbed_w": 1300,
+    "manual_current_a": 12.5,
+    "urls": [
+      "https://www.splendide.com/downloads/WDV2200XCD_DataSheet.pdf",
+      "https://www.splendide.com/downloads/WDV2200XCD_IOM.pdf"
+    ]
+  },
+  "scope": "Electrical envelope and weekly operating hypothesis of the220V functional model; not certification or measured cycle consumption of the120V comparable.",
+  "configuration_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048"
+}

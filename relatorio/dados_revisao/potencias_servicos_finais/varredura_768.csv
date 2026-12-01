@@ -1,0 +1,769 @@
+laundry_envelope_w,requested,stage,accepted,rejected,w,va
+1300,,0,[],[],0.0,0.0
+1300,,1,[],[],0.0,0.0
+1300,,2,[],[],0.0,0.0
+1300,,3,[],[],0.0,0.0
+1300,lavagem,0,['lavagem'],[],1300.0,1625.0
+1300,lavagem,1,[],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,lavagem,2,[],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,lavagem,3,[],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,hvac,0,['hvac'],[],1364.0,1364.0
+1300,hvac,1,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,hvac,2,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,hvac,3,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"hvac,lavagem",0,['hvac'],"[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",1364.0,1364.0
+1300,"hvac,lavagem",1,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"hvac,lavagem",2,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"hvac,lavagem",3,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,boiler,0,['boiler'],[],500.0,500.0
+1300,boiler,1,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,boiler,2,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,boiler,3,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"boiler,lavagem",0,['boiler'],"[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",500.0,500.0
+1300,"boiler,lavagem",1,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"boiler,lavagem",2,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"boiler,lavagem",3,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"boiler,hvac",0,['boiler'],"[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",500.0,500.0
+1300,"boiler,hvac",1,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"boiler,hvac",2,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"boiler,hvac",3,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"boiler,hvac,lavagem",0,['boiler'],"[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",500.0,500.0
+1300,"boiler,hvac,lavagem",1,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"boiler,hvac,lavagem",2,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"boiler,hvac,lavagem",3,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,cooktop,0,['cooktop'],[],2000.0,2000.0
+1300,cooktop,1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,cooktop,2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,cooktop,3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,lavagem",0,['cooktop'],"[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1300,"cooktop,lavagem",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,lavagem",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,lavagem",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,hvac",0,['cooktop'],"[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1300,"cooktop,hvac",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,hvac",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,hvac",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,hvac,lavagem",0,['cooktop'],"[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1300,"cooktop,hvac,lavagem",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,hvac,lavagem",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,hvac,lavagem",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,boiler",0,['cooktop'],"[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1300,"cooktop,boiler",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,boiler",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,boiler",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,boiler,lavagem",0,['cooktop'],"[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1300,"cooktop,boiler,lavagem",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,boiler,lavagem",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,boiler,lavagem",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,boiler,hvac",0,['cooktop'],"[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1300,"cooktop,boiler,hvac",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,boiler,hvac",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,boiler,hvac",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,boiler,hvac,lavagem",0,['cooktop'],"[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1300,"cooktop,boiler,hvac,lavagem",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,boiler,hvac,lavagem",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"cooktop,boiler,hvac,lavagem",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,tomadas,0,['tomadas'],[],300.0,375.0
+1300,tomadas,1,['tomadas'],[],300.0,375.0
+1300,tomadas,2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,tomadas,3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,lavagem",0,"['tomadas', 'lavagem']",[],1600.0,2000.0
+1300,"tomadas,lavagem",1,['tomadas'],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,hvac",0,"['tomadas', 'hvac']",[],1664.0,1739.0
+1300,"tomadas,hvac",1,['tomadas'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,hvac",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,hvac",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,hvac,lavagem",0,"['tomadas', 'hvac']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",1664.0,1739.0
+1300,"tomadas,hvac,lavagem",1,['tomadas'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,hvac,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,hvac,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,boiler",0,"['tomadas', 'boiler']",[],800.0,875.0
+1300,"tomadas,boiler",1,['tomadas'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,boiler",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,boiler",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,boiler,lavagem",0,"['tomadas', 'boiler']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",800.0,875.0
+1300,"tomadas,boiler,lavagem",1,['tomadas'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,boiler,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,boiler,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,boiler,hvac",0,"['tomadas', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",800.0,875.0
+1300,"tomadas,boiler,hvac",1,['tomadas'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,boiler,hvac",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,boiler,hvac",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,boiler,hvac,lavagem",0,"['tomadas', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",800.0,875.0
+1300,"tomadas,boiler,hvac,lavagem",1,['tomadas'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,boiler,hvac,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,boiler,hvac,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop",0,"['tomadas', 'cooktop']",[],2300.0,2375.0
+1300,"tomadas,cooktop",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,cooktop",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,lavagem",0,"['tomadas', 'cooktop']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1300,"tomadas,cooktop,lavagem",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,cooktop,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,hvac",0,"['tomadas', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1300,"tomadas,cooktop,hvac",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,cooktop,hvac",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,hvac",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,hvac,lavagem",0,"['tomadas', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1300,"tomadas,cooktop,hvac,lavagem",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,cooktop,hvac,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,hvac,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,boiler",0,"['tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1300,"tomadas,cooktop,boiler",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,cooktop,boiler",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,boiler",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,boiler,lavagem",0,"['tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1300,"tomadas,cooktop,boiler,lavagem",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,cooktop,boiler,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,boiler,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,boiler,hvac",0,"['tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1300,"tomadas,cooktop,boiler,hvac",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,cooktop,boiler,hvac",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,boiler,hvac",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,boiler,hvac,lavagem",0,"['tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1300,"tomadas,cooktop,boiler,hvac,lavagem",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1300,"tomadas,cooktop,boiler,hvac,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"tomadas,cooktop,boiler,hvac,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,geladeira,0,['geladeira'],[],160.6,160.6
+1300,geladeira,1,['geladeira'],[],160.6,160.6
+1300,geladeira,2,['geladeira'],[],160.6,160.6
+1300,geladeira,3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,lavagem",0,"['geladeira', 'lavagem']",[],1460.6,1785.6
+1300,"geladeira,lavagem",1,['geladeira'],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,lavagem",2,['geladeira'],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,hvac",0,"['geladeira', 'hvac']",[],1524.6,1524.6
+1300,"geladeira,hvac",1,['geladeira'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,hvac",2,['geladeira'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,hvac,lavagem",0,"['geladeira', 'hvac']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",1524.6,1524.6
+1300,"geladeira,hvac,lavagem",1,['geladeira'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,hvac,lavagem",2,['geladeira'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,boiler",0,"['geladeira', 'boiler']",[],660.6,660.6
+1300,"geladeira,boiler",1,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,boiler",2,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,boiler",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,boiler,lavagem",0,"['geladeira', 'boiler']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",660.6,660.6
+1300,"geladeira,boiler,lavagem",1,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,boiler,lavagem",2,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,boiler,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,boiler,hvac",0,"['geladeira', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",660.6,660.6
+1300,"geladeira,boiler,hvac",1,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,boiler,hvac",2,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,boiler,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,boiler,hvac,lavagem",0,"['geladeira', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",660.6,660.6
+1300,"geladeira,boiler,hvac,lavagem",1,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,boiler,hvac,lavagem",2,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,boiler,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,cooktop",0,"['geladeira', 'cooktop']",[],2160.6,2160.6
+1300,"geladeira,cooktop",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,cooktop,lavagem",0,"['geladeira', 'cooktop']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1300,"geladeira,cooktop,lavagem",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,lavagem",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,cooktop,hvac",0,"['geladeira', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1300,"geladeira,cooktop,hvac",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,hvac",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,cooktop,hvac,lavagem",0,"['geladeira', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1300,"geladeira,cooktop,hvac,lavagem",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,hvac,lavagem",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,cooktop,boiler",0,"['geladeira', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1300,"geladeira,cooktop,boiler",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,boiler",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,boiler",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,cooktop,boiler,lavagem",0,"['geladeira', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1300,"geladeira,cooktop,boiler,lavagem",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,boiler,lavagem",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,boiler,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,cooktop,boiler,hvac",0,"['geladeira', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1300,"geladeira,cooktop,boiler,hvac",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,boiler,hvac",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,boiler,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,cooktop,boiler,hvac,lavagem",0,"['geladeira', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1300,"geladeira,cooktop,boiler,hvac,lavagem",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,boiler,hvac,lavagem",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,cooktop,boiler,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas",0,"['geladeira', 'tomadas']",[],460.6,535.6
+1300,"geladeira,tomadas",1,"['geladeira', 'tomadas']",[],460.6,535.6
+1300,"geladeira,tomadas",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,lavagem",0,"['geladeira', 'tomadas', 'lavagem']",[],1760.6,2160.6
+1300,"geladeira,tomadas,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,hvac",0,"['geladeira', 'tomadas', 'hvac']",[],1824.6,1899.6
+1300,"geladeira,tomadas,hvac",1,"['geladeira', 'tomadas']","[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,hvac",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,hvac,lavagem",0,"['geladeira', 'tomadas', 'hvac']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",1824.6,1899.6
+1300,"geladeira,tomadas,hvac,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,hvac,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,boiler",0,"['geladeira', 'tomadas', 'boiler']",[],960.6,1035.6
+1300,"geladeira,tomadas,boiler",1,"['geladeira', 'tomadas']","[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,boiler",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,boiler",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,boiler,lavagem",0,"['geladeira', 'tomadas', 'boiler']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",960.6,1035.6
+1300,"geladeira,tomadas,boiler,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,boiler,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,boiler,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,boiler,hvac",0,"['geladeira', 'tomadas', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",960.6,1035.6
+1300,"geladeira,tomadas,boiler,hvac",1,"['geladeira', 'tomadas']","[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,boiler,hvac",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,boiler,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,boiler,hvac,lavagem",0,"['geladeira', 'tomadas', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",960.6,1035.6
+1300,"geladeira,tomadas,boiler,hvac,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,boiler,hvac,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,boiler,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,cooktop",0,"['geladeira', 'tomadas', 'cooktop']",[],2460.6,2535.6
+1300,"geladeira,tomadas,cooktop",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,cooktop",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,cooktop",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,cooktop,lavagem",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1300,"geladeira,tomadas,cooktop,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,cooktop,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,cooktop,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,cooktop,hvac",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1300,"geladeira,tomadas,cooktop,hvac",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,cooktop,hvac",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,cooktop,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,cooktop,hvac,lavagem",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1300,"geladeira,tomadas,cooktop,hvac,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,cooktop,hvac,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,cooktop,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,cooktop,boiler",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1300,"geladeira,tomadas,cooktop,boiler",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,cooktop,boiler",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,cooktop,boiler",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,cooktop,boiler,lavagem",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1300,"geladeira,tomadas,cooktop,boiler,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,cooktop,boiler,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,cooktop,boiler,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,cooktop,boiler,hvac",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1300,"geladeira,tomadas,cooktop,boiler,hvac",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,cooktop,boiler,hvac",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,cooktop,boiler,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1300,"geladeira,tomadas,cooktop,boiler,hvac,lavagem",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1300,"geladeira,tomadas,cooktop,boiler,hvac,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1300,"geladeira,tomadas,cooktop,boiler,hvac,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1300,"geladeira,tomadas,cooktop,boiler,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,,0,[],[],0.0,0.0
+1500,,1,[],[],0.0,0.0
+1500,,2,[],[],0.0,0.0
+1500,,3,[],[],0.0,0.0
+1500,lavagem,0,['lavagem'],[],1500.0,1875.0
+1500,lavagem,1,[],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,lavagem,2,[],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,lavagem,3,[],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,hvac,0,['hvac'],[],1364.0,1364.0
+1500,hvac,1,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,hvac,2,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,hvac,3,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"hvac,lavagem",0,['hvac'],"[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",1364.0,1364.0
+1500,"hvac,lavagem",1,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"hvac,lavagem",2,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"hvac,lavagem",3,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,boiler,0,['boiler'],[],500.0,500.0
+1500,boiler,1,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,boiler,2,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,boiler,3,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"boiler,lavagem",0,['boiler'],"[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",500.0,500.0
+1500,"boiler,lavagem",1,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"boiler,lavagem",2,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"boiler,lavagem",3,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"boiler,hvac",0,['boiler'],"[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",500.0,500.0
+1500,"boiler,hvac",1,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"boiler,hvac",2,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"boiler,hvac",3,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"boiler,hvac,lavagem",0,['boiler'],"[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",500.0,500.0
+1500,"boiler,hvac,lavagem",1,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"boiler,hvac,lavagem",2,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"boiler,hvac,lavagem",3,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,cooktop,0,['cooktop'],[],2000.0,2000.0
+1500,cooktop,1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,cooktop,2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,cooktop,3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,lavagem",0,['cooktop'],"[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1500,"cooktop,lavagem",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,lavagem",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,lavagem",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,hvac",0,['cooktop'],"[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1500,"cooktop,hvac",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,hvac",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,hvac",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,hvac,lavagem",0,['cooktop'],"[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1500,"cooktop,hvac,lavagem",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,hvac,lavagem",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,hvac,lavagem",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,boiler",0,['cooktop'],"[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1500,"cooktop,boiler",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,boiler",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,boiler",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,boiler,lavagem",0,['cooktop'],"[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1500,"cooktop,boiler,lavagem",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,boiler,lavagem",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,boiler,lavagem",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,boiler,hvac",0,['cooktop'],"[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1500,"cooktop,boiler,hvac",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,boiler,hvac",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,boiler,hvac",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,boiler,hvac,lavagem",0,['cooktop'],"[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+1500,"cooktop,boiler,hvac,lavagem",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,boiler,hvac,lavagem",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"cooktop,boiler,hvac,lavagem",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,tomadas,0,['tomadas'],[],300.0,375.0
+1500,tomadas,1,['tomadas'],[],300.0,375.0
+1500,tomadas,2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,tomadas,3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,lavagem",0,"['tomadas', 'lavagem']",[],1800.0,2250.0
+1500,"tomadas,lavagem",1,['tomadas'],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,hvac",0,"['tomadas', 'hvac']",[],1664.0,1739.0
+1500,"tomadas,hvac",1,['tomadas'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,hvac",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,hvac",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,hvac,lavagem",0,"['tomadas', 'hvac']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",1664.0,1739.0
+1500,"tomadas,hvac,lavagem",1,['tomadas'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,hvac,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,hvac,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,boiler",0,"['tomadas', 'boiler']",[],800.0,875.0
+1500,"tomadas,boiler",1,['tomadas'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,boiler",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,boiler",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,boiler,lavagem",0,"['tomadas', 'boiler']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",800.0,875.0
+1500,"tomadas,boiler,lavagem",1,['tomadas'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,boiler,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,boiler,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,boiler,hvac",0,"['tomadas', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",800.0,875.0
+1500,"tomadas,boiler,hvac",1,['tomadas'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,boiler,hvac",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,boiler,hvac",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,boiler,hvac,lavagem",0,"['tomadas', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",800.0,875.0
+1500,"tomadas,boiler,hvac,lavagem",1,['tomadas'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,boiler,hvac,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,boiler,hvac,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop",0,"['tomadas', 'cooktop']",[],2300.0,2375.0
+1500,"tomadas,cooktop",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,cooktop",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,lavagem",0,"['tomadas', 'cooktop']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1500,"tomadas,cooktop,lavagem",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,cooktop,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,hvac",0,"['tomadas', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1500,"tomadas,cooktop,hvac",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,cooktop,hvac",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,hvac",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,hvac,lavagem",0,"['tomadas', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1500,"tomadas,cooktop,hvac,lavagem",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,cooktop,hvac,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,hvac,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,boiler",0,"['tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1500,"tomadas,cooktop,boiler",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,cooktop,boiler",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,boiler",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,boiler,lavagem",0,"['tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1500,"tomadas,cooktop,boiler,lavagem",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,cooktop,boiler,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,boiler,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,boiler,hvac",0,"['tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1500,"tomadas,cooktop,boiler,hvac",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,cooktop,boiler,hvac",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,boiler,hvac",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,boiler,hvac,lavagem",0,"['tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+1500,"tomadas,cooktop,boiler,hvac,lavagem",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+1500,"tomadas,cooktop,boiler,hvac,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"tomadas,cooktop,boiler,hvac,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,geladeira,0,['geladeira'],[],160.6,160.6
+1500,geladeira,1,['geladeira'],[],160.6,160.6
+1500,geladeira,2,['geladeira'],[],160.6,160.6
+1500,geladeira,3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,lavagem",0,"['geladeira', 'lavagem']",[],1660.6,2035.6
+1500,"geladeira,lavagem",1,['geladeira'],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,lavagem",2,['geladeira'],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,hvac",0,"['geladeira', 'hvac']",[],1524.6,1524.6
+1500,"geladeira,hvac",1,['geladeira'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,hvac",2,['geladeira'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,hvac,lavagem",0,"['geladeira', 'hvac']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",1524.6,1524.6
+1500,"geladeira,hvac,lavagem",1,['geladeira'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,hvac,lavagem",2,['geladeira'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,boiler",0,"['geladeira', 'boiler']",[],660.6,660.6
+1500,"geladeira,boiler",1,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,boiler",2,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,boiler",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,boiler,lavagem",0,"['geladeira', 'boiler']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",660.6,660.6
+1500,"geladeira,boiler,lavagem",1,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,boiler,lavagem",2,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,boiler,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,boiler,hvac",0,"['geladeira', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",660.6,660.6
+1500,"geladeira,boiler,hvac",1,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,boiler,hvac",2,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,boiler,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,boiler,hvac,lavagem",0,"['geladeira', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",660.6,660.6
+1500,"geladeira,boiler,hvac,lavagem",1,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,boiler,hvac,lavagem",2,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,boiler,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,cooktop",0,"['geladeira', 'cooktop']",[],2160.6,2160.6
+1500,"geladeira,cooktop",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,cooktop,lavagem",0,"['geladeira', 'cooktop']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1500,"geladeira,cooktop,lavagem",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,lavagem",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,cooktop,hvac",0,"['geladeira', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1500,"geladeira,cooktop,hvac",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,hvac",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,cooktop,hvac,lavagem",0,"['geladeira', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1500,"geladeira,cooktop,hvac,lavagem",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,hvac,lavagem",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,cooktop,boiler",0,"['geladeira', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1500,"geladeira,cooktop,boiler",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,boiler",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,boiler",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,cooktop,boiler,lavagem",0,"['geladeira', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1500,"geladeira,cooktop,boiler,lavagem",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,boiler,lavagem",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,boiler,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,cooktop,boiler,hvac",0,"['geladeira', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1500,"geladeira,cooktop,boiler,hvac",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,boiler,hvac",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,boiler,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,cooktop,boiler,hvac,lavagem",0,"['geladeira', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+1500,"geladeira,cooktop,boiler,hvac,lavagem",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,boiler,hvac,lavagem",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,cooktop,boiler,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas",0,"['geladeira', 'tomadas']",[],460.6,535.6
+1500,"geladeira,tomadas",1,"['geladeira', 'tomadas']",[],460.6,535.6
+1500,"geladeira,tomadas",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,lavagem",0,"['geladeira', 'tomadas', 'lavagem']",[],1960.6,2410.6
+1500,"geladeira,tomadas,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,hvac",0,"['geladeira', 'tomadas', 'hvac']",[],1824.6,1899.6
+1500,"geladeira,tomadas,hvac",1,"['geladeira', 'tomadas']","[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,hvac",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,hvac,lavagem",0,"['geladeira', 'tomadas', 'hvac']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",1824.6,1899.6
+1500,"geladeira,tomadas,hvac,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,hvac,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,boiler",0,"['geladeira', 'tomadas', 'boiler']",[],960.6,1035.6
+1500,"geladeira,tomadas,boiler",1,"['geladeira', 'tomadas']","[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,boiler",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,boiler",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,boiler,lavagem",0,"['geladeira', 'tomadas', 'boiler']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",960.6,1035.6
+1500,"geladeira,tomadas,boiler,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,boiler,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,boiler,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,boiler,hvac",0,"['geladeira', 'tomadas', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",960.6,1035.6
+1500,"geladeira,tomadas,boiler,hvac",1,"['geladeira', 'tomadas']","[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,boiler,hvac",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,boiler,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,boiler,hvac,lavagem",0,"['geladeira', 'tomadas', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",960.6,1035.6
+1500,"geladeira,tomadas,boiler,hvac,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,boiler,hvac,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,boiler,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,cooktop",0,"['geladeira', 'tomadas', 'cooktop']",[],2460.6,2535.6
+1500,"geladeira,tomadas,cooktop",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,cooktop",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,cooktop",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,cooktop,lavagem",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1500,"geladeira,tomadas,cooktop,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,cooktop,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,cooktop,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,cooktop,hvac",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1500,"geladeira,tomadas,cooktop,hvac",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,cooktop,hvac",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,cooktop,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,cooktop,hvac,lavagem",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1500,"geladeira,tomadas,cooktop,hvac,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,cooktop,hvac,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,cooktop,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,cooktop,boiler",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1500,"geladeira,tomadas,cooktop,boiler",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,cooktop,boiler",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,cooktop,boiler",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,cooktop,boiler,lavagem",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1500,"geladeira,tomadas,cooktop,boiler,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,cooktop,boiler,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,cooktop,boiler,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,cooktop,boiler,hvac",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1500,"geladeira,tomadas,cooktop,boiler,hvac",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,cooktop,boiler,hvac",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,cooktop,boiler,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+1500,"geladeira,tomadas,cooktop,boiler,hvac,lavagem",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+1500,"geladeira,tomadas,cooktop,boiler,hvac,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+1500,"geladeira,tomadas,cooktop,boiler,hvac,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+1500,"geladeira,tomadas,cooktop,boiler,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,,0,[],[],0.0,0.0
+2000,,1,[],[],0.0,0.0
+2000,,2,[],[],0.0,0.0
+2000,,3,[],[],0.0,0.0
+2000,lavagem,0,['lavagem'],[],2000.0,2500.0
+2000,lavagem,1,[],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,lavagem,2,[],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,lavagem,3,[],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,hvac,0,['hvac'],[],1364.0,1364.0
+2000,hvac,1,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,hvac,2,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,hvac,3,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"hvac,lavagem",0,['hvac'],"[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",1364.0,1364.0
+2000,"hvac,lavagem",1,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"hvac,lavagem",2,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"hvac,lavagem",3,[],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,boiler,0,['boiler'],[],500.0,500.0
+2000,boiler,1,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,boiler,2,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,boiler,3,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"boiler,lavagem",0,['boiler'],"[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",500.0,500.0
+2000,"boiler,lavagem",1,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"boiler,lavagem",2,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"boiler,lavagem",3,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"boiler,hvac",0,['boiler'],"[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",500.0,500.0
+2000,"boiler,hvac",1,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"boiler,hvac",2,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"boiler,hvac",3,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"boiler,hvac,lavagem",0,['boiler'],"[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",500.0,500.0
+2000,"boiler,hvac,lavagem",1,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"boiler,hvac,lavagem",2,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"boiler,hvac,lavagem",3,[],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,cooktop,0,['cooktop'],[],2000.0,2000.0
+2000,cooktop,1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,cooktop,2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,cooktop,3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,lavagem",0,['cooktop'],"[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+2000,"cooktop,lavagem",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,lavagem",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,lavagem",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,hvac",0,['cooktop'],"[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+2000,"cooktop,hvac",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,hvac",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,hvac",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,hvac,lavagem",0,['cooktop'],"[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+2000,"cooktop,hvac,lavagem",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,hvac,lavagem",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,hvac,lavagem",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,boiler",0,['cooktop'],"[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+2000,"cooktop,boiler",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,boiler",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,boiler",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,boiler,lavagem",0,['cooktop'],"[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+2000,"cooktop,boiler,lavagem",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,boiler,lavagem",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,boiler,lavagem",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,boiler,hvac",0,['cooktop'],"[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+2000,"cooktop,boiler,hvac",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,boiler,hvac",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,boiler,hvac",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,boiler,hvac,lavagem",0,['cooktop'],"[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2000.0,2000.0
+2000,"cooktop,boiler,hvac,lavagem",1,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,boiler,hvac,lavagem",2,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"cooktop,boiler,hvac,lavagem",3,[],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,tomadas,0,['tomadas'],[],300.0,375.0
+2000,tomadas,1,['tomadas'],[],300.0,375.0
+2000,tomadas,2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,tomadas,3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,lavagem",0,"['tomadas', 'lavagem']",[],2300.0,2875.0
+2000,"tomadas,lavagem",1,['tomadas'],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,hvac",0,"['tomadas', 'hvac']",[],1664.0,1739.0
+2000,"tomadas,hvac",1,['tomadas'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,hvac",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,hvac",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,hvac,lavagem",0,"['tomadas', 'hvac']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",1664.0,1739.0
+2000,"tomadas,hvac,lavagem",1,['tomadas'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,hvac,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,hvac,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,boiler",0,"['tomadas', 'boiler']",[],800.0,875.0
+2000,"tomadas,boiler",1,['tomadas'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,boiler",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,boiler",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,boiler,lavagem",0,"['tomadas', 'boiler']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",800.0,875.0
+2000,"tomadas,boiler,lavagem",1,['tomadas'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,boiler,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,boiler,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,boiler,hvac",0,"['tomadas', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",800.0,875.0
+2000,"tomadas,boiler,hvac",1,['tomadas'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,boiler,hvac",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,boiler,hvac",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,boiler,hvac,lavagem",0,"['tomadas', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",800.0,875.0
+2000,"tomadas,boiler,hvac,lavagem",1,['tomadas'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,boiler,hvac,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,boiler,hvac,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop",0,"['tomadas', 'cooktop']",[],2300.0,2375.0
+2000,"tomadas,cooktop",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,cooktop",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,lavagem",0,"['tomadas', 'cooktop']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+2000,"tomadas,cooktop,lavagem",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,cooktop,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,hvac",0,"['tomadas', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+2000,"tomadas,cooktop,hvac",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,cooktop,hvac",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,hvac",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,hvac,lavagem",0,"['tomadas', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+2000,"tomadas,cooktop,hvac,lavagem",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,cooktop,hvac,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,hvac,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,boiler",0,"['tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+2000,"tomadas,cooktop,boiler",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,cooktop,boiler",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,boiler",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,boiler,lavagem",0,"['tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+2000,"tomadas,cooktop,boiler,lavagem",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,cooktop,boiler,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,boiler,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,boiler,hvac",0,"['tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+2000,"tomadas,cooktop,boiler,hvac",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,cooktop,boiler,hvac",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,boiler,hvac",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,boiler,hvac,lavagem",0,"['tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2300.0,2375.0
+2000,"tomadas,cooktop,boiler,hvac,lavagem",1,['tomadas'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",300.0,375.0
+2000,"tomadas,cooktop,boiler,hvac,lavagem",2,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"tomadas,cooktop,boiler,hvac,lavagem",3,[],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,geladeira,0,['geladeira'],[],160.6,160.6
+2000,geladeira,1,['geladeira'],[],160.6,160.6
+2000,geladeira,2,['geladeira'],[],160.6,160.6
+2000,geladeira,3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,lavagem",0,"['geladeira', 'lavagem']",[],2160.6,2660.6
+2000,"geladeira,lavagem",1,['geladeira'],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,lavagem",2,['geladeira'],"[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,hvac",0,"['geladeira', 'hvac']",[],1524.6,1524.6
+2000,"geladeira,hvac",1,['geladeira'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,hvac",2,['geladeira'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,hvac,lavagem",0,"['geladeira', 'hvac']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",1524.6,1524.6
+2000,"geladeira,hvac,lavagem",1,['geladeira'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,hvac,lavagem",2,['geladeira'],"[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,boiler",0,"['geladeira', 'boiler']",[],660.6,660.6
+2000,"geladeira,boiler",1,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,boiler",2,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,boiler",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,boiler,lavagem",0,"['geladeira', 'boiler']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",660.6,660.6
+2000,"geladeira,boiler,lavagem",1,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,boiler,lavagem",2,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,boiler,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,boiler,hvac",0,"['geladeira', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",660.6,660.6
+2000,"geladeira,boiler,hvac",1,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,boiler,hvac",2,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,boiler,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,boiler,hvac,lavagem",0,"['geladeira', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",660.6,660.6
+2000,"geladeira,boiler,hvac,lavagem",1,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,boiler,hvac,lavagem",2,['geladeira'],"[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,boiler,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,cooktop",0,"['geladeira', 'cooktop']",[],2160.6,2160.6
+2000,"geladeira,cooktop",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,cooktop,lavagem",0,"['geladeira', 'cooktop']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+2000,"geladeira,cooktop,lavagem",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,lavagem",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,cooktop,hvac",0,"['geladeira', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+2000,"geladeira,cooktop,hvac",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,hvac",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,cooktop,hvac,lavagem",0,"['geladeira', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+2000,"geladeira,cooktop,hvac,lavagem",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,hvac,lavagem",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,cooktop,boiler",0,"['geladeira', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+2000,"geladeira,cooktop,boiler",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,boiler",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,boiler",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,cooktop,boiler,lavagem",0,"['geladeira', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+2000,"geladeira,cooktop,boiler,lavagem",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,boiler,lavagem",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,boiler,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,cooktop,boiler,hvac",0,"['geladeira', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+2000,"geladeira,cooktop,boiler,hvac",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,boiler,hvac",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,boiler,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,cooktop,boiler,hvac,lavagem",0,"['geladeira', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2160.6,2160.6
+2000,"geladeira,cooktop,boiler,hvac,lavagem",1,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,boiler,hvac,lavagem",2,['geladeira'],"[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,cooktop,boiler,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas",0,"['geladeira', 'tomadas']",[],460.6,535.6
+2000,"geladeira,tomadas",1,"['geladeira', 'tomadas']",[],460.6,535.6
+2000,"geladeira,tomadas",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,lavagem",0,"['geladeira', 'tomadas', 'lavagem']",[],2460.6,3035.6
+2000,"geladeira,tomadas,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,hvac",0,"['geladeira', 'tomadas', 'hvac']",[],1824.6,1899.6
+2000,"geladeira,tomadas,hvac",1,"['geladeira', 'tomadas']","[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,hvac",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,hvac,lavagem",0,"['geladeira', 'tomadas', 'hvac']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",1824.6,1899.6
+2000,"geladeira,tomadas,hvac,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,hvac,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,boiler",0,"['geladeira', 'tomadas', 'boiler']",[],960.6,1035.6
+2000,"geladeira,tomadas,boiler",1,"['geladeira', 'tomadas']","[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,boiler",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,boiler",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,boiler,lavagem",0,"['geladeira', 'tomadas', 'boiler']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",960.6,1035.6
+2000,"geladeira,tomadas,boiler,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,boiler,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,boiler,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,boiler,hvac",0,"['geladeira', 'tomadas', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",960.6,1035.6
+2000,"geladeira,tomadas,boiler,hvac",1,"['geladeira', 'tomadas']","[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,boiler,hvac",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,boiler,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,boiler,hvac,lavagem",0,"['geladeira', 'tomadas', 'boiler']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",960.6,1035.6
+2000,"geladeira,tomadas,boiler,hvac,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,boiler,hvac,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,boiler,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,cooktop",0,"['geladeira', 'tomadas', 'cooktop']",[],2460.6,2535.6
+2000,"geladeira,tomadas,cooktop",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,cooktop",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,cooktop",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,cooktop,lavagem",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+2000,"geladeira,tomadas,cooktop,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,cooktop,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,cooktop,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,cooktop,hvac",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+2000,"geladeira,tomadas,cooktop,hvac",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,cooktop,hvac",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,cooktop,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,cooktop,hvac,lavagem",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+2000,"geladeira,tomadas,cooktop,hvac,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,cooktop,hvac,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,cooktop,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,cooktop,boiler",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+2000,"geladeira,tomadas,cooktop,boiler",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,cooktop,boiler",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,cooktop,boiler",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,cooktop,boiler,lavagem",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+2000,"geladeira,tomadas,cooktop,boiler,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,cooktop,boiler,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,cooktop,boiler,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,cooktop,boiler,hvac",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+2000,"geladeira,tomadas,cooktop,boiler,hvac",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,cooktop,boiler,hvac",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,cooktop,boiler,hvac",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0
+2000,"geladeira,tomadas,cooktop,boiler,hvac,lavagem",0,"['geladeira', 'tomadas', 'cooktop']","[{'id': 'boiler', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'hvac', 'reason': 'intertravamento_grandes_cargas'}, {'id': 'lavagem', 'reason': 'intertravamento_grandes_cargas'}]",2460.6,2535.6
+2000,"geladeira,tomadas,cooktop,boiler,hvac,lavagem",1,"['geladeira', 'tomadas']","[{'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",460.6,535.6
+2000,"geladeira,tomadas,cooktop,boiler,hvac,lavagem",2,['geladeira'],"[{'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",160.6,160.6
+2000,"geladeira,tomadas,cooktop,boiler,hvac,lavagem",3,[],"[{'id': 'geladeira', 'reason': 'estagio_SOC_BMS'}, {'id': 'tomadas', 'reason': 'estagio_SOC_BMS'}, {'id': 'cooktop', 'reason': 'estagio_SOC_BMS'}, {'id': 'boiler', 'reason': 'estagio_SOC_BMS'}, {'id': 'hvac', 'reason': 'estagio_SOC_BMS'}, {'id': 'lavagem', 'reason': 'estagio_SOC_BMS'}]",0.0,0.0

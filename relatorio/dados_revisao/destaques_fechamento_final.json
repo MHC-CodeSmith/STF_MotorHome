@@ -1,0 +1,17 @@
+{
+  "scope": "Somente fechamento posterior à PR14, comparado à main11e8bfc",
+  "base_commit": "11e8bfc8f537f54966cfc4c06cf8792718e5b57d",
+  "base_pdf_sha256": "bb830b940c9940b97066a420bf12f70790d1bc19aafb1a4f086416c08049ae88",
+  "revised_pdf_sha256": "61c7f453ae050959825e5da2dece4e964d4cfc785f63c59eaf379d8c4b426dc6",
+  "output_pdf_sha256": "5b39bc742b3d997f66664ceff50687740208ddd350ee7296290072a2b865db74",
+  "pages": 136,
+  "comparison_tokens_before_moved_text_filter": 4754,
+  "highlighted_tokens": 4502,
+  "highlight_annotations": 275,
+  "changed_figure_frames": 2,
+  "historical_annotations_retained": 0,
+  "front_matter_highlighted": false,
+  "unchanged_moved_text_highlighted": false,
+  "method": "Ordered word diff; line-wrap dehyphenation; exclusion of unchanged sequences of at least eight words anywhere in the baseline. Not a semantic or source-code diff.",
+  "deletions": "Consultar Aurora_Solar_Antes_e_Depois.pdf e o diff do fechamento final."
+}

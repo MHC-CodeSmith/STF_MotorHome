@@ -1,10 +1,15 @@
 
 \clearpage\section{Códigos utilizados nas simulações}\label{anexo:codigos}
 Este anexo atende à exigência do enunciado de incluir os códigos no próprio
-relatório. As listagens são lidas diretamente dos arquivos utilizados; cada
-entrada informa seu caminho e o início do SHA-256. O pacote de fontes acompanha
-também a configuração completa, dados, dependências e históricos, permitindo
-copiar os arquivos sem depender da extração do PDF.
+relatório. Os núcleos numéricos e os dicionários CFD são apresentados integralmente.
+Nos executores de apoio, \texttt{...} substitui trechos de importação,
+configuração de gráficos, mensagens e exportação de arquivos; equações,
+parâmetros, balanços e decisões de cálculo são preservados. Esses excertos
+são para leitura, não arquivos autossuficientes de execução; sua numeração
+de linhas é editorial. Cada entrada
+informa o caminho e o início do SHA-256 do arquivo completo. Os originais
+integrais, a configuração e os dados acompanham o pacote de fontes e
+permanecem no repositório, sem depender da extração do PDF.
 
 O cenário é \texttt{maxeon1560\_cfd\_modificado\_20261130}; as entradas
 resolvidas estão em \path{entregas/integrado_maxeon1560_cfd_modificado/parametros_resolvidos.json}.
@@ -31,167 +36,199 @@ Item & Modelo e arquivos principais \\\midrule
 \FloatBarrier\Needspace{8\baselineskip}\subsection{Referência e reprodução}
 \subsubsection*{Caminho único dos resultados}
 \noindent\path{relatorio/referencia_atual.py}\par
-\noindent{\footnotesize SHA-256: \texttt{92143981ac3e2939} (prefixo).}\par
-\lstinputlisting[language=Python]{../relatorio/referencia_atual.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{92143981ac3e2939} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/relatorio/referencia_atual.py}
 \subsubsection*{Cadeia dos recálculos}
 \noindent\path{scripts/recalcular_referencia_unica.py}\par
-\noindent{\footnotesize SHA-256: \texttt{340b6734339f2e7d} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/recalcular_referencia_unica.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{340b6734339f2e7d} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/recalcular_referencia_unica.py}
 \subsubsection*{Resolução do cenário canônico}
 \noindent\path{src/motorhome/cenarios.py}\par
-\noindent{\footnotesize SHA-256: \texttt{467109b69c7029f0} (prefixo).}\par
-\lstinputlisting[language=Python]{../src/motorhome/cenarios.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{467109b69c7029f0} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/src/motorhome/cenarios.py}
 \subsubsection*{Ambiente local do OpenFOAM}
 \noindent\path{scripts/executar_openfoam.py}\par
-\noindent{\footnotesize SHA-256: \texttt{6dd98c1beb0c4998} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/executar_openfoam.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{6dd98c1beb0c4998} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/executar_openfoam.py}
 
 \FloatBarrier\Needspace{8\baselineskip}\subsection{Aerodinâmica — item 19}
 \subsubsection*{controlDict}
 \noindent\path{relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/controlDict}\par
-\noindent{\footnotesize SHA-256: \texttt{654f3dcde89aefda} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{654f3dcde89aefda} (prefixo).}\par
 \lstinputlisting[language={}]{../relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/controlDict}
 \subsubsection*{fvSchemes}
 \noindent\path{relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/fvSchemes}\par
-\noindent{\footnotesize SHA-256: \texttt{e77b511554a01e7c} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{e77b511554a01e7c} (prefixo).}\par
 \lstinputlisting[language={}]{../relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/fvSchemes}
 \subsubsection*{fvSolution}
 \noindent\path{relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/fvSolution}\par
-\noindent{\footnotesize SHA-256: \texttt{13f611af400dfc72} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{13f611af400dfc72} (prefixo).}\par
 \lstinputlisting[language={}]{../relatorio/dados_revisao/cfd_preliminar_2026-11-30/02_modificado_b_com_paineis/high_order/fvSolution}
 \subsubsection*{Integração independente das superfícies}
 \noindent\path{relatorio/auditar_forcas_cfd.py}\par
-\noindent{\footnotesize SHA-256: \texttt{0b7ccc1289237190} (prefixo).}\par
-\lstinputlisting[language=Python]{../relatorio/auditar_forcas_cfd.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{0b7ccc1289237190} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/relatorio/auditar_forcas_cfd.py}
 \subsubsection*{Médias e critérios de verificação}
 \noindent\path{relatorio/revisar_cfd_preliminar.py}\par
-\noindent{\footnotesize SHA-256: \texttt{bce85ecd7798edf7} (prefixo).}\par
-\lstinputlisting[language=Python]{../relatorio/revisar_cfd_preliminar.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{bce85ecd7798edf7} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/relatorio/revisar_cfd_preliminar.py}
 
 \FloatBarrier\Needspace{8\baselineskip}\subsection{Solar, consumo, despacho e viagem — itens 25 a 29}
 \subsubsection*{solar}
 \noindent\path{src/motorhome/solar.py}\par
-\noindent{\footnotesize SHA-256: \texttt{fc3ec7ead5d0e7ba} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{fc3ec7ead5d0e7ba} (prefixo).}\par
 \lstinputlisting[language=Python]{../src/motorhome/solar.py}
 \subsubsection*{reconciliacao}
 \noindent\path{src/motorhome/reconciliacao.py}\par
-\noindent{\footnotesize SHA-256: \texttt{2ba4cab46d02bd2a} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{2ba4cab46d02bd2a} (prefixo).}\par
 \lstinputlisting[language=Python]{../src/motorhome/reconciliacao.py}
 \subsubsection*{despacho\_diario}
 \noindent\path{src/motorhome/despacho_diario.py}\par
-\noindent{\footnotesize SHA-256: \texttt{10cd0122a1e41f47} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{10cd0122a1e41f47} (prefixo).}\par
 \lstinputlisting[language=Python]{../src/motorhome/despacho_diario.py}
 \subsubsection*{desenvolver\_energia\_sistemas}
 \noindent\path{scripts/desenvolver_energia_sistemas.py}\par
-\noindent{\footnotesize SHA-256: \texttt{78c873b2820792ad} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/desenvolver_energia_sistemas.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{78c873b2820792ad} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/desenvolver_energia_sistemas.py}
 \subsubsection*{desenvolver\_despacho\_i25}
 \noindent\path{scripts/desenvolver_despacho_i25.py}\par
-\noindent{\footnotesize SHA-256: \texttt{9af76492e0dcbce8} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/desenvolver_despacho_i25.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{9af76492e0dcbce8} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/desenvolver_despacho_i25.py}
 \subsubsection*{fechar\_i29\_velocidade}
 \noindent\path{scripts/fechar_i29_velocidade.py}\par
-\noindent{\footnotesize SHA-256: \texttt{0db98a96b4f68c10} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/fechar_i29_velocidade.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{0db98a96b4f68c10} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/fechar_i29_velocidade.py}
 \subsubsection*{desenvolver\_mecanica\_termica}
 \noindent\path{scripts/desenvolver_mecanica_termica.py}\par
-\noindent{\footnotesize SHA-256: \texttt{c8235ea535ceb363} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/desenvolver_mecanica_termica.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{c8235ea535ceb363} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/desenvolver_mecanica_termica.py}
 \subsubsection*{Reconstituição geográfica}
 \noindent\path{relatorio/revisar_viagem.py}\par
-\noindent{\footnotesize SHA-256: \texttt{1401aaac36ce3975} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{02c55eaaf88b4330} (prefixo).}\par
 \lstinputlisting[language=Python]{../relatorio/revisar_viagem.py}
 \subsubsection*{Hipóteses integradas e política diária com solar}
 \noindent\path{relatorio/revisar_calculos.py}\par
-\noindent{\footnotesize SHA-256: \texttt{6e0726603e81f7c0} (prefixo).}\par
-\lstinputlisting[language=Python]{../relatorio/revisar_calculos.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{6e0726603e81f7c0} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/relatorio/revisar_calculos.py}
 \subsubsection*{Curva até100 km/h e diagnóstico da interrupção}
 \noindent\path{relatorio/revisar_anotacoes_visuais.py}\par
-\noindent{\footnotesize SHA-256: \texttt{f74a537cb8b61172} (prefixo).}\par
-\lstinputlisting[language=Python]{../relatorio/revisar_anotacoes_visuais.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{f74a537cb8b61172} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/relatorio/revisar_anotacoes_visuais.py}
 
 \FloatBarrier\Needspace{8\baselineskip}\subsection{Fechamento de montagem e chegada}
 \subsubsection*{Retenção, ventilação e espaço de serviço}
 \noindent\path{relatorio/dimensionar_montagem.py}\par
-\noindent{\footnotesize SHA-256: \texttt{792995fa797cf287} (prefixo).}\par
-\lstinputlisting[language=Python]{../relatorio/dimensionar_montagem.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{792995fa797cf287} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/relatorio/dimensionar_montagem.py}
 \subsubsection*{Operação final e chegada a Chuí}
 \noindent\path{relatorio/fechar_viagem_chegada.py}\par
-\noindent{\footnotesize SHA-256: \texttt{2b582b55a2bc8a22} (prefixo).}\par
-\lstinputlisting[language=Python]{../relatorio/fechar_viagem_chegada.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{b57b889e1e60a7be} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/relatorio/fechar_viagem_chegada.py}
+\subsubsection*{Potências e agenda dos serviços}
+\noindent\path{relatorio/fechar_potencias_servicos.py}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{e7b0f4de0af5112b} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/relatorio/fechar_potencias_servicos.py}
+\subsubsection*{Alocação por prioridade e triagem elétrica}
+\noindent\path{src/motorhome/protecoes.py}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{124d623d30c6b530} (prefixo).}\par
+\lstinputlisting[language=Python]{../src/motorhome/protecoes.py}
 
 \FloatBarrier\Needspace{8\baselineskip}\subsection{Cabos — item 30}
 \subsubsection*{cabos\_polares}
 \noindent\path{src/motorhome/cabos_polares.py}\par
-\noindent{\footnotesize SHA-256: \texttt{58f5f3033573be55} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{58f5f3033573be55} (prefixo).}\par
 \lstinputlisting[language=Python]{../src/motorhome/cabos_polares.py}
 \subsubsection*{cabo\_hv}
 \noindent\path{src/motorhome/cabo_hv.py}\par
-\noindent{\footnotesize SHA-256: \texttt{77d018889286b23e} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{77d018889286b23e} (prefixo).}\par
 \lstinputlisting[language=Python]{../src/motorhome/cabo_hv.py}
 \subsubsection*{Execução na corrente de pico}
 \noindent\path{scripts/fechar_i30_corrente_maxima.py}\par
-\noindent{\footnotesize SHA-256: \texttt{a333b4cf6bad5fa5} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/fechar_i30_corrente_maxima.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{a333b4cf6bad5fa5} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/fechar_i30_corrente_maxima.py}
 
 \FloatBarrier\Needspace{8\baselineskip}\subsection{Cabine e climatização — itens 31 e 32}
 \subsubsection*{cabine}
 \noindent\path{src/motorhome/cabine.py}\par
-\noindent{\footnotesize SHA-256: \texttt{00106dd8167b8163} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{00106dd8167b8163} (prefixo).}\par
 \lstinputlisting[language=Python]{../src/motorhome/cabine.py}
 \subsubsection*{sistemas\_termicos}
 \noindent\path{src/motorhome/sistemas_termicos.py}\par
-\noindent{\footnotesize SHA-256: \texttt{76910e081b74fd9d} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{76910e081b74fd9d} (prefixo).}\par
 \lstinputlisting[language=Python]{../src/motorhome/sistemas_termicos.py}
 \subsubsection*{calcular\_cabine}
 \noindent\path{scripts/calcular_cabine.py}\par
-\noindent{\footnotesize SHA-256: \texttt{1e05c811d3f043c3} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/calcular_cabine.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{1e05c811d3f043c3} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/calcular_cabine.py}
 \subsubsection*{desenvolver\_cabine\_cfd}
 \noindent\path{scripts/desenvolver_cabine_cfd.py}\par
-\noindent{\footnotesize SHA-256: \texttt{0a51b90d02600a6d} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/desenvolver_cabine_cfd.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{0a51b90d02600a6d} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/desenvolver_cabine_cfd.py}
 \subsubsection*{refinar\_cabine\_transiente}
 \noindent\path{scripts/refinar_cabine_transiente.py}\par
-\noindent{\footnotesize SHA-256: \texttt{325c33e9e2cee14d} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/refinar_cabine_transiente.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{325c33e9e2cee14d} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/refinar_cabine_transiente.py}
 \subsubsection*{calcular\_i32\_protecao\_parabrisa}
 \noindent\path{scripts/calcular_i32_protecao_parabrisa.py}\par
-\noindent{\footnotesize SHA-256: \texttt{c579f926d84d0551} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/calcular_i32_protecao_parabrisa.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{c579f926d84d0551} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/calcular_i32_protecao_parabrisa.py}
 
 \FloatBarrier\Needspace{8\baselineskip}\subsection{Freios — item 33}
 \subsubsection*{Modelo de condução r--z}
 \noindent\path{src/motorhome/freios_axisimetricos.py}\par
-\noindent{\footnotesize SHA-256: \texttt{35594cc44165416b} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{35594cc44165416b} (prefixo).}\par
 \lstinputlisting[language=Python]{../src/motorhome/freios_axisimetricos.py}
 \subsubsection*{Massa, forças e estudos de malha}
 \noindent\path{scripts/integrar_freios_massa.py}\par
-\noindent{\footnotesize SHA-256: \texttt{5ca347d34e638a2a} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/integrar_freios_massa.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{5ca347d34e638a2a} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/integrar_freios_massa.py}
 
 \FloatBarrier\Needspace{8\baselineskip}\subsection{Bateria, bomba e radiador — itens 34 e 35}
 \subsubsection*{bateria\_carga}
 \noindent\path{src/motorhome/bateria_carga.py}\par
-\noindent{\footnotesize SHA-256: \texttt{d00b26a51b06eec8} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{d00b26a51b06eec8} (prefixo).}\par
 \lstinputlisting[language=Python]{../src/motorhome/bateria_carga.py}
 \subsubsection*{hidraulica}
 \noindent\path{src/motorhome/hidraulica.py}\par
-\noindent{\footnotesize SHA-256: \texttt{39053d195cb81dc1} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{39053d195cb81dc1} (prefixo).}\par
 \lstinputlisting[language=Python]{../src/motorhome/hidraulica.py}
 \subsubsection*{radiador\_cruzado}
 \noindent\path{src/motorhome/radiador_cruzado.py}\par
-\noindent{\footnotesize SHA-256: \texttt{d390f45f8a74f2a3} (prefixo).}\par
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{d390f45f8a74f2a3} (prefixo).}\par
 \lstinputlisting[language=Python]{../src/motorhome/radiador_cruzado.py}
 \subsubsection*{Execução das cargas}
 \noindent\path{scripts/calcular_bateria_carga.py}\par
-\noindent{\footnotesize SHA-256: \texttt{1abcc3d0b3b661b3} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/calcular_bateria_carga.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{1abcc3d0b3b661b3} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/calcular_bateria_carga.py}
 \subsubsection*{Execução do radiador}
 \noindent\path{scripts/calcular_radiador_cruzado.py}\par
-\noindent{\footnotesize SHA-256: \texttt{f04835adadcb51bd} (prefixo).}\par
-\lstinputlisting[language=Python]{../scripts/calcular_radiador_cruzado.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{f04835adadcb51bd} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python]{../relatorio/codigos_apendice/scripts/calcular_radiador_cruzado.py}
 \subsubsection*{Campos e comparações térmicas}
 \noindent\path{relatorio/gerar_complementos_termicos.py}\par
-\noindent{\footnotesize SHA-256: \texttt{b90e4e6922674d3e} (prefixo).}\par
-\lstinputlisting[language=Python,basicstyle={\ttfamily\fontsize{7}{8}\selectfont}]{../relatorio/gerar_complementos_termicos.py}
+\noindent{\footnotesize SHA-256 do arquivo completo: \texttt{b90e4e6922674d3e} (prefixo).}\par
+\noindent{\footnotesize Excerto: trechos de apoio substituídos por \texttt{...}.}\par
+\lstinputlisting[language=Python,basicstyle={\ttfamily\fontsize{7}{8}\selectfont}]{../relatorio/codigos_apendice/relatorio/gerar_complementos_termicos.py}

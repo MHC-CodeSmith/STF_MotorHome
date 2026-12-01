@@ -1,3 +1,10 @@
+# Fechamento do texto final após PR14 — vigente
+Usuário exige remover recados de revisão e resolver a lacuna de potência da lavanderia.
+PR14 já mesclada em11e8bfc. Branchfix/fechamento-texto-final,mesmoworktree.
+Usar docs/RETOMADA_FECHAMENTO_TEXTO_FINAL.md;preservar hipóteses e limitações reais.
+Não inventar ensaio ou compatibilidade de produto120V com220V. Publicar novaPR
+sem mesclá-la sem autorização adicional. Identidade MHC-CodeSmith.
+
 # Fechamento adicional solicitado — vigente em30/11/2026
 Usuário exige concluir a seleção/dimensionamento de retenção dos portáteis,
 ventilação do armário e acesso ao inversor, e apresentar viagem geográfica que
