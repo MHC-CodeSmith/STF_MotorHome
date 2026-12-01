@@ -140,12 +140,13 @@
   "ci_main_after_pr13": "https://github.com/MHC-CodeSmith/STF_MotorHome/actions/runs/46527670050",
   "publication_revision": {
     "branch": "revisao/anotacoes-relatorio-20261130",
-    "status": "local_commit_ready_to_push",
+    "status": "published_pull_request",
     "author": "MHC-CodeSmith",
     "pr12_modified": false,
     "pull_request": "https://github.com/MHC-CodeSmith/STF_MotorHome/pull/14",
     "report_commit": "d398e904212136842b734a6ef76457a20fa5ac04",
-    "merged_to_main": false
+    "merged_to_main": false,
+    "delivery_commit": "5954a1cc4556b2f4e167e026d621e0dfefc0c4de"
   },
   "additional_simulations": "Dimensionamento local de retenção e ventilação; envelopeCAD; chegada históricaERA5 com rotina horária e mesma energia semanal. Nenhuma campanhaCFD nova.",
   "installation_closure": {

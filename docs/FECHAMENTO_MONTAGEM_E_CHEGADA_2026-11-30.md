@@ -1,6 +1,6 @@
 # Fechamento adicional — montagem e chegada a Chuí
 
-Estado: cálculos, PDF e pacote concluídos e conferidos; publicação sendo finalizada. Worktree
+Estado: cálculos, PDF e pacote concluídos, conferidos e publicados na PR14 aberta. Worktree
 `/tmp/stf-ci-repair`, branch `revisao/anotacoes-relatorio-20261130`, PR14.
 Identidade MHC-CodeSmith. Não mesclar PR14 sem novo pedido; PR12/roteiro intactos.
 Usuário exigiu fechar as três seleções e completar a viagem, sem inventar ensaio.
@@ -60,4 +60,6 @@ ao PDF limpo. ZIPOverleaf133arquivos/9.059.514bytes/38códigos compilado isolada
 140p idênticas,0warnings/anotações/entradas externas. CRC e SHA conferidos.
 Fontes do pacote:commitd398e904212136842b734a6ef76457a20fa5ac04.
 Recibo:relatorio/dados_revisao/validacao_overleaf.json. Publicar na mesmaPR14,
-não mesclar. Artefatos anteriores de131p são históricos.
+não mesclar. Fontes:d398e90;pacote:5954a1c,ambosMHC-CodeSmith.
+CI disparado no GitHub; conferir antes de qualquer merge.
+Artefatos anteriores de131p são históricos.
