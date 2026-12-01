@@ -140,11 +140,11 @@
   "ci_main_after_pr13": "https://github.com/MHC-CodeSmith/STF_MotorHome/actions/runs/46527670050",
   "publication_revision": {
     "branch": "revisao/anotacoes-relatorio-20261130",
-    "status": "published_pull_request",
+    "status": "local_commit_ready_to_push",
     "author": "MHC-CodeSmith",
     "pr12_modified": false,
     "pull_request": "https://github.com/MHC-CodeSmith/STF_MotorHome/pull/14",
-    "report_commit": "4412ad1ce14cf0f2de23a1e72390a9055ef82eed",
+    "report_commit": "d398e904212136842b734a6ef76457a20fa5ac04",
     "merged_to_main": false
   },
   "additional_simulations": "Dimensionamento local de retenção e ventilação; envelopeCAD; chegada históricaERA5 com rotina horária e mesma energia semanal. Nenhuma campanhaCFD nova.",
@@ -168,5 +168,27 @@
     "new_physical_tests": false,
     "new_cfd_campaign": false,
     "nominal_driving_h": 312.5
+  },
+  "overleaf_package": {
+    "source_commit": "d398e904212136842b734a6ef76457a20fa5ac04",
+    "zip_sha256": "8fcfd37da5be439ba307d884d3bfca7cba5be5d77cd50203637c9804a07c0628",
+    "zip_bytes": 9059514,
+    "tex_files": 31,
+    "figures": 56,
+    "code_files": 38,
+    "total_files": 133,
+    "compiler": "pdfTeX 1.40.25 / TeX Live 2023 Debian",
+    "clean_compilation": "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex",
+    "compile_exit_code": 0,
+    "pages": 140,
+    "text_identical_to_clean_report": true,
+    "yellow_annotations": 0,
+    "warnings": 0,
+    "external_project_inputs": [],
+    "tested_on_overleaf_server": false,
+    "zip_crc_verified": true,
+    "all_manifest_hashes_verified": true,
+    "code_bytes_sha256_verified": true,
+    "clean_report_sha256": "4f8962554691bdac70442d5e4994e034c84d4c4bea398fa5678554c2b597c0fb"
   }
 }
