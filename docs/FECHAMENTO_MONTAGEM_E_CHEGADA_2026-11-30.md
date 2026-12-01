@@ -56,11 +56,12 @@ hash do teste expandido;451+1535hashes de saída preservados, prova em
 `docs/FECHAMENTO_MANIFESTOS_TESTES.json`. Não houve troca de hash de gerador
 ou parâmetro para mascarar falta de recálculo. Cálculos novos são arquivos próprios.
 Amarelo continua PR13→PR14 (378marcas textuais/5bordas de figura), texto idêntico
-ao PDF limpo. ZIPOverleaf133arquivos/9.059.514bytes/38códigos compilado isoladamente:
+ao PDF limpo. ZIPOverleaf133arquivos/9.059.518bytes/38códigos compilado isoladamente:
 140p idênticas,0warnings/anotações/entradas externas. CRC e SHA conferidos.
-Fontes do pacote:commitd398e904212136842b734a6ef76457a20fa5ac04.
+Fontes do pacote:commit58ac3266ce8cfe2ddb3df8a862c419666dfc6481.
 Recibo:relatorio/dados_revisao/validacao_overleaf.json. Publicar na mesmaPR14,
-não mesclar. Fontes:d398e90;pacote:5954a1c,ambosMHC-CodeSmith.
+não mesclar. Publicação anterior233fc40/CIverde;conferência final de síntese e conclusão
+em58ac326,autoriaMHC-CodeSmith.
 CI disparado no GitHub; conferir antes de qualquer merge.
 Artefatos anteriores de131p são históricos.
 

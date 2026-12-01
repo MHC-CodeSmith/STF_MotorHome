@@ -1,7 +1,7 @@
 {
-  "source_commit": "d398e904212136842b734a6ef76457a20fa5ac04",
-  "zip_sha256": "8fcfd37da5be439ba307d884d3bfca7cba5be5d77cd50203637c9804a07c0628",
-  "zip_bytes": 9059514,
+  "source_commit": "58ac3266ce8cfe2ddb3df8a862c419666dfc6481",
+  "zip_sha256": "689939413f0988aa958f1e3d96e98629095d1fdb37b763a63d60bf4c36471979",
+  "zip_bytes": 9059518,
   "tex_files": 31,
   "figures": 56,
   "code_files": 38,
@@ -18,5 +18,5 @@
   "zip_crc_verified": true,
   "all_manifest_hashes_verified": true,
   "code_bytes_sha256_verified": true,
-  "clean_report_sha256": "4f8962554691bdac70442d5e4994e034c84d4c4bea398fa5678554c2b597c0fb"
+  "clean_report_sha256": "bb830b940c9940b97066a420bf12f70790d1bc19aafb1a4f086416c08049ae88"
 }

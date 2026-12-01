@@ -5,7 +5,7 @@ Importar como novo projeto, selecionar **main.tex** e compilar com **pdfLaTeX**.
 Versão limpa, sem destaques. Mantém a organização própria, capa USP, Computer
 Modern 12 pt, referências, figuras, resultados e apêndices da revisão do PR14.
 
-Pacote: **133 arquivos, 9.059.514 bytes** (~9,1 MB): 31 fontes TeX, 56 imagens,
+Pacote: **133 arquivos, 9.059.518 bytes** (~9,1 MB): 31 fontes TeX, 56 imagens,
 38 códigos, seis arquivos de configuração/índices/resultados, LEIA_ME e manifesto.
 Os caminhos das listagens foram ajustados para `codigos/`, preservando os bytes,
 nomes de origem exibidos e hashes. Bibliografia no ambiente `thebibliography` em
@@ -26,8 +26,8 @@ manifesto, incluindo os 38 códigos, conferidos. Teste local; nenhum projeto foi
 criado na conta Overleaf do usuário.
 
 Recibo: `relatorio/dados_revisao/validacao_overleaf.json`.
-Fontes: commit **d398e904212136842b734a6ef76457a20fa5ac04**, PR14.
-SHA-256 do ZIP: `8fcfd37da5be439ba307d884d3bfca7cba5be5d77cd50203637c9804a07c0628`.
+Fontes: commit **58ac3266ce8cfe2ddb3df8a862c419666dfc6481**, PR14.
+SHA-256 do ZIP: `689939413f0988aa958f1e3d96e98629095d1fdb37b763a63d60bf4c36471979`.
 
 Reprodução: `python relatorio/empacotar_overleaf.py` após uma compilação válida
 com recorder (`relatorio/relatorio.fls`). Este é um pacote editorial: números e
