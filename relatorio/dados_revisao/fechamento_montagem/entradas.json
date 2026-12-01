@@ -1,0 +1,111 @@
+{
+  "retention": {
+    "mass_kg": 84,
+    "lateral_g": 5,
+    "lashing_capacity_n": 10000,
+    "layout": "4 direct diagonal lashings, two active for each signed horizontal direction; no floor-friction credit",
+    "anchor_design_requirement": "own floor-track reinforcement at8kN per point; no reliance on unknown OEM ring rating",
+    "anchor_model": "allsafe Standard Airline71206 + KERL1000/511228; EN12640 rating1000daN; project working limit800daN",
+    "backing_plate_m": [
+      0.2,
+      0.1,
+      0.008
+    ],
+    "bolts_each": 2,
+    "bolt": "M8 8.8 through bolts with locking nut; reinforcement bears on structural floor members, not furniture plywood",
+    "anchor_capacity_n": 8000,
+    "commercial_system_rating_n": 10000,
+    "lashing_model": "SpanSet Spannfix RL1804 LC1000/35 2pc4m,35mm",
+    "load_resultant_cg_m": [
+      -2.75,
+      -0.4895,
+      1.045
+    ],
+    "floor_anchors_m": [
+      [
+        -3.23,
+        -0.28,
+        0.68
+      ],
+      [
+        -3.23,
+        -0.84,
+        0.68
+      ],
+      [
+        -2.27,
+        -0.28,
+        0.68
+      ],
+      [
+        -2.27,
+        -0.84,
+        0.68
+      ]
+    ],
+    "force_model": "wrapped load harness, resultant at group CG; four unilateral axial legs; horizontal5g at24angles, equal stiffness and stiffness inverse to length; floor provides vertical reaction, no friction credit"
+  },
+  "ventilation": {
+    "curve_cfm": [
+      0,
+      10,
+      25,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120
+    ],
+    "curve_pa": [
+      104,
+      95,
+      72,
+      53,
+      47,
+      45,
+      42,
+      36,
+      28,
+      18,
+      7,
+      0
+    ],
+    "curve_reading_margin_pa": 5,
+    "duct_diameter_m": 0.2,
+    "total_duct_length_m": 2,
+    "sum_local_k": 8.5,
+    "filter_allowance_pa": 10,
+    "budget_power_w": 16,
+    "fan_qty": 2,
+    "fan_model": "ebm-papst4418N",
+    "air_path": "outdoor low inlet, cabinet plenum with two parallel fans, outdoor high outlet; sealed from cabin",
+    "grilles": "two250x250mm weather louvers, free area at least60%; removable coarse mesh;10Pa at150m3/h includes fouling allowance",
+    "assumptions": "K includes2elbows,2weather louvers,inlet,outlet and plenum; filter allowance is a design limit, not a measured filter curve. Fouled filter is cleaned before exceeding this allowance.",
+    "fan_curve_reference_density_kg_m3": 1.2
+  },
+  "inverter": {
+    "vertical_translation_m": -0.025,
+    "service_clearance_m": 0.1
+  },
+  "mass_allocation": "existing allowances18kg electrical supports,8kg boiler/ducts/grilles and15kg cabling/protection include the specified components; do not add the same mass twice",
+  "energy_allocation_kwh_day": {
+    "fan_at_48v_bank": 0.384,
+    "lighting_at_12v": 0.04,
+    "water_pump_at_12v": 0.025,
+    "electronics_at_12v": 0.15,
+    "low_voltage_efficiency": 0.9,
+    "original_load_allowance_at_12v": 0.6
+  },
+  "sources": {
+    "fan": "https://img.ebmpapst.com/products/datasheets/DC-axial-fan-4418N-ENU.pdf",
+    "lashing": "https://www.spanset.com/uploads/default/PIMTree/spannfix1000dan35mm-tds-12283-en-uk-13.pdf",
+    "fiat_loading": "https://aftersales.fiat.com/eLumData/EN/77/505_EDUCATO/77_505_EDUCATO_603.85.521_EN_02_09.21_L_LG/77_505_EDUCATO_603.85.521_EN_02_09.21_L_LG.pdf",
+    "anchor": "https://shop.allsafe-group.com/en/products/rails/airline-tracks/standard-airline-tracks",
+    "kerl": "https://shop.allsafe-group.com/en/products/kerl-fitting/lashing-point-fittings/kerl-1000"
+  },
+  "scope": "Academic design assumptions explicitly dimensioned, not physical certification or proof that an unverified MY25 body already has the required anchor rating."
+}

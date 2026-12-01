@@ -1,19 +1,39 @@
-# PDFs desta revisão
+# Aurora Solar — revisão com montagem e viagem concluídas
 
-- [Relatório final](relatorio.pdf):126p, códigos no anexo a partir da página67.
-- [Alterações em amarelo](Aurora_Solar_Revisado_Destaques_Amarelos.pdf).
-- [Quadro antes/depois](Aurora_Solar_Antes_e_Depois.pdf).
+- [Relatório limpo](relatorio.pdf):140p; memórias complementares p72 e códigos p78.
+- [Projeto limpo para Overleaf](Aurora_Solar_Overleaf.zip): importar, selecionar
+  `main.tex` e compilar com pdfLaTeX. Figuras e38códigos incluídos.
+  [Conteúdo e conferência](../docs/ENTREGA_OVERLEAF_2026-11-30.md).
+- [Mudanças em amarelo](Aurora_Solar_Revisado_Destaques_Amarelos.pdf): somente
+  PR13→PR14, sem acumular marcações antigas. Texto apenas deslocado não é destacado.
+- [Antes/depois](Aurora_Solar_Antes_e_Depois.pdf) e
+  [checklist dos69apontamentos](../docs/ANOTACOES_E_PERGUNTAS_REVISAO_RELATORIO.md).
 
-As fontes, resultados e recibos de execução estão neste repositório; o ZIP local
-é apenas uma cópia de entrega, sem necessidade de duplicá-lo no Git.
-Publicação autorizada pelo usuário em30/11/2026 na branch
-`revisao/relatorio-final-20261130`; sem merge automático em main.
+Retenção especificada e calculada; dois4418N/dutos200mm selecionados por curva/rede;
+inversor rebaixado25mm, acesso100mm livre. A reconstituiçãoERA5 adotada chega a
+Chuí7511,3km em228,8dias;7000km em217,9dias. Usa perfil horário e conserva a energia
+semanal, as reservas, oito horas/dia e zero recarga externa. A comparação que
+interrompe é alternativa rejeitada. Resultado nominal no dia prescrito:209,8dias.
+
+Memória e comandos: [fechamento de montagem e chegada](../docs/FECHAMENTO_MONTAGEM_E_CHEGADA_2026-11-30.md).
+Anexo com38arquivos/4579linhas.311testes passam;Ruff e dois verificadores aprovados.
+Mantidos a referênciaCFD preliminar, o deck e o PR12/roteiro. Os geradores e os
+hashes de saída dos manifestos históricos não foram alterados; apenas o hash do
+arquivo de testes expandido foi atualizado após as verificações.
+
+Para recompilar o PDF: `python relatorio/gerar_anexo_codigos.py` e
+`latexmk -cd -pdf -interaction=nonstopmode -halt-on-error relatorio/relatorio.tex`.
+Não rodar a cadeia completa para uma edição editorial. Para a comparação amarela,
+usar `destacar_revisao_pr13_pr14.py --original BASE.pdf` com o PDF limpo do merge
+6bdea39 (SHA286a664d…). Recibo em`dados_revisao/destaques_pr13_pr14.json`.
+
+Os registros abaixo descrevem as etapas anteriores.
 
 # Apresentação atual — template adaptado em30/11/2026
 
 Capa institucional com os logotipos recebidos, Computer Modern12pt e identificação
-atualizada. Organização própria preservada. PDF126p; anexo de35arquivos/4136linhas
-começa na página67. Duas fotos novas e três gráficos adicionais com fontes e
+atualizada. Organização própria preservada. Edição anterior:PDF126p; anexo de35arquivos/4136linhas
+começava na página67. Duas fotos novas e três gráficos adicionais com fontes e
 balanços auditáveis; nenhuma entrada de simulação alterada nesta rodada.
 `ilustrar_revisao_visual.py` reproduz os gráficos e a vista do banco. Detalhes:
 `docs/AJUSTE_EDITORIAL_VISUAL_2026-11-30.md`. Instruções antigas abaixo são histórico.

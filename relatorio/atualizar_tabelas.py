@@ -126,7 +126,7 @@ def main():
     assert abs(sum(groups.values())-mass)<1e-7
     rows=[[escape(k),fmt(v)] for k,v in groups.items()]
     rows.append([r'\textbf{Total}',r'\textbf{'+fmt(mass)+'}'])
-    table(R/'tabela_massa.tex','Massa montada com a cama redimensionada; somas do inventário.','tab:massa',['Parcela','Massa [kg]'],rows,'Xr')
+    table(R/'tabela_massa.tex','Massa montada; somas do inventário.','tab:massa',['Parcela','Massa [kg]'],rows,'Xr')
     cost=csvs(E/'i24_custo_brl/custo_por_linha.csv'); rows=[]
     for x in cost:
         if x['caso']!='nominal':continue

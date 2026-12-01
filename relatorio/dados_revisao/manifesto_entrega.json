@@ -1,9 +1,9 @@
 {
   "date": "2026-11-30",
-  "base_commit": "371dfe22a54ca0fcb125492a68b55a4263ae77e3",
+  "base_commit": "6bdea39a25506bb0ca6d8b0505f3f92d92b28a62",
   "scenario": "maxeon1560_cfd_modificado_20261130",
   "items": 35,
-  "tests_passed": 307,
+  "tests_passed": 311,
   "test_warnings": 8,
   "latex_unresolved_references": 0,
   "latex_overfull_hbox": 0,
@@ -14,37 +14,45 @@
   "physical_component_tests": false,
   "published_by_this_lane": true,
   "code_appendix_in_pdf": true,
-  "code_files": 35,
-  "code_lines": 4136,
-  "code_appendix_pdf_page": 67,
+  "code_files": 38,
+  "code_lines": 4579,
+  "code_appendix_pdf_page": 78,
   "deck_position_preserved": true,
   "eight_authors_preserved": false,
   "configuration_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
   "pdfs": {
     "Aurora_Solar_Revisado.pdf": {
-      "pages": 126,
-      "bytes": 9338414,
-      "sha256": "286a664db3671de930ebacbbdd56e128a0b6f2b9635c6e492788178ab68f526e"
+      "pages": 140,
+      "bytes": 9828139,
+      "sha256": "bb830b940c9940b97066a420bf12f70790d1bc19aafb1a4f086416c08049ae88"
     },
     "Aurora_Solar_Revisado_Destaques_Amarelos.pdf": {
-      "pages": 126,
-      "bytes": 14615197,
-      "sha256": "915cc0ed9293ac18ada419158b80e3582a5bef43901b94e13bde184c6a503a57"
+      "pages": 140,
+      "bytes": 11888171,
+      "sha256": "24bc098d475ea39654c204433e88b1f1fa1865293c418f97628ec8c4c3d7670c"
     },
     "Aurora_Solar_Antes_e_Depois.pdf": {
-      "pages": 4,
-      "bytes": 37223,
-      "sha256": "ae84a0c05136272970a63ee38a87661d82a11ea7172da300c9066ae0adec8fe2"
+      "pages": 2,
+      "bytes": 29198,
+      "sha256": "de4fdcf7c251867233675bebba749ed491957c710f03d90deec4dc9c66c05ec7"
     }
   },
   "highlighting": {
-    "changed_words": 34633,
-    "highlighted_lines": 9334,
-    "highlight_annotations": 827,
-    "figure_frames": 29,
-    "pages": 126,
-    "original_sha256": "960585d464a2366fe278b05e422c43b3544556286f7f25ba5be644985ece85c6",
-    "revised_sha256": "286a664db3671de930ebacbbdd56e128a0b6f2b9635c6e492788178ab68f526e"
+    "scope": "Somente alterações do relatório entre PR13 e PR14",
+    "base_commit": "6bdea39a25506bb0ca6d8b0505f3f92d92b28a62",
+    "base_pdf_sha256": "286a664db3671de930ebacbbdd56e128a0b6f2b9635c6e492788178ab68f526e",
+    "revised_pdf_sha256": "bb830b940c9940b97066a420bf12f70790d1bc19aafb1a4f086416c08049ae88",
+    "output_pdf_sha256": "24bc098d475ea39654c204433e88b1f1fa1865293c418f97628ec8c4c3d7670c",
+    "pages": 140,
+    "comparison_tokens_before_moved_text_filter": 10410,
+    "highlighted_tokens": 8815,
+    "highlight_annotations": 381,
+    "changed_figure_frames": 5,
+    "historical_annotations_retained": 0,
+    "front_matter_highlighted": false,
+    "unchanged_moved_text_highlighted": false,
+    "method": "Ordered word diff; line-wrap dehyphenation; exclusion of unchanged sequences of at least eight words anywhere in the baseline. Not a semantic or source-code diff.",
+    "deletions": "Consultar Aurora_Solar_Antes_e_Depois.pdf e o diff do PR14."
   },
   "adopted_reference": {
     "cd": 0.47023473324,
@@ -66,9 +74,20 @@
   "geographical_mission": {
     "clear_7000_days": 144.8,
     "clear_chui_days": 153.8,
-    "era5_final_status": "service reserve",
-    "era5_final_days": 125.2,
-    "era5_distance_km": 3662
+    "era5_final_status": "chegada_chui",
+    "era5_final_days": 228.8298611111111,
+    "era5_distance_km": 7511.282108637341,
+    "era5_7000_days": 217.85069444444443,
+    "minimum_service_soc": 0.3793157706297757,
+    "external_electricity_kwh": 0,
+    "hourly_services": true,
+    "loads_cut": false,
+    "proof": "relatorio/dados_revisao/fechamento_viagem/resultados.json",
+    "rejected_fixed_orientation": {
+      "status": "reserva_servicos",
+      "days": 125.21527777777777,
+      "distance_km": 3662.3296207938843
+    }
   },
   "preserved_historical_snapshot_sha256": "455077ebe46b44dbb290ea1449a76a72e0f9354de82d8efb0abdd261300c99d7",
   "source_receipts": [
@@ -80,11 +99,11 @@
   "author_missing_nusp": [
     "Herick"
   ],
-  "editorial_revision": "2026-11-30 template e apoio visual",
+  "editorial_revision": "Revisão dos69apontamentos e fechamento de montagem/chegada solicitado pelo grupo",
   "typography": "Computer Modern (CM-Super), corpo12pt",
   "page_organization_preserved": true,
   "template_reference": "Código e logotipos fornecidos pelo usuário na conversa em30/11/2026; não foi necessário ler o ZIP.",
-  "new_simulations_in_editorial_round": false,
+  "new_simulations_in_editorial_round": true,
   "historical_numeric_tests_passed": 305,
   "new_photos": [
     "Brembo09.D018.11",
@@ -93,7 +112,9 @@
   "new_plots": [
     "revisao_freios_energia.png",
     "revisao_bateria_fluxos.png",
-    "revisao_missao_balanco.png"
+    "revisao_missao_balanco.png",
+    "fechamento_montagem.png",
+    "viagem_chegada_chui.png"
   ],
   "publication": {
     "repository": "MHC-CodeSmith/STF_MotorHome",
@@ -106,11 +127,69 @@
     "merge_commit": "dcc3531d57c3d726a73f2b6dfff1d58352db9eb0"
   },
   "ci_style": "Ruff0.17.5 aprovado após13correções de imports/estilo; comportamento e parâmetros preservados",
-  "validation_after_style_fix": "307 testes passaram; Ruff0.17.5 aprovado;360 verificações integradas e426 de desenvolvimento passaram; auditorias preservaram1458arquivos sem escrita.",
+  "validation_after_style_fix": "311testes passaram;Ruff aprovado;verificadores integrados/desenvolvimento aprovados após atualização exclusiva do hash de testes.451+1535hashes de saída preservados.",
   "ci_repair": {
     "branch": "fix/ci-manifestos-pos-pr11",
     "proof": "docs/REPARO_CI_POS_PR11_VALIDACAO.json",
     "report_numbers_unchanged": true,
     "historical_results_genuinely_reexecuted": true
-  }
+  },
+  "technical_appendix_pdf_page": 72,
+  "review_notes": "docs/ANOTACOES_E_PERGUNTAS_REVISAO_RELATORIO.md",
+  "code_and_values_proof": "relatorio/dados_revisao/revisao_anotacoes_visuais.json",
+  "ci_main_after_pr13": "https://github.com/MHC-CodeSmith/STF_MotorHome/actions/runs/46527670050",
+  "publication_revision": {
+    "branch": "revisao/anotacoes-relatorio-20261130",
+    "status": "published_pull_request",
+    "author": "MHC-CodeSmith",
+    "pr12_modified": false,
+    "pull_request": "https://github.com/MHC-CodeSmith/STF_MotorHome/pull/14",
+    "report_commit": "58ac3266ce8cfe2ddb3df8a862c419666dfc6481",
+    "merged_to_main": false
+  },
+  "additional_simulations": "Dimensionamento local de retenção e ventilação; envelopeCAD; chegada históricaERA5 com rotina horária e mesma energia semanal. Nenhuma campanhaCFD nova.",
+  "installation_closure": {
+    "proof": "relatorio/dados_revisao/fechamento_montagem/resultados.json",
+    "components_selected": true,
+    "retention_cases": 48,
+    "retention_working_limit_n": 8000,
+    "ventilation_model": "2 x ebm-papst4418N",
+    "duct_diameter_m": 0.2,
+    "inverter_lowered_m": 0.025,
+    "physical_tests_or_homologation_claimed": false
+  },
+  "ci_test_manifest_receipt": "docs/FECHAMENTO_MANIFESTOS_TESTES.json",
+  "numerical_values_preserved_in_prior_editorial_phase": {
+    "macro_files": 9,
+    "numeric_macros_compared": 143,
+    "numeric_changes": {},
+    "cfd_files_compared": 454,
+    "cfd_changes": [],
+    "new_physical_tests": false,
+    "new_cfd_campaign": false,
+    "nominal_driving_h": 312.5
+  },
+  "overleaf_package": {
+    "source_commit": "58ac3266ce8cfe2ddb3df8a862c419666dfc6481",
+    "zip_sha256": "689939413f0988aa958f1e3d96e98629095d1fdb37b763a63d60bf4c36471979",
+    "zip_bytes": 9059518,
+    "tex_files": 31,
+    "figures": 56,
+    "code_files": 38,
+    "total_files": 133,
+    "compiler": "pdfTeX 1.40.25 / TeX Live 2023 Debian",
+    "clean_compilation": "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex",
+    "compile_exit_code": 0,
+    "pages": 140,
+    "text_identical_to_clean_report": true,
+    "yellow_annotations": 0,
+    "warnings": 0,
+    "external_project_inputs": [],
+    "tested_on_overleaf_server": false,
+    "zip_crc_verified": true,
+    "all_manifest_hashes_verified": true,
+    "code_bytes_sha256_verified": true,
+    "clean_report_sha256": "bb830b940c9940b97066a420bf12f70790d1bc19aafb1a4f086416c08049ae88"
+  },
+  "final_conclusion_check": "docs/CONFERENCIA_FINAL_SINTESE_CONCLUSAO.json"
 }

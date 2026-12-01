@@ -2,14 +2,30 @@
   "scenario": "maxeon1560_cfd_modificado_20261130",
   "scope": "report calculations; single new CFD reference",
   "inventory": {
-    "translations": [],
+    "translations": [
+      {
+        "layout": "A_fixa",
+        "id": "inversor",
+        "mass_kg": 31.0,
+        "old_cg_m": [
+          3.7085000000000004,
+          0.577,
+          1.2425000000000002
+        ],
+        "delta_inventory_m": [
+          0.0,
+          0.0,
+          -0.025
+        ]
+      }
+    ],
     "layouts": {
       "A_fixa": {
         "mass_kg": 4042.78262976,
         "cg_m": [
           2.0417222497439327,
           -0.0012135722232217224,
-          0.9509617650510463
+          0.950770065404794
         ],
         "front_kg": 1997.1223457304386,
         "rear_kg": 2045.6602840295614,
@@ -119,5 +135,6 @@
     "scope": "best constant speed of fixed two-window policy, not a global optimum"
   },
   "configuration_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
-  "script_sha256": "2e177c651d3c7a01ce28cec8c48c37e7079195e4d1631270f28805deda791b4b"
+  "script_sha256": "2e177c651d3c7a01ce28cec8c48c37e7079195e4d1631270f28805deda791b4b",
+  "closure_inverter_lowering_m": 0.025
 }

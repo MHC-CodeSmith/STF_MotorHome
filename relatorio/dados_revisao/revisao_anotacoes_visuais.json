@@ -1,0 +1,80 @@
+{
+  "acceleration": {
+    "time_to90_s": 10.708418205886701,
+    "time_to100_without_limiter_s": 12.53459318390973,
+    "radius_m": 0.372
+  },
+  "drag_comparison": {
+    "cd_factors": [
+      1,
+      0.9
+    ],
+    "area_fixed_m2": 5.014946338723832,
+    "mass_fixed_kg": 4042.78262976,
+    "eta_battery_wheels_fixed": 0.9,
+    "traction_aux_fixed_w": 700
+  },
+  "nominal_mission_driving_h": 312.5,
+  "era5_failure": {
+    "date_end": "2025-10-24T05:07:30-03:00",
+    "elapsed_days": 125.21527777777777,
+    "distance_km": 3662.3296207938843,
+    "unserved_last_step_kwh": 0.009921619840446746,
+    "soc_s_end": 0.19999999999999998
+  },
+  "era5_last_sample": {
+    "elapsed_days": 125.21527777777777,
+    "distance_km": 3662.3296207938843,
+    "soc_t": 0.1,
+    "soc_s": 0.19999999999999998,
+    "pv_kw": 0.044005013107742685,
+    "demand_services_kw": 0.28605555555555556,
+    "driving_h_interval": 0.0,
+    "traction_solar_kwh_interval": 0.0
+  },
+  "service_soc_daily_sampled_extremes": {
+    "2025-10-16": {
+      "min": 0.74671309833296,
+      "max": 1.0
+    },
+    "2025-10-17": {
+      "min": 0.7471217757781997,
+      "max": 1.0
+    },
+    "2025-10-18": {
+      "min": 0.7470568857743348,
+      "max": 1.0
+    },
+    "2025-10-19": {
+      "min": 0.7475525170904577,
+      "max": 1.0
+    },
+    "2025-10-20": {
+      "min": 0.7387789432985147,
+      "max": 0.9629094140423862
+    },
+    "2025-10-21": {
+      "min": 0.6590177522440622,
+      "max": 0.8019676865356178
+    },
+    "2025-10-22": {
+      "min": 0.37055870475938574,
+      "max": 0.6391527831082597
+    },
+    "2025-10-23": {
+      "min": 0.2198217800575883,
+      "max": 0.4446998478899842
+    },
+    "2025-10-24": {
+      "min": 0.19999999999999998,
+      "max": 0.29980851945074705
+    }
+  },
+  "scope": "Derived illustration from archived model and traces; not a new route or CFD simulation",
+  "inputs_sha256": {
+    "entregas/integrado_maxeon1560_cfd_modificado/parametros_resolvidos.json": "d28d67df88c381d4cd91e34c9b0b5ca5491a9a6c1bc33af1a2dfed59684ec0e3",
+    "entregas/integrado_maxeon1560_cfd_modificado/integracao/layouts_massas.json": "a28830a5c2e69ad098ab6ab3218972d67b358dc9bb6eda8b7367163d7eb6efb5",
+    "relatorio/dados_revisao/viagem_era5_22.4_semanal1.csv": "9de2a73e04e8c330f7e90f4234b1ecd34337a83d79067913fc9ad7a4545d6c6d",
+    "relatorio/revisar_anotacoes_visuais.py": "f74a537cb8b611720e5acad347f36a97ba31f4a5c63bf99a30147021cdffefa1"
+  }
+}

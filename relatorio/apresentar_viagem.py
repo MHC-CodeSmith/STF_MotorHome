@@ -35,6 +35,8 @@ def main():
     axes[1].axhline(20,color='k',ls='--',lw=.8,label='Reserva 20%')
     for ax in axes:ax.legend(fontsize=8);ax.grid(alpha=.2)
     fig.savefig(ROOT/'relatorio/figuras/revisao_viagem_geografica.png',dpi=170);plt.close(fig)
+    macro=ROOT/'relatorio/valores_i29.tex'
+    macro.write_text(macro.read_text().replace('Item 29 —','Item 29:'))
     files=[OUT/'viagem_geografica.json',OUT/f'viagem_clear_{nominal_speed()}_semanal1.csv',OUT/f'viagem_era5_{nominal_speed()}_semanal1.csv',Path(__file__)]
     receipt={'scope':'presentation only; hourly sampled minima, not new simulations',
              'inputs_sha256':{str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}}

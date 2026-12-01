@@ -1,0 +1,215 @@
+{
+  "cases": [
+    {
+      "speed_kmh": 22.4,
+      "weekly_energy_pulse": true,
+      "min_dc_output_kw": 0.38,
+      "eta_dc": 0.9,
+      "extra_service_kw": 0,
+      "hourly_services": false,
+      "minimum_service_soc": 0.19999999999999998,
+      "minimum_traction_soc": 0.1,
+      "status": "reserva_servicos",
+      "elapsed_days": 125.21527777777777,
+      "distance_km": 3662.3296207938843,
+      "date_end": "2025-10-24T05:07:30-03:00",
+      "milestone_7000": null,
+      "soc_t_end": 0.1,
+      "soc_s_end": 0.19999999999999998,
+      "max_driving_h_day": 7.9999999999999885,
+      "energy_residual_kwh": 4.2600589722496807e-10,
+      "max_step_residual_kwh": 1.5999625669477213e-14,
+      "unserved_last_step_kwh": 0.009921619840446746,
+      "totals_kwh_except_drive_h": {
+        "pv": 1662.8861578424521,
+        "traction_in": 620.7761445191729,
+        "service_in": 891.3702543059904,
+        "traction_out": 708.9761445191916,
+        "service_out": 902.8902543056336,
+        "loss": 116.54916437597379,
+        "curtail": 34.19059464122717,
+        "drive_h": 163.49685807115458
+      },
+      "policy": "referencia_45N"
+    },
+    {
+      "speed_kmh": 22.4,
+      "weekly_energy_pulse": true,
+      "min_dc_output_kw": 0.38,
+      "eta_dc": 0.9,
+      "extra_service_kw": 0,
+      "hourly_services": false,
+      "minimum_service_soc": 0.33307212528249425,
+      "minimum_traction_soc": 0.1,
+      "status": "chegada_chui",
+      "elapsed_days": 231.78125,
+      "distance_km": 7511.282108637341,
+      "date_end": "2026-02-07T18:42:30-03:00",
+      "milestone_7000": {
+        "elapsed_days": 219.8159722222222,
+        "date": "2026-01-26T19:32:30-03:00"
+      },
+      "soc_t_end": 0.1860190999706936,
+      "soc_s_end": 0.9966091586944774,
+      "max_driving_h_day": 7.9999999999999885,
+      "energy_residual_kwh": 1.1042189385079837e-09,
+      "max_step_residual_kwh": 1.7182192084061465e-14,
+      "unserved_last_step_kwh": 0.0,
+      "totals_kwh_except_drive_h": {
+        "pv": 3344.726957396496,
+        "traction_in": 1374.30975568891,
+        "service_in": 1675.1733802182541,
+        "traction_out": 1454.0798838917658,
+        "service_out": 1675.2222083322713,
+        "loss": 241.47796864492676,
+        "curtail": 53.76585284409938,
+        "drive_h": 335.32509413557625
+      },
+      "policy": "comparacao_horizontal"
+    },
+    {
+      "speed_kmh": 22.4,
+      "weekly_energy_pulse": true,
+      "min_dc_output_kw": 0.38,
+      "eta_dc": 0.9,
+      "extra_service_kw": 0,
+      "hourly_services": false,
+      "minimum_service_soc": 0.3274499183414674,
+      "minimum_traction_soc": 0.1,
+      "status": "chegada_chui",
+      "elapsed_days": 228.80902777777774,
+      "distance_km": 7511.282108637341,
+      "date_end": "2026-02-04T19:22:30-03:00",
+      "milestone_7000": {
+        "elapsed_days": 217.8472222222222,
+        "date": "2026-01-24T20:17:30-03:00"
+      },
+      "soc_t_end": 0.1390366984458125,
+      "soc_s_end": 0.9833824809917184,
+      "max_driving_h_day": 7.9999999999999885,
+      "energy_residual_kwh": 1.0308696118954686e-09,
+      "max_step_residual_kwh": 1.5999625669477213e-14,
+      "unserved_last_step_kwh": 0.0,
+      "totals_kwh_except_drive_h": {
+        "pv": 3313.305695120287,
+        "traction_in": 1369.705480339466,
+        "service_in": 1652.0331753186147,
+        "traction_out": 1454.0798838917653,
+        "service_out": 1652.2724675915488,
+        "loss": 239.79842560230315,
+        "curtail": 51.76861385966883,
+        "drive_h": 335.3250941355758
+      },
+      "policy": "calendario_media"
+    },
+    {
+      "speed_kmh": 22.4,
+      "weekly_energy_pulse": true,
+      "min_dc_output_kw": 0.38,
+      "eta_dc": 0.9,
+      "extra_service_kw": 0,
+      "hourly_services": true,
+      "minimum_service_soc": 0.3793157706297757,
+      "minimum_traction_soc": 0.1,
+      "status": "chegada_chui",
+      "elapsed_days": 228.8298611111111,
+      "distance_km": 7511.282108637341,
+      "date_end": "2026-02-04T19:52:30-03:00",
+      "milestone_7000": {
+        "elapsed_days": 217.85069444444443,
+        "date": "2026-01-24T20:22:30-03:00"
+      },
+      "soc_t_end": 0.11325786946536665,
+      "soc_s_end": 0.9338800076231843,
+      "max_driving_h_day": 7.9999999999999885,
+      "energy_residual_kwh": 1.383909875585232e-09,
+      "max_step_residual_kwh": 1.8540724511240114e-14,
+      "unserved_last_step_kwh": 0.0,
+      "totals_kwh_except_drive_h": {
+        "pv": 3314.048222412295,
+        "traction_in": 1367.1791550993803,
+        "service_in": 1652.3317123872168,
+        "traction_out": 1454.0798838917667,
+        "service_out": 1653.2838402764175,
+        "loss": 239.49176457288755,
+        "curtail": 55.04559035245981,
+        "drive_h": 335.3250941355765
+      },
+      "policy": "adotado_0_45"
+    }
+  ],
+  "weather_sources": [
+    {
+      "node": 0,
+      "weather_content_sha256": "d851ec51680b2c3833914fd6327868cc0b4cc69ba40b50610914f88f6926d020"
+    },
+    {
+      "node": 1,
+      "weather_content_sha256": "842bed56d41060eab84f3a514e8d2523d296fc92ce52b0627fe1d2d543c5cf88"
+    },
+    {
+      "node": 2,
+      "weather_content_sha256": "a5bd499791dff11b10bb39308dd869450a87de980a81c5641690c36a98e39d63"
+    },
+    {
+      "node": 3,
+      "weather_content_sha256": "6e36501f788718b7e64728ac0bf89727264f83bbfd33ddce5ffc92bd3994d36f"
+    },
+    {
+      "node": 4,
+      "weather_content_sha256": "e7ec7c71f3eec61d31a476862e74ba4692f80d32b177a64038c393fd36c32b0a"
+    },
+    {
+      "node": 5,
+      "weather_content_sha256": "9d3a6c4c9a5f8fe51e651b5850526879ed9b993635d767cf7f45df1ac5f0adaf"
+    },
+    {
+      "node": 6,
+      "weather_content_sha256": "5970c5c3ac261b2ab961eef8156be6022b40b448d3fc9eb22c11cb94eee0ac5f"
+    },
+    {
+      "node": 7,
+      "weather_content_sha256": "71617cfcd9d812c066a56f8ca431cf3222f3e65997b4ba527230176136586c4c"
+    },
+    {
+      "node": 8,
+      "weather_content_sha256": "791267613d0d427626a03c223e57b380d975e5754ce290f553d6c42823b4bb92"
+    },
+    {
+      "node": 9,
+      "weather_content_sha256": "7f9c3dc9286ea19581201e9b89686e95260cceb1adcc79ecf3c11f3b91302a1e"
+    },
+    {
+      "node": 10,
+      "weather_content_sha256": "ff01ca5aa0cb941000c061c414c261d6106dd0cd07dc11fd2a1e84012c7da1f0"
+    },
+    {
+      "node": 11,
+      "weather_content_sha256": "473c4834d1fd1e416fc3ce49b4f97d0a0ae58534b352ad356c48bc6e47ed4224"
+    },
+    {
+      "node": 12,
+      "weather_content_sha256": "21d4041caf9697f5f48639ceaa620e9324e3f054fcd451da93452c98d42042f6"
+    },
+    {
+      "node": 13,
+      "weather_content_sha256": "52eb43e9c2fc0304074677e4c776c0166ea2fcf5ab68bbb46c5cc2af44567c94"
+    }
+  ],
+  "step_min": 5,
+  "installed_pv_wp": 3160,
+  "external_electricity_kwh": 0,
+  "orientation_adopted": "0deg or45deg north selected at current location:45N iff declination-latitude>22.5deg; otherwise horizontal; parked only",
+  "rooftop_cfd_geometry_changed": false,
+  "loads_cut_to_force_arrival": false,
+  "hourly_profile_source_sha256": "fd2bb2c7012566f7db1b007988dd92e55d12f6f4c5362b05f42f12ff650368a7",
+  "hourly_profile_base_kwh_day": 6.865333333333333,
+  "weekly_laundry_kwh": 2.5444444444444443,
+  "daily_mean_services_kwh": 7.228825396825396,
+  "weekly_laundry_hours": "wash12-13,dry13-15 on day7",
+  "dinner_prepared_before_driving": true,
+  "dc_usage_budget": "cabinet fan16W24h,LED40Wh,pump25Wh,electronics150Wh; within previous600Wh/day LV allocation",
+  "source_configuration_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
+  "replay_code_sha256": "1401aaac36ce39750c1f5ea90d8bd78b5590b75f159f2c591894896d979c5b04",
+  "script_sha256": "2b582b55a2bc8a221c3899943986b649182c3de08709f4a5204a6e280ea33102"
+}

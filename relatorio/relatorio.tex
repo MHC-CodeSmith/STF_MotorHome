@@ -1,13 +1,13 @@
 % Memorial de cálculo — Aurora Solar (motorhome elétrico solar)
 % Compilar: latexmk -pdf relatorio.tex   (requer texlive-lang-portuguese e texlive-science)
 % Figuras: .venv/bin/python relatorio/gerar_figuras.py (na raiz do repositório)
-\documentclass[a4paper,12pt,twoside]{article}
+\documentclass[a 4paper,12pt,twoside]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[brazil]{babel}
 \usepackage{microtype,indentfirst}
 % Computer Modern, corpo 12 pt, como no template fornecido pelo grupo.
-\usepackage[a4paper,left=3cm,right=2.5cm,top=2.7cm,bottom=2.3cm]{geometry}
+\usepackage[a 4paper,left=3cm,right=2.5cm,top=2.7cm,bottom=2.3cm]{geometry}
 \usepackage{amsmath,booktabs,graphicx,float,caption,longtable,array,xcolor,tabularx,listings}
 \usepackage[output-decimal-marker={,},group-separator={.},per-mode=symbol]{siunitx}
 \usepackage{adjustbox,etoolbox}
@@ -42,6 +42,8 @@
 \makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{12pt}\makeatother
 \setlength{\parskip}{0.25em}
 \setlength{\parindent}{1.25cm}
+\widowpenalty=10000
+\clubpenalty=10000
 \setcounter{tocdepth}{3}
 \newcommand{\itemsec}[2]{\FloatBarrier\Needspace{5\baselineskip}\subsubsection{#2}\label{item:#1}}
 \newcommand{\designsec}[1]{\FloatBarrier\Needspace{5\baselineskip}\subsubsection{#1}}
@@ -57,6 +59,8 @@
 \input{valores_missao_explicados}
 \input{valores_arrasto_missao}
 \input{valores_referencia_unica}
+\input{valores_chegada}
+\input{valores_montagem}
 
 \begin{document}
 
@@ -69,44 +73,33 @@
 
 %======================================================================
 \section{Introdução}
-Como projeto final da disciplina SEM0571 — Sistemas Térmicos e Fluídicos, os
-professores Paulo Seleghim Jr. e Cristiano Bigonha Tibiriçá propuseram projetar,
-especificar e simular um motorhome elétrico solar para transportar no mínimo duas
-pessoas, buscando autonomia energética \cite{enunciado}. Para atender a essa
-proposta, desenvolveu-se o \textbf{Aurora Solar}, uma conversão do Fiat E-Ducato
-L3H2 com \SI{1560}{Wp} no teto e quatro painéis portáteis de \SI{400}{W},
-abertos durante as paradas.
+O projeto final de SEM0571: Sistemas Térmicos e Fluídicos propõe a conversão de
+um veículo em motorhome elétrico solar para pelo menos duas pessoas. O desafio
+é conciliar deslocamento e habitação usando a energia armazenada nas baterias
+e a geração fotovoltaica, respeitando as condições de análise do enunciado
+\cite{enunciado}. Para responder a essa proposta, a equipe desenvolveu o
+\textbf{Aurora Solar} sobre o Fiat E-Ducato L3H2: a base comercial oferece trem
+de força elétrico e capacidade de carga documentados, mas sua massa e sua
+carroceria também limitam a autonomia de uma conversão solar.
 
-A conversão preserva o trem de força do furgão e
-acrescenta cama de casal, assentos, mobiliário, cozinha elétrica, refrigeração,
-banheiro com chuveiro e sanitário, lavanderia e climatização. Água, bagagens,
-ocupantes, equipamentos e suportes entram no inventário de massa. O dimensionamento
-considera tanto o deslocamento quanto a habitação: cozinha, refrigeração e demais
-serviços consomem energia também nos dias de parada, reduzindo a parcela da geração
-solar disponível para voltar à estrada.
-
-Os cálculos de referência seguem o dia de céu limpo de 21 de junho, nas coordenadas e
-altitude de São Carlos, com temperatura ambiente de 25 °C, umidade relativa de 50\% e
-vento nulo, salvo as condições específicas de cada item do enunciado. O banco de
-serviços é separado da bateria de tração. A recarga solar desta última depende de uma
-interface externa CC ainda hipotética, condição que acompanha os resultados de
-autonomia de tração.
+O projeto mantém motor, transmissão e bateria de tração originais e acrescenta
+cama de casal, cozinha, banheiro, refrigeração, lavanderia e climatização.
+Quatro módulos Maxeon somam \SI{1560}{Wp} no teto; quatro portáteis de
+\SI{400}{W} ampliam a captação durante as paradas. As referências de veículos
+solares e de componentes, discutidas na Seção~\ref{sec:revisao}, orientam essas
+escolhas. A questão central é quanto essa captação sustenta o Aurora, pois a
+habitação continua consumindo energia enquanto o veículo espera para recarregar.
 
 \subsection{Objetivos}
-O objetivo é especificar a conversão e avaliar seu desempenho energético, térmico e
-dinâmico. Para isso, calculam-se massa e distribuição de cargas, forças resistivas,
-potências, consumo e autonomia; simulam-se o aquecimento dos freios, dos cabos, da
-bateria e da cabine, além do funcionamento do arrefecimento. As comparações entre
-alternativas orientam as escolhas de componentes e identificam condições que ainda
-precisam de confirmação.
+O objetivo é especificar a conversão para duas pessoas e avaliar massa,
+distribuição de cargas, desempenho, consumo e autonomia. As simulações térmicas
+avaliam freios, cabos, bateria, cabine e arrefecimento, relacionando os resultados
+às escolhas dos componentes e às hipóteses utilizadas.
 
-A análise de viagem busca uma estratégia para percorrer \SI{7000}{km} pelo litoral,
-de Belém a Chuí, no menor tempo entre as políticas avaliadas, usando apenas a carga
-inicial das baterias e a geração solar, com até oito horas diárias de condução. Na
-formulação apresentada nesta versão, repete-se o dia de referência de São Carlos;
-essa referência é comparada a uma reconstituição de viagem com posição, data e
-irradiância variáveis. A meteorologia da rota não substitui as condições prescritas
-para os demais itens.
+Para a viagem de Belém a Chuí, busca-se o menor prazo entre as estratégias
+avaliadas para percorrer \SI{7000}{km}, apenas com a carga inicial e o sol,
+com até oito horas diárias de condução. O estudo também identifica as condições
+de integração e montagem que precisam ser resolvidas para executar a proposta.
 
 \clearpage
 \input{revisao_bibliografica}
@@ -115,7 +108,12 @@ para os demais itens.
 \section{Metodologia}
 \label{sec:metodo}
 As condições gerais seguem o enunciado \cite{enunciado}. A Tabela~\ref{tab:contornos}
-reúne os contornos comuns; as exceções são mantidas na análise correspondente.
+reúne os contornos da referência. O ambiente geral é usado nas análises de
+consumo, autonomia e nos contornos térmicos, salvo indicação própria; o local
+e o dia de São Carlos determinam a geração solar, não todos os ensaios.
+A CFD tem velocidade e propriedades do ar próprias, descritas no item 19;
+o estudo geográfico varia posição, data e radiação. As exceções térmicas
+são indicadas na tabela e em cada análise.
 As hipóteses adicionais, como rendimento agregado, reservas e interface de recarga,
 são distinguidas dos requisitos e dos dados de fabricante.
 \begin{table}[htbp]\centering\small
@@ -160,14 +158,12 @@ implementação e a discretização, sem substituir a comparação com dados fí
 \cite{stern,celik}. A proximidade entre resultados de modelos que compartilham entradas
 também é interpretada considerando essa dependência.
 
-Como o trabalho é de projeto e simulação, a comparação física utiliza documentação
-de equipamentos existentes e estudos publicados. A analogia é feita pela função,
-faixa de potência, material e condições de operação; características particulares de
-um produto não são transferidas ao conjunto OEM. Na organização da apostila,
-aplicam-se os balanços de condução e convecção do Capítulo 2, a efetividade e a
-discretização de trocadores do Capítulo 3 e as perdas de carga e bombas do Capítulo 4.
-O resultado procurado é um projeto funcional com escolhas justificadas e algumas
-variáveis otimizadas, na acepção do Capítulo 1 \cite{apostila}.
+Sem ensaios físicos dos componentes, a comparação utiliza documentação de
+equipamentos existentes e estudos publicados. Conferem-se função, potência,
+material e condições de operação antes de usar uma referência no Aurora.
+As propriedades de um produto semelhante não são atribuídas ao conjunto original
+do E-Ducato. A formulação a seguir reúne as equações da apostila usadas nos
+modelos; as entradas e simplificações próprias aparecem junto dos resultados.
 
 A integração é examinada pela coerência entre geometria, massa, geração, consumo,
 perdas e operação dos bancos de energia. As sensibilidades mostram como as hipóteses
@@ -182,23 +178,23 @@ adotado e identifica as limitações que podem alterar a decisão.
 \subsection{Especificações}
 Considerando que o objetivo do motorhome é conciliar deslocamento e habitação,
 as escolhas buscam reduzir massa e consumo, preservando os componentes originais
-do fabricante (OEM).
+de fábrica, denominados OEM (\emph{original equipment manufacturer}).
 Dessa forma, seguem os detalhes e componentes escolhidos para o projeto:
 \begin{table}[htbp]\centering\small
 \caption{Principais escolhas de projeto.}\label{tab:escolhas}
 \begin{tabularx}{\linewidth}{lXX}
-\toprule Sistema & Escolha / alternativa & Critério \\\midrule
-Base & E-Ducato / construção própria & trem de força OEM e PBT de 4250 kg \\
-Teto & 1560 / 1540 Wp & +20 Wp com a mesma massa e área \\
-MPPT & dois / compartilhado & evitar descasamento do teto e portáteis \\
-Serviços & três / dois, quatro ou cinco US5000 & 33 h sem sol com menor massa \\
-Layout & cama fixa / conversível & acesso à lavadora e massas baixas \\
-Climatização & FreshWell + cortina / aparelho maior & atender à carga sem trocar o aparelho \\
+\toprule Sistema & Escolha & Critério \\\midrule
+Base & Fiat E-Ducato L3H2 & trem de força OEM e PBT de 4250 kg \\
+Teto & 4 Maxeon 390 Wp & +20 Wp com a mesma massa e área \\
+MPPT & dois rastreadores independentes & evitar descasamento do teto e portáteis \\
+Serviços & três US5000, 48 V & 33 h sem sol com menor massa \\
+Layout & A, cama fixa & acesso à lavadora e massas baixas \\
+Climatização & FreshWell 3000 + cortina & atender à carga sem trocar o aparelho \\
 \bottomrule\end{tabularx}\end{table}
 \designsec{Veículo e conceito}
 \itemmark{1}
 O nome escolhido pela equipe foi \textbf{Aurora Solar}. O veículo-base é o Fiat
-E-Ducato L3H2, variante SK MY25 505.GG1.2, com PBT de \SI{4250}{kg}, tração dianteira,
+E-Ducato L3H2, variante SK MY25 505.GG1.2, com peso bruto total (PBT) de \SI{4250}{kg}, tração dianteira,
 bateria de \SI{98}{kWh} úteis e motor de \SI{205}{kW} \cite{fiatsk}.
 \begin{figure}[htbp]
 \centering\includegraphics[width=0.85\linewidth]{cad_exterior.png}
@@ -209,11 +205,8 @@ bateria de \SI{98}{kWh} úteis e motor de \SI{205}{kW} \cite{fiatsk}.
 \designsec{Pneus, rodas e freios}
 \itemmark{2}
 O projeto adota a medida \textbf{225/75 R16C}, com o Continental VanContact A/S como
-referência. O catálogo europeu do fabricante apresenta essa combinação com índices
-121/120 R e aros de 6J, 6,5J e 7J \cite{conti}. Para o motorhome, considera-se montagem
-simples, com quatro rodas de aço 6,5J$\times$16. A largura está na faixa do catálogo;
-a capacidade da roda, sua fixação e o deslocamento lateral ainda dependem da
-especificação OEM.
+referência. Para o motorhome, considera-se montagem simples, com quatro rodas de aço
+6,5J$\times$16; a Tabela~\ref{tab:pneus_rodas} reúne a referência dimensional e de carga.
 
 \begin{table}[htbp]
 \centering\small
@@ -236,15 +229,12 @@ Massa de rodas e pneus & Incluída na tara OEM; massa individual do conjunto nã
 \end{tabular}
 \end{table}
 
-As pressões de referência constam do manual oficial do E-Ducato de 2021 para pneus
-225/75 R16C, inclusive os de uso em todas as estações \cite{ducatomanual}; a aplicação à
-variante MY25 precisa ser conferida na documentação e na etiqueta do veículo.
-Na condição nominal do inventário, os eixos suportam aproximadamente 1997 e 2046 kg;
-a carga por pneu da Tabela~\ref{tab:pneus_rodas} considera divisão igual entre os dois
-lados. Esses valores ficam abaixo das capacidades tabuladas para os pneus nas pressões
-de referência \cite{conti}, mas não confirmam os limites OEM das rodas e dos eixos.
-O estepe permanece considerado na tara, hipótese a confirmar. O diâmetro externo não
-substitui o raio de rolamento empregado na relação entre velocidade e rotação.
+As pressões vêm do manual E-Ducato 2021 \cite{ducatomanual}. As cargas nominais
+por eixo, aproximadamente 1997/2046 kg, são divididas igualmente entre os pneus
+de cada lado e ficam abaixo das capacidades tabuladas \cite{conti}.
+\textit{Compatibilidade a confirmar:} a variante MY25, as rodas e os limites
+originais por eixo precisam ser conferidos na documentação e na etiqueta do veículo.
+O diâmetro externo do pneu é distinto do raio equivalente de rolamento.
 
 \itemmark{3}
 A conversão preserva o sistema de freios OEM, com discos dianteiros ventilados,
@@ -267,8 +257,14 @@ $\rho=\SI{7100}{kg/m^3}$, $c_p=\SI{500}{J/(kg.K)}$ e $k=\SI{51}{W/(m.K)}$,
 retiradas de um estudo de disco ferroviário \cite{topczewska}, e não de uma
 caracterização do disco automotivo.
 
-A repartição de frenagem dianteira/traseira de 70/30 é hipótese do modelo; a
-transferência de carga $\Delta N=mah/L$ não determina, por si, essa repartição.
+A repartição dianteira/traseira de 70/30 é uma hipótese para concentrar a
+análise térmica no disco dianteiro; não é uma calibração do ABS nem um dado Fiat.
+Na desaceleração prescrita de \SI{4}{m/s^2}, a transferência
+$\Delta N=mah/L$ leva a fração de carga dianteira de aproximadamente 49,4\%
+a 59,0\% com o CG nominal. Adotar 70\% destina mais calor à dianteira que essa
+repartição ideal por carga, mas não é conservador para o disco traseiro.
+A hipótese entra multiplicando a energia de atrito destinada ao eixo; o
+resultado depende dela e não demonstra o comportamento do sistema completo.
 A regeneração é mantida como função OEM, mas sua potência aceita não está demonstrada:
 os casos de regeneração da Seção~\ref{item:33} são sensibilidades. Nessa seção, o
 ensaio prescrito é aplicado à geometria idealizada para avaliar a distribuição de
@@ -276,8 +272,8 @@ temperatura, sem representar uma validação do conjunto instalado.
 
 \designsec{Motor e transmissão}
 \itemmark{4}
-Motor síncrono de ímãs permanentes, 8 polos, \textbf{\SI{205}{kW} e \SI{410}{N.m}
-de pico}. Torque constante até a rotação de base de \SI{4775}{rpm} e potência
+Os dados publicados de seleção são \textbf{\SI{205}{kW} e \SI{410}{N.m}
+de pico} para o motor síncrono de ímãs permanentes. Torque constante até a rotação de base de \SI{4775}{rpm} e potência
 constante acima dela no envelope idealizado (Figura~\ref{fig:motor}). A rotação de
 base é calculada por $\omega_b=P_{max}/T_{max}=500$ rad/s, não publicada pelo
 fabricante. A \SI{90}{km/h}, calculam-se aproximadamente \SI{6418}{rpm} com redução
@@ -287,7 +283,10 @@ fabricante. A \SI{90}{km/h}, calculam-se aproximadamente \SI{6418}{rpm} com redu
 \centering\includegraphics[width=\linewidth]{i04_motor.png}
 \caption{Envelope de torque e potência a partir dos picos do fabricante, e mapa de
 eficiência de um modelo ilustrativo de perdas normalizado em $\eta = 0{,}95$ no
-ponto de canto. A curva acima da base é uma extensão de potência constante.}
+ponto de canto. A curva acima da base é uma extensão de potência constante.
+O mapa é apenas uma sensibilidade: consumo e viagem nominais usam rendimento
+agregado de 90\% da bateria às rodas, sem multiplicá-lo novamente pelos
+rendimentos do inversor e do redutor.}
 \label{fig:motor}
 \end{figure}
 
@@ -304,12 +303,8 @@ foram identificados no motor Fiat. A queda de rendimento em baixa carga ocorre
 porque as perdas fixas e dependentes da rotação passam a representar fração maior
 da potência útil. O máximo calculado de 95,5\% pertence somente a esse mapa.
 
-Como comparação de ordem de grandeza, a Bosch publica um acionamento comercial de
-800 V, 150--230 kW contínuos e até 430 N\,m, com eficiência de até 97\% em conjunto
-com seu inversor \cite{boschmotor}. O EMRAX 228 é um PMSM axial menor, com 124 kW
-de pico, 75 kW contínuos e eficiência máxima de até 96\% \cite{emrax}. Essas fichas
-sustentam a distinção entre pico, regime contínuo e eficiência máxima; não
-determinam o mapa do E-Ducato nem justificam usar o máximo em toda a viagem.
+Picos de torque e potência não informam a potência contínua nem o rendimento
+em baixa carga. Esses regimes são mantidos distintos nos modelos.
 
 \itemmark{5}
 O motor utiliza redutor de relação fixa com diferencial e tração dianteira \cite{fiatde}.
@@ -426,22 +421,22 @@ Preço unitário & R\$ 5.712 & EUR 649 & USD 460 & USD 495,99 \\
 \end{tabular}
 \end{table}
 
-Como as massas publicadas das alternativas não incluem acessórios, adota-se
-\SI{1}{kg} adicional por unidade. Com isso, os conjuntos Lightweight, ZOUPW e Renogy
-pesam, respectivamente, 44,8, 52,6 e 58,8 kg. As fichas são específicas do
-EcoFlow Lightweight, ZOUPW 450 W N-Type 16BB e Renogy RSP400LSC-G1 \cite{ecoflowlw,zoupw,renogy}.
-Não se confirmou equivalência deste último com o nome E.FLEX. A loja oficial indicava
-USD 495,99/unidade, sem estoque em 25/11: USD 1.983,96 por quatro, sem frete/impostos
-\cite{renogypreco}. O cenário principal mantém os EcoFlow atuais.
+A Tabela~\ref{tab:portateis} concentra a comparação dos quatro conjuntos
+\cite{ecoflowlw,zoupw,renogy,renogypreco}. As massas das alternativas não incluem
+acessórios: com a hipótese adicional de 1 kg por unidade, os conjuntos
+Lightweight, ZOUPW e Renogy passam a 44,8/52,6/58,8 kg. Mantêm-se os EcoFlow atuais.
+A verificação por ficha admite os quatro candidatos no MPPT 150/60 em 2S2P;
+as tensões, correntes e os envelopes de abertura e guarda constam do
+Apêndice~\ref{ap:memorias}. Para o transporte, adotam-se quatro cintas SpanSet
+Spannfix de 35 mm e LC 1000 daN, dois trilhos allsafe Airline Standard 71206
+e quatro engates KERL 1000. A combinação publicada tem capacidade de 1000 daN
+pela EN 12640; no projeto, limita-se cada ponto a 800 daN e dimensionam-se
+contraplacas próprias, sem depender dos olhais OEM de capacidade desconhecida
+\cite{spanset500,allsafe500}. O grupo de 84 kg é contido por um cesto de cintas
+com proteção das bolsas. A análise da geometria de implantação, em 48 casos de
+força horizontal e distribuição de rigidez, fornece tração máxima de 6,81 kN,
+abaixo dos limites de 8 kN da fixação dimensionada e 10 kN da cinta.
 
-Os quatro candidatos atendem à verificação por ficha do MPPT 150/60 em 2S2P: $V_{oc}$ frio abaixo de 150 V e
-$I_{sc}$ abaixo de 50 A. Os envelopes dobrados cabem no espaço de
-\qtyproduct{1,10 x 0,38 x 0,98}{m}, com retirada pelas portas traseiras; conectores e
-acessórios exigem conferência. Uma fileira leste--oeste ocupa 3,7--4,6 m por 1,7--2,2 m;
-para duas fileiras, a distância contra sombra às 9h é 3,7--4,8 m.
-
-A retenção dos \SI{84}{kg} usa $F=5mg=\SI{4,12}{kN}$: duas cintas independentes de pelo
-menos \SI{5}{kN} cada e contenção positiva. A resistência dos olhais OEM não foi demonstrada.
 
 Como sensibilidade, inclinar o teto para norte em 5/10/20° eleva sua energia de 5,94
 para 6,43/6,89/7,65 kWh. A 20° para sul são 3,61 kWh; para leste/oeste a variação fica
@@ -482,8 +477,18 @@ fusível JLLN 200 A/20 kA e JLLN 80 A no MPPT. Os aparelhos recebem \SI{220}{V}/
 iluminação e bombas usam conversor de \SI{12}{V}. O chicote de alta tensão permanece OEM;
 a capacidade térmica da referência RADOX de \SI{120}{mm^2} é avaliada na Seção~\ref{item:30} \cite{radox}.
 
-Em 324 casos, a corrente de operação chega a \SI{103}{A} e a queda de tensão a 0,74\%.
-Nos 144 casos de falta, com resistência interna de \SIrange{10}{40}{m\ohm} por módulo,
+A varredura de operação combina três tensões (43,5/48/53,5 V), três
+temperaturas do cobre (20/40/90 °C), três seções (70/95/120 mm²), três
+comprimentos totais de laço (0,4/4/10 m) e quatro cargas CA
+(500/2000/3700/4000 W): $3^4\times4=324$ casos. Mantêm-se o material e o
+rendimento de 90\% do inversor. Resolve-se a corrente e a queda de tensão
+considerando a resistência do laço; os máximos são \SI{103}{A} e 0,74\%.
+Essa triagem verifica tensão e perdas, não a ampacidade instalada.
+Os 144 casos de falta combinam as mesmas três tensões e três seções,
+quatro resistências internas por módulo (10/20/30/40 m\si{\ohm}) e quatro
+comprimentos de laço (0/0,4/4/10 m), com três módulos em paralelo.
+Não há carga CA nessa conta: calcula-se o curto prospectivo e compara-se
+com a capacidade de interrupção do fusível. Com essa resistência assumida,
 o envelope de \SIrange{2,75}{16,05}{kA} fica abaixo dos \SI{20}{kA} do fusível.
 O limite publicado do US5000, $<\SI{2000}{A}/\SI{1}{ms}$ por módulo, reduz 63 casos \cite{pylontech}.
 A varredura de referência de \SIrange{1}{50}{m\ohm}, mais ampla, produz 56 casos
@@ -511,9 +516,18 @@ O inversor é o \textbf{MultiPlus-II GX 48/5000/70-50}: \SI{4000}{W} contínuos 
 
 No balanço, as perdas FV são 10\%; os rendimentos agregados do inversor e do conversor
 CC são 0,90. Os bancos são distintos: a tração só recebe solar por uma interface externa
-CCS2 hipotética, com o veículo parado, $\eta_{CC}=0{,}90$ e mínimo de
+CCS2 hipotética (Figura~\ref{fig:fluxo_eletrico}), com o veículo parado,
+$\eta_{CC}=0{,}90$ e mínimo de
 \SI{0,38}{kW} na saída. O modelo aloca geração fotovoltaica a essa interface;
 não transfere a energia armazenada no banco de serviços para a tração.
+A restrição de recarga da tração em movimento é uma hipótese operacional de
+uma interface externa conectada durante a parada, não um limite solar do teto
+nem uma propriedade OEM demonstrada. Durante a marcha, o teto pode continuar
+atendendo à habitação pelo circuito independente de serviços.
+O piso de 0,38 kW é medido \emph{na saída} da interface: para atingi-lo,
+o excedente em sua entrada deve ser pelo menos $0{,}38/0{,}90=0{,}422$ kW,
+depois de atender aos serviços. As perdas FV de 10\% ocorrem a montante desse
+limiar e não representam o mesmo rendimento de conversão CC.
 
 A hipótese de 0,38 kW serve para estudar o aproveitamento de excedentes pequenos;
 não corresponde a uma especificação publicada de carregador CCS2 selecionado.
@@ -532,9 +546,11 @@ instantâneo também precisa superar o mínimo da interface. A recarga CA é uma
 alternativa de integração, e os números de autonomia apresentados adiante permanecem
 referências para a cadeia CC idealizada, não resultados atribuídos ao EVSE.
 
-A regra de prioridade aplicada no replay repõe primeiro o banco de serviços até
-100\% de SOC, já considerando a demanda do intervalo e 95\% de rendimento de
-carga. Só o excedente segue à tração, se o veículo estiver parado, houver espaço
+Na Figura~\ref{fig:fluxo_eletrico}, a geração primeiro cobre a demanda da
+habitação no intervalo; se o banco foi descarregado, parte da mesma geração
+repõe o armazenamento. A carga desse banco tem rendimento assumido de 95\%.
+A regra de prioridade aplicada nos replays repõe o banco de serviços até
+100\% de SOC, já considerando a demanda do intervalo. Só o excedente segue à tração, se o veículo estiver parado, houver espaço
 na bateria de tração e a potência entregue superar 0,38 kW. As reservas de
 10/20\% ou 20/30\% são pisos de descarga tração/serviços, distintos desse limiar
 de potência. O modelo não usa histerese nem tempo mínimo de sessão; essa
@@ -587,7 +603,10 @@ indicadas no texto, e não inferidas da fotografia.}
 \designsec{Arrefecimento e lubrificação}
 \itemmark{10}
 Adota-se circuito líquido de água-glicol 50/50, radiador frontal, ventilador e bomba
-elétrica, tendo a Bosch PCE2-XL 039202453G como referência \cite{bosch}.
+elétrica, tendo a Bosch PCE2-XL 039202453G como referência documentada de bomba
+\cite{bosch}, sem identificá-la como a peça instalada no E-Ducato.
+A Tabela~\ref{tab:arrefecimento_especificacoes} separa essa referência de produto
+dos componentes preservados e das dimensões ou propriedades estimadas.
 Na potência de \SI{205}{kW}, o calor do motor/inversor, incluindo os \SI{96}{W} da bomba,
 é 10,9/22,9/36,3 kW para rendimentos combinados de 95/90/85\%.
 O caso de 90\% é a referência de dimensionamento; o cálculo da bomba e do radiador
@@ -596,7 +615,8 @@ o regime térmico, uma condição mais exigente que um pico curto de aceleraçã
 
 
 \begin{table}[htbp]\centering\small
-\caption{Componentes do circuito térmico. OEM significa mantido na tara do veículo.}
+\caption{Referências do circuito térmico. Elementos originais permanecem na tara;
+dimensões, propriedades e vazões indicadas como hipóteses não são dados da variante.}
 \label{tab:arrefecimento_especificacoes}
 \begin{tabularx}{\linewidth}{lXr}
 \toprule Componente / quantidade & Material, dimensão e origem & Massa \\\midrule
@@ -609,16 +629,48 @@ Vaso/tampa, 1 & vaso polimérico; tampa de 100 kPa(g) é hipótese do estudo de 
 Bateria, 1 circuito & placa fria e resfriador equivalente; 20 kg de fluido na hipótese térmica; não é refrigerante do A/C & OEM \\
 \bottomrule\end{tabularx}\end{table}
 
-O armário de 48 V precisa rejeitar $4000(1/0{,}90-1)=444$ W.
-Para elevar o ar em até 10 K, $\dot V=\dot Q/(\rho c_p\Delta T)\approx145$ m³/h.
-O ventilador e seus dutos ainda não foram selecionados; massa/custo ficam nas reservas
-de montagem/elétrica. O FreshWell da habitação é independente do circuito da bateria.
-Prevê-se um caminho de ar externo pelo armário e descarga para fora, separado da
-renovação da cabine. Assim, os 444 W são carga da ventilação do armário, não um
-ganho integral do ar-condicionado da habitação. Se a admissão fosse pela cabine,
-a exaustão exigiria ar de reposição e novo balanço sensível/latente. Os 145 m³/h
-são vazão térmica para o ponto de 4 kW e 10 K; selecionar o ventilador exige também
-a perda de pressão de grelhas e dutos. A dissipação varia com a carga elétrica.
+\paragraph{Ventilação do armário de serviços.}
+Com 4 kW fornecidos pelo inversor e rendimento assumido de 90\%, o armário
+precisa rejeitar $\dot Q=4000(1/0{,}90-1)=444$ W. Pelo balanço de energia do ar,
+\[
+ \dot V=\frac{\dot Q}{\rho c_p\Delta T}
+ =\frac{444}{1{,}1\times1005\times10}
+ \simeq0{,}0402\ \mathrm{m^3/s}=145\ \mathrm{m^3/h}.
+\]
+O limite de 10 K define a elevação admitida entre entrada e saída. Selecionam-se
+\textbf{dois ebm-papst 4418 N de 48 V em paralelo}, não em série: cada um tem
+119×119×38 mm, 0,25 kg e potência nominal de 5,4 W. A faixa publicada de
+36--60 V é compatível com o banco de serviços \cite{ebm4418}. O ar entra por
+uma tomada externa baixa, atravessa o armário e sai para fora por tomada alta;
+o caminho é vedado em relação à cabine. O FreshWell da habitação permanece
+independente do circuito da bateria e desta ventilação.
+
+O projeto utiliza dutos de 200 mm, comprimento total de 2 m, duas grelhas
+250×250 mm com pelo menos 60\% de área livre, duas curvas e tela removível.
+Darcy--Weisbach, perdas locais ($\sum K=8,5$) e uma reserva de 10 Pa para a tela
+levam a \VentPerdaReq\ Pa na vazão mínima final de \VentRequisito\ m³/h.
+O balanço soma os 444 W de perdas, os 18 W em vazio considerados separadamente
+no orçamento e os 16 W dos ventiladores: \VentCalor\ W no total. A leitura conservadora da curva do
+fabricante, reduzida em 5 Pa, fornece \VentNominal\ m³/h a 48 V.
+A pressão da curva é ajustada de uma densidade de referência assumida de 1,2
+para 1,1 kg/m³. Uma estimativa pelas leis de semelhança a 43,5 V fornece \VentBaixaTensao\ m³/h e elevação
+calculada de \VentAquecimento\ K, ainda abaixo de 10 K. Essa extrapolação e os coeficientes
+locais são hipóteses de dimensionamento, não medições do conjunto instalado.
+A tela é acessível para limpeza; 10 Pa é o limite de perda adicional na vazão de referência,
+não autorização para operar com filtro obstruído.
+
+No orçamento diário, reservam-se 16 W contínuos para o par, acima dos 10,8 W
+nominais de ficha. Essa energia cabe no limite CC já adotado de 0,60 kWh/dia,
+conforme o desdobramento da Tabela~\ref{tab:orcamento_dc}; não é acrescentada
+novamente aos 7,23 kWh/dia usados na missão. A seleção e o dimensionamento
+estão definidos na Figura~\ref{fig:montagem_fechada}.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{fechamento_montagem.png}
+\caption{À esquerda, interseção das curvas do par de ventiladores com a rede de
+ar; curva de ficha lida aproximadamente e reduzida em 5 Pa. À direita, correção
+geométrica do inversor: rebaixamento de 25 mm libera o acesso de 100 mm e deixa
+10 mm adicionais até a longarina. São verificações do projeto, sem ensaio físico.}
+\label{fig:montagem_fechada}\end{figure}
 
 \itemmark{12}
 O veículo não utiliza óleo de motor. Permanecem o óleo do redutor/diferencial,
@@ -660,41 +712,50 @@ seria \SI{1620}{ppm}. Os 648 casos de sensibilidade mostram ventiladores de
 \begin{table}[htbp]
 \centering\small
 \caption{Equipamentos e materiais internos (layout A, cama fixa).}
-\begin{tabularx}{\linewidth}{lXr}
+\begin{tabularx}{\linewidth}{lXXr}
 \toprule
-Sistema & Marca/modelo e características & Massa [kg] \\
-\midrule
-Assentos & 2 bancos dianteiros do fabricante, giratórios para a área social & OEM \\
-Cama & estrado de 30 mm, quadro 50×50×3, postes 45×45×4 e colchão de espuma & \MassaCamaInventario \\
-Mobiliário & piso, tampo e divisórias em compensado naval & 82,2 \\
-Isolamento & Armaflex AF de \SI{32}{mm} + revestimento de \SI{6}{mm} & 151,5 \\
-Toalete/chuveiro & cassete Thetford Porta Potti 365 (\SI{21}{L}); box com chuveiro & 4,0 + 21,2 \\
-Água & tanques \SI{100}{L} limpa / \SI{70}{L} cinza, bomba Shurflo 4008 \SI{12}{V}, boiler Quick B3 \SI{15}{L} \SI{500}{W} & 17,3 + água \\
-Fogão & cooktop de indução Electrolux IE3TP, 1 zona, \SI{220}{V} & 2,3 \\
-Geladeira & frigobar Midea MRC10B2, \SI{93}{L}, compressor, \SI{14,1}{kWh/\text{mês}} & 20,8 \\
-Lavanderia & envelope de referência LG VC2; comparação com conjunto RV no texto & 73,0 (reserva) \\
-Eletrônicos & iluminação LED, carregadores USB, monitor de bateria (GX) & em cabos \\
-Climatização & Dometic FreshWell 3000 (item 11) & 21,0 \\
-\bottomrule
-\end{tabularx}
+Sistema & Dado de referência & Critério e hipótese & Massa [kg] \\\midrule
+Assentos & 2 bancos dianteiros de fábrica & Preservar bancos/cintos; giro previsto & OEM \\
+Cama & Estrado 30 mm, quadro 50×50×3 mm, postes 45×45×4 mm & Duas pessoas; resistência calculada com propriedades assumidas & \MassaCamaInventario \\
+Mobiliário & Compensado naval & Envelopes de acesso e massa por geometria/densidade & 82,2 \\
+Isolamento & ArmaFlex AF 32 mm + revestimento 6 mm & Reduzir transmissão; pontes térmicas estimadas & 151,5 \\
+Sanitário/chuveiro & Porta Potti 365,21 L; box & Coleta removível; reservatório 20 L no modelo & 25,2 \\
+Água & Limpa 100 L, cinza 70 L; Shurflo 4008; Quick B3 de 15 L,500 W & Separar capacidades e estado inicial; uso de 60 L/dia assumido & 17,3 + água \\
+Fogão & Electrolux IE3TP,220 V,2 kW & Compatibilidade de tensão; uso de 30 min/dia & 2,3 \\
+Geladeira & Midea MRC10B2,93 L,14,1 kWh/mês & Volume para duas pessoas; energia de ficha como referência & 20,8 \\
+Lavanderia & Reserva de envelope LG VC2 & Rotina semanal assumida; uso móvel excluído pelo manual & 73,0 \\
+Eletrônicos & LED, USB, monitor GX & Orçamento de energia estimado por rotina & em cabos \\
+Climatização & Dometic FreshWell 3000 & Carga térmica verificada no item 32; uso diário assumido & 21,0 \\
+\bottomrule\end{tabularx}
 \end{table}
 
-O layout A utiliza cama fixa, cozinha e banheiro. O consumo de referência é de
-\SI{60}{L/dia}, com reabastecimento e descarte diários; a lavadora usa \SI{68,8}{L/ciclo}.
-O inventário nominal distribui 100 kg de água entre 85 L no tanque e 15 L no
-boiler; não acrescenta 15 kg aos 100 kg já contabilizados. O tanque admite 100 L,
-mas essa capacidade geométrica não significa que tanque e boiler estejam ambos
-cheios no estado nominal. Na jornada com lavagem, a referência de 128,8 L de
-consumo e 122,8 L de águas cinzas ultrapassa o estoque nominal e o tanque cinza
-de 70 L. Prevê-se uma parada intermediária de abastecimento e descarte antes do
-ciclo; não se admite despejo no solo. A água adicional de secagem por condensação
-não foi quantificada, portanto esse balanço é um mínimo para aquela tecnologia.
+O layout A é a configuração com cama fixa, cozinha e banheiro. A Tabela~\ref{tab:agua}
+separa capacidade geométrica, água embarcada e consumo. O boiler recebe parte
+dos 100 L iniciais; não acrescenta 15 kg a esse estoque.
+\begin{table}[htbp]\centering\small
+\caption{Água: capacidades, estado inicial e operação para duas pessoas.}\label{tab:agua}
+\begin{tabularx}{\linewidth}{XrrX}\toprule
+Elemento ou rotina & Capacidade [L] & Inicial [L] & Uso e consequência \\\midrule
+Tanque de água limpa & 100 & 85 & Alimenta cozinha, banho e boiler \\
+Boiler Quick B3 & 15 & 15 & Água retirada do estoque limpo \\
+Tanque cinza & 70 & 0 & Recebe efluentes de banho, pia e lavagem \\
+Cassete sanitário & 20 no modelo & 0 & Reservatório removível; produto de referência: 21 L \\\midrule
+Dia comum & -- & -- & 60 L consumidos; 54 L cinza e 6 L para o sanitário \\
+Ciclo adicional de lavagem & -- & -- & 68,8 L/ciclo somados ao dia de uso \\
+Dia com lavagem & -- & -- & 128,8 L consumidos e 122,8 L cinza \\
+\bottomrule\end{tabularx}\end{table}
+Prevê-se reabastecimento e descarte diário, com parada intermediária antes da
+lavagem:128,8 L excedem os 100 L embarcados e 122,8 L excedem os 70 L do tanque
+cinza. Não se prevê descarte no solo. O consumo adicional de secagem por
+condensação não foi quantificado; a referência de lavagem é, portanto, um mínimo
+para uma tecnologia que também utilize água na secagem.
+
 \begin{table}[htbp]
 \centering\small
 \setlength{\tabcolsep}{4pt}
 \caption{Consumo diário da habitação (duas pessoas, uso moderado; valores estimados).}
 \label{tab:cargas}
-\begin{tabular}{llllr}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.25\linewidth}c>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}Xr}
 \toprule
 Aparelho & Alim. & Potência & Uso adotado & Energia [kWh/dia] \\
 \midrule
@@ -704,7 +765,7 @@ Ar-condicionado FreshWell & CA & \SI{1,15}{kW} elétricos (item 32) & 2,6\,h/dia
 Boiler Quick B3 & CA & \SI{500}{W} & \SI{40}{L/dia} de 25 para \SI{38}{\celsius} & 0,72 \\
 Lavagem, referência energética & CA & \SI{290}{W} médios/ciclo & 1 h/ciclo; 1 ciclo/semana & 0,04 \\
 Secagem, referência energética & CA & \SI{1000}{W} médios/ciclo & 2 h/ciclo; 1 ciclo/semana & 0,29 \\
-LED, eletrônicos e bombas & CC & \SI{75}{W} médios no uso & 8 h/dia distribuídas & 0,60 \\
+LED, eletrônicos, bombas e ventilação & CC & orçamento por rotina & desdobramento na Tabela~\ref{tab:orcamento_dc} & 0,60 \\
 \midrule
 \multicolumn{4}{l}{Energia nos aparelhos (CA 5,52 + CC 0,60)} & 6,12 \\
 \multicolumn{4}{l}{Perdas de conversão (inversor e conversor de \SI{12}{V}, rendimento 0,90)} & 0,68 \\
@@ -712,7 +773,7 @@ LED, eletrônicos e bombas & CC & \SI{75}{W} médios no uso & 8 h/dia distribuí
 \midrule
 \multicolumn{4}{l}{\textbf{Energia retirada do banco de serviços}} & \textbf{7,23} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 Consumo do frigobar, potência da indução e dados de lavagem/boiler vêm das fichas
@@ -758,19 +819,7 @@ As parcelas incluem perdas de conversão e consumo em vazio; os ciclos semanais 
 \end{figure}
 
 
-\begin{table}[htbp]\centering\small
-\caption{Dimensões de integração, em metros; uma unidade por aparelho.}
-\begin{tabularx}{\linewidth}{lXp{5cm}}
-\toprule Elemento & Material / tipo & Envelope [m] \\\midrule
-Midea MRC10B2 & gabinete metálico/isolante, frigobar compressor & $0{,}450\times0{,}472\times0{,}860$ \\
-Lavanderia (reserva LG) & gabinete/tambor, envelope de estudo & $0{,}620\times0{,}600\times0{,}850$ \\
-Electrolux IE3TP & superfície vitrocerâmica, indução & $0{,}358\times0{,}280\times0{,}062$ \\
-Porta Potti 365 & conjunto sanitário polimérico & $0{,}427\times0{,}383\times0{,}414$ \\
-Cama / colchão & compensado/aço/espuma; materiais do item 17 & $1{,}950\times1{,}350\times0{,}120$ (colchão) \\
-Tanques limpa/cinza & polímero, envelopes estimados & $0{,}80\times0{,}50\times0{,}25$ / $0{,}70\times0{,}50\times0{,}20$ \\
-Boiler Quick B3 & reservatório metálico de 15 L, 500 W & $0{,}40^3$, envelope estimado \\
-Assentos, 2 & bancos com cinto e mecanismos OEM & massa/dimensões individuais na tara; não desmembradas \\
-\bottomrule\end{tabularx}\end{table}
+As cotas dos envelopes estão no Apêndice~\ref{ap:memorias}.
 
 \begin{figure}[htbp]\centering
 \begin{minipage}{.30\linewidth}\centering
@@ -794,7 +843,12 @@ Fotografia e características: Splendide/Westland Sales \cite{splendide}.}
 São mantidas a suspensão McPherson dianteira com barra estabilizadora, o eixo traseiro
 com molas parabólicas e a direção por pinhão/cremalheira com assistência elétrica.
 
-Nos 81 casos do layout A, as cargas variam de \SIrange{\FrenteMinA}{\FrenteMaxA}{kg}
+Para o layout A (cama fixa), combinam-se quatro entradas com três níveis cada:
+fator das massas estimadas 0,8/1,0/1,2; fração da tara no eixo traseiro
+35/42/50\%; altura de seu CG 0,65/0,78/0,90 m; e distribuição limpa/cinza/cassete
+100/0/0,50/40/10 ou 10/70/20 L, conservando 100 L totais (a parcela do boiler
+é retirada da água limpa). São $3^4=81$ combinações, com geometria e massas
+publicadas mantidas. Nesses casos, as cargas variam de \SIrange{\FrenteMinA}{\FrenteMaxA}{kg}
 na dianteira e \SIrange{\TrasMinA}{\TrasMaxA}{kg} na traseira. Os limites por eixo OEM não foram obtidos; dimensões e massas individuais da suspensão
 e da direção permanecem incluídas na tara, sem desmembramento publicado. Com o
 centro de gravidade da montagem final, a estimativa
@@ -813,27 +867,37 @@ parafusos, soldas e a região do monobloco que recebe a carga também precisam
 suportar o mesmo caminho de esforços. As dimensões calculadas não definem,
 sozinhas, um ponto de ancoragem autorizado pela Fiat.
 
-A maior utilização, 0,99, ocorre na chapa do boiler cheio (22 kg): 160×100×6 mm,
-5g lateral+1g vertical, CG a 0,30 m e excentricidade de 0,25 m.
-Essas chapas não foram somadas ao item 18 porque substituem reservas sem massa líquida
-conhecida. Somadas integralmente, levam a \SI{\MassaComChapas}{kg}, ainda com margem
-de \SI{\MargemComChapas}{kg}. Carga do teto e ancoragens OEM seguem sem confirmação.
+A maior utilização calculada é 0,99. As 18 chapas somam 33,1 kg brutos;
+sem conhecer a massa dos suportes que substituem, não se soma essa parcela
+como acréscimo líquido. A adição integral conservadora elevaria a massa a
+\SI{\MassaComChapas}{kg}, com \SI{\MargemComChapas}{kg} de margem ao PBT.
+A memória local e as hipóteses do inventário ficam no Apêndice~\ref{ap:memorias}.
 
 \itemmark{16}
 A carroceria, o para-brisa, os vidros e as portas dianteiras/lateral/traseiras são OEM
 e já integram os \SI{2790}{kg} de base. A conversão acrescenta uma janela de acrílico duplo, moldura de poliuretano e tela, Dometic S4
 9104104526, de \qtyproduct{544 x 330}{mm}, recorte 499×298 mm e massa de 4 kg \cite{janelaS4}.
-Requadro e nervuras exigem conferência no veículo.
 
-Mantém-se o deck na posição prevista; o projeto não adota a claraboia Micro
-Heki. A faixa frontal disponível, de 288 mm, é menor que seu gabarito de 390 mm; portanto não se instala claraboia \cite{microheki,microespaco}. Preveem-se entrada
-vedada dos cabos de teto e duas passagens protegidas de água no piso.
+A configuração final mantém o deck na posição prevista, sem claraboia;
+as passagens de cabos e água são protegidas e vedadas.
 
-A parede tem ArmaFlex de 32 mm e revestimento de 6 mm. Com os filmes de ar,
-$R''=\SI{1,340}{m^2.K/W}$ e $U=\SI{0,746}{W/(m^2.K)}$ \cite{armaflex}.
-O modelo usa 39,16 m² opacos, 4,60 m² de vidro ($U_v=5{,}7$, fator solar 0,60) e
-pontes térmicas de 10 W/K, resultando em $UA=\SI{65,44}{W/K}$.
-A reserva de janelas/proteções é 16 kg: 4 da janela e 12 dos demais elementos.
+A parede combina ArmaFlex de 32 mm e revestimento de 6 mm. Cada camada oferece
+uma resistência $L/k$ por unidade de área; os filmes de ar interno e externo
+completam a série. Sua soma dá $R''=\SI{1,340}{m^2.K/W}$ e
+$U=1/R''=\SI{0,746}{W/(m^2.K)}$ \cite{armaflex}. Parede e vidro são caminhos
+em paralelo: suas condutâncias se somam, em vez de suas resistências.
+\[
+ UA=U_{op}A_{op}+U_vA_v+(UA)_{pontes}
+ =0{,}746(39{,}16)+5{,}7(4{,}60)+10
+ \simeq\SI{65,44}{W/K}.
+\]
+As áreas opacas e envidraçadas vêm do envelope geométrico; $U_v=5{,}7$ W/(m²K)
+e as pontes de 10 W/K são hipóteses. As pontes representam caminhos mais
+condutores pela estrutura. Assim, para uma diferença de temperatura $\Delta T$,
+a parcela de transmissão é $UA\Delta T$; ganhos solares pelos vidros, com fator
+solar assumido de 0,60, são calculados separadamente. Esse UA entra no balanço
+da cabine e não inclui a renovação do ar. A reserva de janelas/proteções é 16 kg:
+4 da janela e 12 dos demais elementos.
 
 \designsec{Geometria, montagem e massa}
 As posições dos componentes, a massa e a aerodinâmica ligam as escolhas de projeto
@@ -866,10 +930,8 @@ entre os bancos de serviço e de tração é hipótese de estudo.}
 \end{figure}
 
 \itemmark{17}
-O modelo mede 5,981 m de comprimento, 2,079 m de largura (2,491 com espelhos) e 2,688 m
-com o deck. Difere do catálogo em 17 mm a menos no comprimento e 29 mm a mais na largura.
-O layout A foi escolhido pelo acesso aos equipamentos; no B, os 474 mm disponíveis
-são 6 mm inferiores à extensão de porta de 480 mm exigida no envelope de referência.
+O layout A, com cama fixa, foi escolhido pelo acesso aos equipamentos;
+a alternativa B prejudica a abertura da lavanderia (Apêndice~\ref{ap:memorias}).
 \begin{figure}[htbp]
 \centering\includegraphics[width=\linewidth]{i17_vistas_exterior.png}
 \caption{Vistas lateral, superior e frontal e perspectiva da geometria externa usada
@@ -880,7 +942,8 @@ L3H2.}
 \end{figure}
 \begin{figure}[htbp]
 \centering\includegraphics[width=\linewidth]{i17_layout_interno.png}
-\caption{Layout A com os envelopes da montagem final. O banco US5000 vai de 0,360 a \SI{0,863}{m} acima do piso acabado, cuja altura é de \SI{0,680}{m} em relação ao solo.}
+\caption{Layout A com os envelopes da montagem final. O cassete é o
+reservatório removível de dejetos do sanitário. O banco US5000 vai de 0,360 a \SI{0,863}{m} acima do piso acabado, cuja altura é de \SI{0,680}{m} em relação ao solo.}
 \label{fig:layout}
 \end{figure}
 \begin{figure}[htbp]
@@ -890,31 +953,17 @@ motor OEM sob o piso, layout A e deck solar sobre trilhos apoiados no teto abaul
 \label{fig:corte}
 \end{figure}
 
-O banco US5000 fica sob a cama, com topo a 0,863 m do piso, 117 mm abaixo do estrado
-e 67 mm abaixo do quadro. Há folga de 1 mm ao poste e 2 mm entre o banco e o
-envelope de acesso do inversor, que já inclui 100 mm de espaço livre; os 2 mm
-não são a distância à carcaça. O suporte apoia no piso e sobre a caixa de roda estimada;
-sua utilização é 0,41 no aço e 0,31 nos parafusos a 5g.
-A elevação de 0,320 m e o avanço de 6 mm do banco, além do recuo de 60 mm do
-cooktop, foram transferidos aos momentos do inventário. O CG vertical passa de
-0,942 para 0,951 m, sem mudança de massa. A conferência dos envelopes também
-identifica invasão de 15 mm da viga da cama no espaço de serviço do inversor,
-embora não haja contato com sua carcaça. O detalhe exige reposicionar a viga ou
-o inversor antes de interpretar a montagem como solução de instalação.
-
-A cama utiliza compensado de 30 mm, quadro S235 50×50×3 mm e quatro postes 45×45×4 mm.
-Foram verificados duas pessoas de 80 kg, ajoelhamento com fator 2, 3g vertical sem
-ocupantes e 5g lateral. Adotam-se $E_{comp}=8$ GPa e resistência de cálculo 15,33 MPa,
-hipóteses a confirmar no painel; para o aço, $E=210$ GPa e $f_y=235$ MPa.
-\[
- I=\frac{b^4-(b-2t)^4}{12},\quad \sigma=\frac{M}{I/(b/2)},\quad
- \delta=\frac{5qL^4}{384EI}\leq L/300.
-\]
-\input{tabela_cama}
-O máximo é \UtilCama, nos postes; a longarina central também atende ao ajoelhamento.
-Quatro M8 classe 8.8 por base, com braço de 60 mm, atendem no aço; a amarração por
-quatro M8 à parede é complementar. Soldas, bases e arrancamento na carroceria não
-foram validados. A montagem por envelopes não constitui desenho de fabricação.
+O banco de serviços fica sob a cama, apoiado no pedestal e na caixa de roda.
+A verificação da cama resulta em utilização máxima de \UtilCama\ no modelo;
+as propriedades assumidas, casos de carga e contas constam do
+Apêndice~\ref{ap:memorias}. Soldas, bases e arrancamento na carroceria
+não foram ensaiados. O inversor foi rebaixado em 25 mm na montagem detalhada,
+sem alterar a cama ou o banco. A distância de sua carcaça à longarina passa
+a 110 mm; o envelope de serviço de 100 mm fica livre, com 10 mm adicionais.
+A verificação de todas as caixas do layout não identifica interseção desse
+envelope com outro equipamento. Os momentos do inventário incorporam o
+deslocamento: a variação do CG vertical do veículo é de apenas $-0,192$ mm,
+sem mudança de massa ou de carga estática por eixo.
 
 \itemmark{18}
 A massa calculada é \textbf{\SI{\MassaNom}{kg}}, incluindo duas pessoas de 80 kg,
@@ -923,16 +972,14 @@ O CG é $(\CgX;\CgY;\CgZ)$ m; as cargas são \SI{\EixoDianteiro}{kg} na dianteir
 e \SI{\EixoTraseiro}{kg} na traseira.
 O referencial tem origem no eixo dianteiro, $x$ positivo para trás e altura
 medida a partir do solo. Como o CG da base OEM não foi publicado, o nominal
-adota 42\% da tara no eixo traseiro e altura de 0,78 m. As sensibilidades
-consideram frações de 35/42/50\% e alturas de 0,65/0,78/0,90 m, além de massa
-estimada e distribuição da água. Portanto, o CG e as reações nominais dependem
-dessa aproximação da base; não são valores medidos do E-Ducato.
+adota 42\% da tara no eixo traseiro e altura de 0,78 m. Esses valores são
+estimativas da base, não medições; as faixas usadas no envelope de cargas
+por eixo estão no Apêndice~\ref{ap:memorias}. O estepe é considerado incluído
+na tara, premissa a confirmar na pesagem e na documentação.
 \input{tabela_massa}
-A massa líquida da estrutura da cama é de \SI{\MassaExtraCama}{kg}, descontada a
-reserva de 12 kg para evitar dupla contagem. O envelope estrutural de 30 kg de colchão/roupa é conservador; o inventário tem
-12 kg de colchão. A margem varia de \SIrange{\MargemMinA}{\MargemMaxA}{kg} nos casos do
-layout A. As chapas gerais são tratadas separadamente no item 15; cumprir o PBT não
-comprova os limites por eixo.
+O inventário evita duplicar a reserva anterior da cama e conserva 100 L de água
+entre os reservatórios. Cumprir o PBT não confirma os limites por eixo,
+que exigem verificação própria.
 
 \designsec{Aerodinâmica e resistências ao movimento}
 \itemmark{19}
@@ -1005,6 +1052,10 @@ individual confirmada; não se interpreta o total como imposto efetivamente devi
 \FloatBarrier
 \clearpage
 \subsection{Simulações}
+Antes de avaliar autonomia, fixa-se o consumo da habitação: \SI{7,23}{kWh/dia}
+retirados do banco de serviços, já com conversões e consumo em vazio
+(Tabela~\ref{tab:cargas}). Esse total é separado dos 700 W de auxiliares da
+tração, contabilizados somente durante o movimento.
 As escolhas anteriores são avaliadas a seguir nas condições do enunciado. Primeiro,
 analisam-se o aquecimento dos componentes e a capacidade de resfriamento; em seguida,
 as resistências ao movimento permitem calcular desempenho, consumo e autonomia.
@@ -1483,13 +1534,25 @@ adicional só entra no inventário após seleção e substituição líquida das
 A ficha limita a variante de 4250 kg a \textbf{90 km/h}. Com $i=10$,
 $\eta_{red}=0{,}97$ e $\mu=0{,}8$, a integração fornece
 \textbf{\SI{\AcelNoventa}{s} de 0--90} e, retirando o limitador apenas no modelo,
-\textbf{\SI{\AcelCem}{s} de 0--100}. Nos 36 casos, os tempos variam de
+\textbf{\SI{\AcelCem}{s} de 0--100}. Os 36 casos combinam duas massas
+(nominal e 4250 kg), três relações (8/10/12), três rendimentos do redutor
+(0,95/0,97/0,99) e dois coeficientes de aderência (0,6/0,8).
+O torque/potência de pico, o raio geométrico e a aerodinâmica nominal ficam
+fixos. A relação altera a força transmitida; rendimento, massa e aderência
+alteram a aceleração disponível. Os tempos variam de
 \AcelMinNoventa\ a \AcelMaxNoventa\ s e de \AcelMinCem\ a \AcelMaxCem\ s.
 \[
  ma=\min(T(\omega)i\eta_{red}/r,\mu N_f)-F_a-F_r,\qquad
  N_f=mg\frac{L-x}{L}-ma\frac{h}{L}.
 \]
-A transferência de carga reduz a aderência dianteira; o modelo usa a massa total sem inércia rotacional. O envelope de torque/potência,
+Em cada velocidade, o modelo converte o torque do motor em força nas rodas
+pela redução $i$, rendimento $\eta_{red}$ e raio $r$. O envelope do motor
+limita essa força por torque ou potência; o pneu também limita a força a
+$\mu N_f$. Ao acelerar, a carga transferida $mah/L$ diminui $N_f$ na dianteira.
+Resolve-se essa dependência com a aceleração, subtraem-se arrasto $F_a$ e
+rolamento $F_r$, e integra-se $dt=dv/a(v)$ até a velocidade desejada.
+$L$ é o entre-eixos, $x$ a posição longitudinal do CG desde o eixo dianteiro
+e $h$ sua altura. O modelo usa a massa total sem inércia rotacional. O envelope de torque/potência,
 a relação e o raio livre de 0,372 m são hipóteses. Com raio equivalente de rolamento
 de 0,359 m, obtido de 2255 mm por volta no catálogo Continental,
 os tempos passam a \AcelRaioNoventa/\AcelRaioCem\ s.
@@ -1501,7 +1564,9 @@ O limitador de fábrica é distinto do CTB: prevalece a sinalização; sem ela,
 a categoria “demais veículos” tem 90 km/h em rodovias \cite{ctb}.
 \begin{figure}[htbp]
 \centering\includegraphics[width=0.72\linewidth]{i28_aceleracao.png}
-\caption{Aceleração no plano, sem vento ($i = 10$, $\eta_t = 0{,}97$, $\mu = 0{,}8$).}
+\caption{Aceleração no plano com o CG nominal ($i=10$, $\eta_{red}=0{,}97$,
+$\mu=0{,}8$, raio geométrico 0,372 m). A linha cheia termina no limitador de 90 km/h;
+a extensão tracejada até 100 km/h retira apenas esse limitador no modelo.}
 \end{figure}
 
 \itemsec{26}{Consumo de energia em função da velocidade}
@@ -1510,28 +1575,36 @@ Em pista plana, com $v$ em m/s e potência auxiliar em W:
  e(v)=\frac{1}{3600}\left[\frac{C_rmg+\rho C_dAv^2/2}{\eta}+
  \frac{P_{aux}}{v}\right]\quad[\mathrm{kWh/km}].
 \]
+Aqui, $e $ é o consumo na bateria [kWh/km], $C_r$ o coeficiente de rolamento
+[--], $m$ a massa [kg], $g$ a gravidade [m/s²], $\rho$ a densidade do ar
+[kg/m³], $C_d$ o coeficiente de arrasto [--], $A$ a área de referência [m²],
+$\eta$ o rendimento agregado bateria--rodas [--] e $P_{aux}$ a potência
+auxiliar da tração [W]. O primeiro termo soma rolamento e arrasto, corrige
+as perdas de tração e, com o segundo, soma os auxiliares por unidade de
+velocidade; o fator 1/3600 converte J/m em kWh/km.
 O inverso fornece km/kWh. Com $\eta=0{,}90$ e $P_{aux}=700$ W, obtêm-se
 \textbf{\DistanciaEnergiaQuarenta\ km/kWh} a 40 km/h e
 \textbf{\DistanciaEnergiaOitenta\ km/kWh} a 80 km/h
 (\ConsumoQuarenta/\ConsumoOitenta\ kWh/km), calculados no lado da bateria.
 Dobrar a velocidade quadruplica o arrasto; o rolamento permanece constante.
 
-Para distinguir as causas da variação de consumo, a Figura~\ref{fig:parametros_consumo}
-mostra 20 casos em que apenas um parâmetro muda por vez. A referência mantém a massa
-nominal, $C_d=\RefCd$, $C_r=0{,}012$, rendimento de 90\% e auxiliares de 700 W.
-As demais curvas alteram massa, arrasto, rolamento, rendimento ou auxiliares, sem
-mudar as condições ambientais. Assim, seus efeitos não são confundidos entre si.
+A Figura~\ref{fig:parametros_consumo} isola o benefício de reduzir o arrasto:
+compara a referência e $-10$\% em $C_dA$, mantendo a área fixa e reduzindo
+somente $C_d$. Massa, rolamento, rendimento de 90\%, auxiliares de 700 W e
+ambiente permanecem iguais. A hipótese não afirma que uma nova geometria
+já tenha atingido essa redução. As variações dos outros parâmetros ficam
+no Apêndice~\ref{ap:memorias}.
 \begin{figure}[htbp]\centering
-\includegraphics[width=0.85\linewidth]{comparacao_consumo.png}
-\caption{Consumo a 40 e 80 km/h ao alterar um parâmetro por vez; os demais permanecem na referência.}
-\label{fig:parametros_consumo}
-\end{figure}
-A resistência ao rolamento afeta as duas velocidades, enquanto o arrasto pesa mais
-a 80 km/h. A energia dos auxiliares por quilômetro cresce quando se reduz a velocidade;
-nessa análise, 0 e 1400 W são sensibilidades deliberadas, sem alterar a escolha de 700 W.
+\includegraphics[width=0.85\linewidth]{revisao_arrasto_menos10.png}
+\caption{Consumo na bateria: referência e redução hipotética de 10\% no arrasto,
+com as demais entradas fixas. O benefício cresce com a velocidade.}
+\label{fig:parametros_consumo}\end{figure}
 
 Para avaliar a ordem de grandeza, a ficha MY25 informa 26,2--27,3 kWh/100 km e
-406--424 km WLTP para a família de 4250 kg \cite{fiatsk}. O modelo convertido
+406--424 km WLTP para a família de 4250 kg \cite{fiatsk}. Esses são valores
+de ficha da família, não resultados da conversão.
+
+O modelo convertido
 resulta em \ConsCemQuarenta\ kWh/100 km a 40 km/h e \ConsCemOitenta\ kWh/100 km a 80 km/h. Não se trata
 de reprodução do WLTP: velocidade constante, massa da conversão, deck, ausência
 de paradas e condições ambientais são diferentes. A comparação orienta a leitura
@@ -1686,7 +1759,7 @@ Pneus & capacidades 2380/2590 kg por eixo & cargas 1997/2046 kg; margens 383/544
 Cabo 185 mm² & meta 125 °C & 118 °C a 382 A; cerca de 7 K & no cofre modelado; não atende ao pico permanente de 489 A \\
 Habitação & carga até 2700 W & 2311 W com cortina; 389 W & IAC=0,5 e capacidade nominal; em IAC=0,7, margem 166 W \\
 Radiador & entrada do inversor até 65 °C & 55,1 °C; 9,9 K & com redutor no mesmo circuito, 63,2 °C e 1,8 K \\
-Serviços & reserva SOC 20\% na viagem & interrupção ERA5 na política de referência & requer outra gestão para manter a demanda completa nos períodos críticos \\
+Serviços & reserva SOC 20\% na viagem & mínimo de \ChegadaSocMin\% no caso final ERA5 & chegada a Chuí em \ChegadaChuiDias\ dias; demanda habitável integralmente atendida \\
 \bottomrule
 \end{tabularx}\end{table}
 
@@ -1724,7 +1797,7 @@ Item & Grandeza & Resultado & p. \\
 26 & Consumo & \DistanciaEnergiaQuarenta\ km/kWh a 40 km/h; \DistanciaEnergiaOitenta\ km/kWh a 80 km/h  & \pageref{item:26} \\
 27 & Autonomia diária & sem solar: \AlcanceDia\ km a \VelocidadeDia\ km/h; com solar: \DiaSolarKm\ km na política testada a \DiaSolarVel\ km/h, SOC final \DiaSolarSoc\%  & \pageref{item:27} \\
 28 & Vmax, 0--100 & 90 km/h (limitador de fábrica); 0--90 em \AcelNoventa\ s; 0--100 teórico, sem limitador, em \AcelCem\ s  & \pageref{item:28} \\
-29 & 7000 km & céu limpo repetido: \MissaoDias\ dias; céu limpo variável: \GeoClearDias\ dias a \MissaoV\ km/h. ERA5: política interrompida em \GeoEraKm\ km por reserva dos serviços; cadeia CC idealizada  & \pageref{item:29} \\
+29 & 7000 km & céu limpo repetido: \MissaoDias\ dias; céu limpo variável: \GeoClearDias\ dias a \MissaoV\ km/h. ERA5 com orientação 0°/45°N:7000km em\ChegadaSeteMil\ dias e Chuí em\ChegadaChuiDias\ dias; cadeia CC idealizada  & \pageref{item:29} \\
 30 & Cabos & 489 A no pico; campo permanente: 217,5/149,6 °C em 120/185 mm²; a 382 A: 158/118 °C no cofre; 185 mm² atende 125 °C no normal  & \pageref{item:30} \\
 31 & Cabine fechada & 49,1 °C (zona única); 50,3 °C médio no CFD 3D  & \pageref{item:31} \\
 32 & A/C & 1 pessoa/30 m³/h: 2,52 kW; 2 pessoas/62 m³/h: 2,87 kW sem cortina e 2,31 kW com cortina  & \pageref{item:32} \\
@@ -1736,8 +1809,15 @@ Item & Grandeza & Resultado & p. \\
 
 \section{Conclusão}
 O Aurora Solar reúne habitação para duas pessoas e geração fotovoltaica sobre uma base
-comercial. A massa nominal de \SI{\MassaNom}{kg} atende ao PBT; as verificações locais
-não substituem a confirmação das ancoragens e dos limites por eixo.
+comercial. A massa nominal de \SI{\MassaNom}{kg} fica abaixo do PBT de 4250 kg.
+A distribuição por eixo foi calculada a partir do inventário e das hipóteses de
+centro de gravidade apresentadas no memorial.
+A retenção dos portáteis utiliza cintas de 1000 daN e fixações dimensionadas para 800 daN com contraplacas
+reforçadas; a ventilação do armário utiliza dois 4418 N e rede
+de dutos de 200 mm. O inversor foi rebaixado em 25 mm, liberando os 100 mm de
+espaço de serviço. As três decisões passam a ter componentes, dimensões e
+verificações explícitas. O alcance dessas verificações é o dimensionamento
+acadêmico dos elementos descritos, sem afirmar ensaio ou homologação da carroceria.
 
 A revisão bibliográfica situa o projeto entre uma conversão de base comercial
 e um protótipo concebido para alta eficiência solar. O balanço próprio do Aurora
@@ -1756,15 +1836,21 @@ a análise possa ser defendida como estudo acadêmico de modelagem.
 
 A estratégia selecionada para o item 29 é \MissaoV\ km/h durante o movimento,
 com janela 18--02h e prazo de \MissaoDias\ dias para 7000 km no dia claro repetido.
-São 341,46 h ao volante: a maior parte do calendário é espera pela reposição
+São \MissaoVolante\ h ao volante ($7000/\MissaoV$), equivalentes às 313 h arredondadas
+na comparação de velocidades: a maior parte do calendário é espera pela reposição
 solar. No traçado geográfico de 7511,3 km, o céu limpo variável permite chegar
-a Chuí em \GeoClearChui\ dias com a mesma política. Ao variar
-data e localização, a geração muda; na reconstituição histórica, a política
-de referência atinge a reserva dos serviços antes de completar 7000 km.
-Assim, o dimensionamento apresentado não demonstra autossuficiência em qualquer
-condição meteorológica. A principal decisão de integração é compatibilizar
-consumo habitável, interface de recarga e gestão das reservas; otimizar apenas
-a velocidade não resolve essa dependência.
+a Chuí em \GeoClearChui\ dias com a orientação fixa usada nessa comparação.
+Para a reconstituição ERA5, a operação final alterna os portáteis entre a posição
+horizontal e 45° norte conforme data e latitude, com o perfil horário dos
+serviços e o jantar preparado antes da partida. Com essa operação, o simulador
+\textbf{completa os 7000 km em \ChegadaSeteMil\ dias e chega a Chuí, após 7511,3 km,
+em \ChegadaChuiDias\ dias}, sem energia externa ou demanda habitável não atendida.
+O menor SOC dos serviços é de \ChegadaSocMin\%, acima da reserva de 20\%; a
+condução permanece limitada a oito horas por dia. A comparação anterior de
+orientação fixa é mantida para mostrar por que a operação foi alterada.
+O resultado demonstra a chegada no histórico solar e nas condições modeladas,
+com o consumo e as reservas declarados; não constitui garantia para qualquer
+clima ou rota com relevo, nem demonstra a interface de tração em equipamento real.
 
 \begin{thebibliography}{99}\footnotesize
 \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
@@ -1805,7 +1891,7 @@ a velocidade não resolve essa dependência.
 \bibitem{midea} MIDEA. Frigobar 93 L MRC10B2, dados e manual. \url{https://www.midea.com/br/refrigeracao/frigobares/frigobar-branco-93l-midea}. Dados do registro de fontes do projeto. Acesso em: 9 nov. 2026.
 \bibitem{inducao} ELECTROLUX. IE3TP, manual de instruções, revisão de 17/07/2025. \url{https://api.electrolux-medialibrary.com/asset/e295c711-5ce0-44d6-8d54-265bb08e664a/E4RM3Q/250717TCLQ/PDF/250717TCLQ.pdf}. Acesso em: 9 nov. 2026.
 \bibitem{lavadora} LG. Lava e seca VC2 CV9011WC4A, dados de lavagem. \url{https://www.lg.com/br/lavanderia/lava-e-seca/cv9011wc4a/}. A energia de secagem é hipótese adicional do projeto. Acesso em: 9 nov. 2026.
-\bibitem{boiler} QUICK. Boiler B3, manual BOILERB3REV003A, modelo B31505S, 15 L/500 W. \url{https://www.go2marine.com/Product-Guides/MFR/Quick/208285F.pdf}. Manual do fabricante em distribuidor. Acesso em: 9 nov. 2026.
+\bibitem{boiler} QUICK. Boiler B3, manual BOILERB3REV003A, modelo B3 1505S, 15 L/500 W. \url{https://www.go2marine.com/Product-Guides/MFR/Quick/208285F.pdf}. Manual do fabricante em distribuidor. Acesso em: 9 nov. 2026.
 \bibitem{ctb} BRASIL. Lei n.º 9.503, de 23 de setembro de 1997. Código de Trânsito Brasileiro, art. 61. \url{https://legis.senado.leg.br/norma/551379/publicacao/34619690}. Acesso em: 25 nov. 2026.
 \bibitem{victronmpptdim} VICTRON ENERGY. \emph{MPPT solar charger manual}, seções 9.1--9.2: SmartSolar 150/60 e 250/60-Tr. \url{https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_150-60_up_to_250-70/en/technical-specifications.html}. Acesso em:25 nov.2026.
 \bibitem{boschmotor} BOSCH MOBILITY. \emph{Elektromotor 230}, ficha de acionamento para veículos comerciais, 2021. \url{https://www.bosch-mobility.com/media/global/solutions/commercial-vehicles/powertrain-solutions/eregio-truck/smg280-200/ps_summary_electric_motor_230_de_rgb_150dpi_20211216.pdf}. Acesso em: 29 nov. 2026.
@@ -1826,6 +1912,13 @@ a velocidade não resolve essa dependência.
 \bibitem{ieavipv} IEA PVPS, TASK 17. \emph{Vehicle-Integrated PV: Status and Perspectives}, fact sheet, ago. 2025. \url{https://iea-pvps.org/wp-content/uploads/2025/08/Fact-Sheet-Task-17-PV-Powered-Vehicles.pdf}. Acesso em: 30 nov. 2026.
 \bibitem{osrm} PROJECT OSRM. \emph{Open Source Routing Machine}. Traçado rodoviário arquivado pelo projeto em 28 out. 2026. \url{https://project-osrm.org/}. Documentação consultada em: 30 nov. 2026.
 \bibitem{osm} OPENSTREETMAP CONTRIBUTORS. Dados cartográficos sob Open Database License (ODbL). \url{https://www.openstreetmap.org/copyright}. Acesso em: 30 nov. 2026.
+
+\bibitem{ebm4418} EBM-PAPST. \emph{4418 N: Product data sheet}, aprovado em 22/06/2016, p. 1--4. Dimensões, tensão, consumo e curva pressão--vazão. \url{https://img.ebmpapst.com/products/datasheets/DC-axial-fan-4418N-ENU.pdf}. Acesso em: 30 nov. 2026.
+\bibitem{spanset500} SPANSET. \emph{Spannfix 1000daN 35mm: Technical Datasheet, RL1804 LC1000/35 2pc4m}. \url{https://www.spanset.com/uploads/default/PIMTree/spannfix1000dan35mm-tds-12283-en-uk-13.pdf}. Acesso em: 30 nov. 2026.
+\bibitem{allsafe500} ALLSAFE. \emph{Standard Airline track71206; KERL1000, art.511228}. Capacidade dos acessórios e dependência da instalação. \url{https://shop.allsafe-group.com/en/products/kerl-fitting/lashing-point-fittings/kerl-1000}; \url{https://shop.allsafe-group.com/en/products/rails/airline-tracks/standard-airline-tracks}. Acesso em: 30 nov. 2026.
+\bibitem{ecoflowmanual} ECOFLOW. \emph{400W Portable Solar Panel: User Manual V1.0}, 2024, instruções de posicionamento e suporte de 40--80°. \url{https://www.ecoflow.com/us/400w-solar-panel}. Manual do fabricante consultado em 30 nov. 2026.
 \end{thebibliography}
+\appendix
+\input{apendice_memorias}
 \input{anexo_codigos}
 \end{document}

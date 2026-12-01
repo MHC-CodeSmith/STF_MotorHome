@@ -1,0 +1,17 @@
+{
+  "scope": "Somente alterações do relatório entre PR13 e PR14",
+  "base_commit": "6bdea39a25506bb0ca6d8b0505f3f92d92b28a62",
+  "base_pdf_sha256": "286a664db3671de930ebacbbdd56e128a0b6f2b9635c6e492788178ab68f526e",
+  "revised_pdf_sha256": "bb830b940c9940b97066a420bf12f70790d1bc19aafb1a4f086416c08049ae88",
+  "output_pdf_sha256": "24bc098d475ea39654c204433e88b1f1fa1865293c418f97628ec8c4c3d7670c",
+  "pages": 140,
+  "comparison_tokens_before_moved_text_filter": 10410,
+  "highlighted_tokens": 8815,
+  "highlight_annotations": 381,
+  "changed_figure_frames": 5,
+  "historical_annotations_retained": 0,
+  "front_matter_highlighted": false,
+  "unchanged_moved_text_highlighted": false,
+  "method": "Ordered word diff; line-wrap dehyphenation; exclusion of unchanged sequences of at least eight words anywhere in the baseline. Not a semantic or source-code diff.",
+  "deletions": "Consultar Aurora_Solar_Antes_e_Depois.pdf e o diff do PR14."
+}

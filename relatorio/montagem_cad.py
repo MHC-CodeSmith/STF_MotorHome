@@ -37,6 +37,7 @@ ARCO = (0.85, 0.224, 0.35)                       # caixa de roda (config/paramet
 SUBIDA_BANCO = PISO_Z + ARCO[2] + 0.01 - 0.72
 RECUO_BANCO_B = (LARGURA / 2 - ARCO[1] - 0.005) - 0.853
 AVANCO_BANCO_A = 0.006                           # tira o banco do poste traseiro da cama (folga de 1 mm; 2 mm ao acesso do inversor)
+REBAIXO_INVERSOR_A = 0.025                       # libera 100 mm de acesso + 10 mm à longarina
 RECUO_COOKTOP = 0.06                             # para dentro da gaveta, layout A e B
 RAIO_TUBO, RAIO_CABO = 0.007, 0.007
 
@@ -295,6 +296,10 @@ def interior(layout: str, arcos: list[Peca] | None = None) -> list[Peca]:
             caixas[k] = (v + ([AVANCO_BANCO_A, 0, SUBIDA_BANCO] if layout == "A" else [0, RECUO_BANCO_B, 0]), f)
         if layout == "B" and k.endswith("tanque_limpa"):
             caixas[k] = (v + [0, -0.045, 0], f)
+    if layout == "A":
+        for k, (v, f) in list(caixas.items()):
+            if k.endswith("inversor"):
+                caixas[k] = (v + [0, 0, -REBAIXO_INVERSOR_A], f)
     det = _detalhes_24_10()
     saida: list[Peca] = []
     substituidas = set()

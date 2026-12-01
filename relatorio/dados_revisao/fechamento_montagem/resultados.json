@@ -1,0 +1,667 @@
+{
+  "retention": {
+    "design_force_n": 4118.793,
+    "maximum_leg_tension_n": 6803.91903963516,
+    "lashing_capacity_n": 10000,
+    "anchor_design_capacity_n": 8000,
+    "anchor_commercial_capacity_n": 10000,
+    "lashing_utilization": 0.680391903963516,
+    "anchor_utilization": 0.850489879954395,
+    "cases": [
+      {
+        "angle_deg": 0,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          3428.472392162781,
+          2239.0052084864087,
+          0.0,
+          0.0
+        ],
+        "force_residual_n": 2.6880302964971844e-13,
+        "floor_normal_reaction_n": 3955.7574437499993
+      },
+      {
+        "angle_deg": 15,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          2096.4434767086236,
+          3490.4392148756774,
+          0.0,
+          0.0
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 3849.0371710856243
+      },
+      {
+        "angle_deg": 30,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          825.0008071125,
+          4459.293076146792,
+          0.0,
+          177.58148421865192
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 3722.0109752219555
+      },
+      {
+        "angle_deg": 45,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          231.7410237481761,
+          4962.856521576462,
+          0.0,
+          984.070294663437
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 4068.372068219014
+      },
+      {
+        "angle_deg": 60,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          0.0,
+          5045.289436004985,
+          0.0,
+          2052.824240891885
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 4538.302024791082
+      },
+      {
+        "angle_deg": 75,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          0.0,
+          4732.965528640734,
+          0.0,
+          3183.951560037333
+        ],
+        "force_residual_n": 2.2737367544323206e-13,
+        "floor_normal_reaction_n": 4966.793447706418
+      },
+      {
+        "angle_deg": 90,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          0.0,
+          4098.097842094972,
+          0.0,
+          4098.097842094972
+        ],
+        "force_residual_n": 2.567125934629356e-13,
+        "floor_normal_reaction_n": 5112.943892439371
+      },
+      {
+        "angle_deg": 105,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          0.0,
+          3183.9515600373325,
+          0.0,
+          4732.965528640735
+        ],
+        "force_residual_n": 2.2737367544323206e-13,
+        "floor_normal_reaction_n": 4966.793447706418
+      },
+      {
+        "angle_deg": 120,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          0.0,
+          2052.8242408918863,
+          0.0,
+          5045.289436004984
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 4538.302024791082
+      },
+      {
+        "angle_deg": 135,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          0.0,
+          984.0702946634377,
+          231.74102374817554,
+          4962.856521576463
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 4068.372068219014
+      },
+      {
+        "angle_deg": 150,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          0.0,
+          177.58148421865178,
+          825.0008071124998,
+          4459.2930761467915
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 3722.010975221955
+      },
+      {
+        "angle_deg": 165,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          0.0,
+          0.0,
+          2096.4434767086223,
+          3490.4392148756788
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 3849.0371710856243
+      },
+      {
+        "angle_deg": 180,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          0.0,
+          0.0,
+          3428.4723921627806,
+          2239.005208486409
+        ],
+        "force_residual_n": 2.2029193811223237e-13,
+        "floor_normal_reaction_n": 3955.7574437499993
+      },
+      {
+        "angle_deg": 195,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          0.0,
+          0.0,
+          4526.856579909563,
+          834.9866972698454
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 3849.0371710856243
+      },
+      {
+        "angle_deg": 210,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          765.67531140687,
+          0.0,
+          5509.529077913235,
+          0.0
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 4411.728635799523
+      },
+      {
+        "angle_deg": 225,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          2500.5693866330507,
+          0.0,
+          6373.909767406613,
+          0.0
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 5897.914486015962
+      },
+      {
+        "angle_deg": 240,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          4065.0537905464867,
+          0.0,
+          6803.919039635159,
+          0.0
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 7038.304998039494
+      },
+      {
+        "angle_deg": 255,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          5352.511496453201,
+          0.0,
+          6770.2524733204145,
+          0.0
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 7755.184443060141
+      },
+      {
+        "angle_deg": 270,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          6275.204389320103,
+          0.0,
+          6275.204389320104,
+          0.0
+        ],
+        "force_residual_n": 9.094947017729282e-13,
+        "floor_normal_reaction_n": 7999.698671599044
+      },
+      {
+        "angle_deg": 285,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          6770.252473320415,
+          0.0,
+          5352.511496453204,
+          0.0
+        ],
+        "force_residual_n": 6.821210263296962e-13,
+        "floor_normal_reaction_n": 7755.184443060143
+      },
+      {
+        "angle_deg": 300,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          6803.91903963516,
+          0.0,
+          4065.053790546489,
+          0.0
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 7038.304998039496
+      },
+      {
+        "angle_deg": 315,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          6373.909767406614,
+          0.0,
+          2500.569386633053,
+          0.0
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 5897.914486015965
+      },
+      {
+        "angle_deg": 330,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          5509.529077913236,
+          0.0,
+          765.6753114068725,
+          0.0
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 4411.728635799524
+      },
+      {
+        "angle_deg": 345,
+        "stiffness_model": "equal",
+        "tensions_n": [
+          4526.856579909562,
+          834.9866972698459,
+          0.0,
+          0.0
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 3849.0371710856243
+      },
+      {
+        "angle_deg": 0,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          3428.472392162782,
+          2239.0052084864083,
+          0.0,
+          0.0
+        ],
+        "force_residual_n": 9.094947017729282e-13,
+        "floor_normal_reaction_n": 3955.7574437499993
+      },
+      {
+        "angle_deg": 15,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          2096.4434767086236,
+          3490.439214875677,
+          0.0,
+          0.0
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 3849.0371710856243
+      },
+      {
+        "angle_deg": 30,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          865.5227255806143,
+          4450.387756034876,
+          0.0,
+          212.95013147164758
+        ],
+        "force_residual_n": 9.094947017729282e-13,
+        "floor_normal_reaction_n": 3759.0288033598686
+      },
+      {
+        "angle_deg": 45,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          243.12354700037474,
+          4960.35503553942,
+          0.0,
+          994.0052746687111
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 4078.770299730616
+      },
+      {
+        "angle_deg": 60,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          0.0,
+          5045.289436004985,
+          0.0,
+          2052.824240891885
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 4538.302024791082
+      },
+      {
+        "angle_deg": 75,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          0.0,
+          4732.965528640734,
+          0.0,
+          3183.9515600373325
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 4966.793447706418
+      },
+      {
+        "angle_deg": 90,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          0.0,
+          4098.097842094972,
+          0.0,
+          4098.097842094972
+        ],
+        "force_residual_n": 2.567125934629356e-13,
+        "floor_normal_reaction_n": 5112.943892439371
+      },
+      {
+        "angle_deg": 105,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          0.0,
+          3183.951560037332,
+          0.0,
+          4732.965528640735
+        ],
+        "force_residual_n": 2.2737367544323206e-13,
+        "floor_normal_reaction_n": 4966.793447706418
+      },
+      {
+        "angle_deg": 120,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          0.0,
+          2052.8242408918863,
+          0.0,
+          5045.289436004984
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 4538.302024791082
+      },
+      {
+        "angle_deg": 135,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          0.0,
+          994.0052746687114,
+          243.1235470003742,
+          4960.35503553942
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 4078.770299730616
+      },
+      {
+        "angle_deg": 150,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          0.0,
+          212.95013147164792,
+          865.522725580614,
+          4450.3877560348765
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 3759.028803359869
+      },
+      {
+        "angle_deg": 165,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          0.0,
+          0.0,
+          2096.443476708622,
+          3490.4392148756788
+        ],
+        "force_residual_n": 2.2737367544323206e-13,
+        "floor_normal_reaction_n": 3849.0371710856243
+      },
+      {
+        "angle_deg": 180,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          0.0,
+          0.0,
+          3428.472392162781,
+          2239.0052084864087
+        ],
+        "force_residual_n": 2.3560363673033394e-13,
+        "floor_normal_reaction_n": 3955.7574437499993
+      },
+      {
+        "angle_deg": 195,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          0.0,
+          0.0,
+          4526.856579909562,
+          834.9866972698451
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 3849.037171085624
+      },
+      {
+        "angle_deg": 210,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          765.67531140687,
+          0.0,
+          5509.529077913235,
+          0.0
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 4411.728635799523
+      },
+      {
+        "angle_deg": 225,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          2500.5693866330507,
+          0.0,
+          6373.909767406613,
+          0.0
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 5897.914486015962
+      },
+      {
+        "angle_deg": 240,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          4065.0537905464857,
+          0.0,
+          6803.919039635158,
+          0.0
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 7038.3049980394935
+      },
+      {
+        "angle_deg": 255,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          5352.511496453202,
+          0.0,
+          6770.252473320416,
+          0.0
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 7755.184443060143
+      },
+      {
+        "angle_deg": 270,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          6275.204389320102,
+          0.0,
+          6275.2043893201035,
+          0.0
+        ],
+        "force_residual_n": 7.173886502834115e-13,
+        "floor_normal_reaction_n": 7999.698671599043
+      },
+      {
+        "angle_deg": 285,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          6770.2524733204145,
+          0.0,
+          5352.511496453203,
+          0.0
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 7755.184443060142
+      },
+      {
+        "angle_deg": 300,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          6803.919039635159,
+          0.0,
+          4065.0537905464885,
+          0.0
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 7038.304998039495
+      },
+      {
+        "angle_deg": 315,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          6373.909767406614,
+          0.0,
+          2500.5693866330535,
+          0.0
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 5897.914486015965
+      },
+      {
+        "angle_deg": 330,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          5509.529077913236,
+          0.0,
+          765.6753114068729,
+          0.0
+        ],
+        "force_residual_n": 0.0,
+        "floor_normal_reaction_n": 4411.728635799525
+      },
+      {
+        "angle_deg": 345,
+        "stiffness_model": "inverse_length",
+        "tensions_n": [
+          4526.856579909561,
+          834.9866972698455,
+          0.0,
+          0.0
+        ],
+        "force_residual_n": 4.547473508864641e-13,
+        "floor_normal_reaction_n": 3849.0371710856234
+      }
+    ],
+    "anchors_m": [
+      [
+        -3.23,
+        -0.28,
+        0.68
+      ],
+      [
+        -3.23,
+        -0.84,
+        0.68
+      ],
+      [
+        -2.27,
+        -0.28,
+        0.68
+      ],
+      [
+        -2.27,
+        -0.84,
+        0.68
+      ]
+    ],
+    "load_resultant_cg_m": [
+      -2.75,
+      -0.4895,
+      1.045
+    ],
+    "friction_credited": false,
+    "unverified_original_rings_relied_on": false,
+    "body_attachment_physically_tested": false,
+    "anchor_model": "allsafe Standard Airline71206 + KERL1000/511228; EN12640 rating1000daN; project working limit800daN",
+    "backing_plate_design_stress_pa": 140625000.0,
+    "backing_plate_yield_utilization": 0.598404255319149,
+    "reinforcement_mass_kg": 5.024000000000001,
+    "bolt_combined_utilization": 0.5330760112180878,
+    "other_equipment_in_lashing_envelopes": []
+  },
+  "ventilation": {
+    "model": "2 x ebm-papst 4418 N, parallel",
+    "heat_including_fan_allowance_w": 478.4444444444446,
+    "required_flow_m3_h": 155.8028041610132,
+    "system_pressure_at_requirement_pa": 19.16403171255048,
+    "operating_points": [
+      {
+        "voltage_v": 43.5,
+        "flow_m3_h": 193.33496446085016,
+        "pressure_pa": 29.485569295847924,
+        "air_temperature_rise_k": 8.058697742309455
+      },
+      {
+        "voltage_v": 48,
+        "flow_m3_h": 213.36537627183188,
+        "pressure_pa": 35.89912552329898,
+        "air_temperature_rise_k": 7.302159651363358
+      }
+    ],
+    "nominal_fan_power_w": 10.8,
+    "budget_fan_power_w": 16,
+    "bank_dc_daily_budget_kwh": 0.6228888888888888,
+    "existing_dc_allowance_at_bank_kwh": 0.6666666666666666,
+    "extra_energy_added_to_previous_mean_kwh": 0,
+    "curve_is_approximate_digitization": true
+  },
+  "assembly": {
+    "inverter_translation_z_m": -0.025,
+    "service_clearance_m": 0.1,
+    "body_to_beam_after_m": 0.10999997854232779,
+    "extra_clearance_after_m": 0.009999978542327786,
+    "service_envelope_collisions_before": [
+      "aco__33_longarina_cama_2"
+    ],
+    "service_envelope_collisions_after": [],
+    "mass_change_kg": 0,
+    "vehicle_cg_z_change_m": -0.00019169964625231605,
+    "source_layout_sha256": "b1219747ab228357083ed946599cbbd381725feafebae26438e40a3b4cff9ed8"
+  },
+  "design_checks_passed": true,
+  "physical_tests_performed": false,
+  "inputs_sha256": "123d183c217fff4017f3d31f0f19685f57e5039ab50dc87d3a14c08b589b6635"
+}

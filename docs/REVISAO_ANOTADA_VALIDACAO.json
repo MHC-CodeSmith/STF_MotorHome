@@ -1,0 +1,20 @@
+{
+  "macro_files": 9,
+  "numeric_macros_compared": 143,
+  "numeric_changes": {},
+  "cfd_files_compared": 454,
+  "cfd_changes": [],
+  "new_physical_tests": false,
+  "new_cfd_campaign": false,
+  "nominal_driving_h": 312.5,
+  "pdf_pages": 131,
+  "technical_appendix_page": 69,
+  "code_appendix_page": 73,
+  "code_files": 36,
+  "code_lines": 4247,
+  "all_pdf_pages_layout_reviewed": true,
+  "latex_warnings": 0,
+  "latex_overfull": 0,
+  "base_commit": "6bdea39a25506bb0ca6d8b0505f3f92d92b28a62",
+  "main_after_pr13_ci": "success"
+}
