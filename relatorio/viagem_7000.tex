@@ -220,7 +220,7 @@ Open-Meteo, até 26/10/2026 \cite{openmeteo,pvlibref}.
 
 As médias horárias são associadas à hora precedente; passos de cinco minutos
 não significam resolução de nuvens nessa escala. Permanecem pista plana,
-25 °C, vento nulo, orientação dos portáteis, janela 18--02h e reservas 10/20\%.
+25 °C, vento nulo, orientação fixa de45°N nesta comparação, janela18--02h e reservas 10/20\%.
 Essa comparação isola a radiação e não acrescenta relevo, tráfego, limites
 locais de velocidade ou disponibilidade real de estacionamento. Um único
 período histórico também não representa todos os anos possíveis.
@@ -279,14 +279,77 @@ controlada, acrescentar 25/50 W contínuos aos serviços eleva o prazo do dia
 repetido de \MissaoDias\ para \MissaoExtraVinteCinco/\MissaoExtraCinquenta\ dias, mostrando a importância das cargas
 permanentes em uma missão de meses.
 
+\subsection{Operação adotada para completar a rota histórica}
+\label{sec:chegada_chui}
+A orientação fixa de 45° norte foi útil para comparar velocidades, mas não foi
+mantida como operação final da viagem. O suporte da bolsa EcoFlow permite 45°,
+dentro da faixa publicada de 40--80°; a posição horizontal dispensa inclinação
+\cite{ecoflowmanual}. A cada parada, os quatro portáteis são colocados em uma
+dessas duas posições, sem alterar o teto ou sua geometria CFD.
+
+A regra usa apenas latitude e calendário. Calcula-se a declinação aproximada
+$\delta=23{,}45^\circ\sin[360^\circ(284+n)/365]$, sendo $n$ o dia do ano.
+Se $\delta-\varphi>22{,}5^\circ$, adotam-se 45° norte; nos demais dias, a posição
+horizontal. O limite é o ponto intermediário entre as duas inclinações para
+o Sol ao meio-dia. Não se consulta a radiação futura para escolher a posição,
+nem se supõe um rastreador automático ou um mecanismo para inclinações arbitrárias.
+As duas configurações exigem área aberta, sem sombra e piso adequado à montagem;
+a hipótese de meia hora para montar e meia hora para recolher é mantida.
+
+O executor escolhe uma posição por vez, na latitude atual, e interpola somente
+a radiação entre os mesmos 14 nós. Na horizontal, a irradiância no plano é a
+radiação global horizontal do ERA5; temperatura de célula, coeficiente térmico,
+10\% de perdas e potências de 1560+1600 Wp permanecem iguais. Permanecem também
+as cargas da habitação, a lavagem/secagem semanal, os bancos cheios na partida,
+as reservas 10/20\%, a reposição dos serviços até 100\%, o piso CC de 0,38 kW e
+sua eficiência de 90\%. A ventilação dimensionada está incluída no orçamento
+CC explicitado na Tabela~\ref{tab:orcamento_dc}. Não se corta carga no executor
+para forçar a chegada.
+
+No caso final, as cargas têm também um perfil horário: mantém-se a agenda
+já utilizada para os aparelhos CA, preparando o jantar às 17h, antes da condução;
+o ar-condicionado opera no período diurno. Os 16 W da ventilação são contínuos,
+a iluminação é distribuída entre 18--22h, a bomba tem provisão às 7/19h e a
+recarga dos eletrônicos entre 18--20h. A diferença entre o detalhamento CC e
+o limite antigo é mantida como reserva de consumo contínua. A lavagem é
+concentrada entre 12--13h e a secagem entre 13--15h do sétimo dia, preservando
+os 2,29 kWh CA por semana e os 7,2288 kWh/dia médios no banco. A tabela distingue
+esse caso das comparações com carga base uniforme. Assim se verifica a
+trajetória com os picos horários assumidos, sem transformar a média diária
+em potência constante no resultado final.
+
+
+\input{tabela_viagem_fechada}
+O caso adotado \textbf{completa 7000 km em \ChegadaSeteMil\ dias e os 7511,3 km
+até Chuí em \ChegadaChuiDias\ dias}. A chegada ocorre em 4/2/2026, na
+reconstituição iniciada em 21/6/2025. São \ChegadaVolante\ h efetivamente ao
+volante até Chuí; o limite diário é de 8 h. O menor SOC dos serviços ao longo
+de todos os passos é de \ChegadaSocMin\%, contra reserva de 20\%, e não há
+energia de habitação não atendida. O fechamento de energia fica abaixo de
+$10^{-6}$ kWh e a energia elétrica externa é nula.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{viagem_chegada_chui.png}
+\caption{Reconstituição ERA5 com o mesmo veículo e consumo: orientação fixa,
+horizontal e regra de calendário 0°/45°N; nesta última, comparam-se a carga
+base uniforme e o perfil horário final dos serviços. A curva adotada chega a Chuí; o caso
+interrompido é preservado como comparação rejeitada. Não há recarga externa.}
+\label{fig:chegada_chui}\end{figure}
+A montagem diária e a gestão do consumo declarado fazem parte da solução,
+não são um ganho gratuito de eficiência dos módulos. O resultado vale para o
+histórico solar e o modelo plano analisados; o passo de cinco minutos não
+transforma dados horários em previsão de nuvens, e a interface CC continua sendo
+uma hipótese acadêmica identificada no projeto.
+
 \subsection{Resposta do item 29}
 No modelo prescrito, a estratégia selecionada é \textbf{\MissaoV\ km/h quando em
 movimento, com condução permitida entre 18--02h, completando 7000 km em
 \MissaoDias\ dias}. O prazo inclui espera por geração, e a política respeita o máximo
 de oito horas ao volante por dia. A rota geográfica adotada totaliza
-\textbf{7511,3 km até Chuí}; sob céu limpo variável, a mesma política chega
-em \GeoClearChui\ dias. A radiação histórica mostra que essa agenda com a
-carga habitável assumida não completa a missão sem outra gestão.
+\textbf{7511,3 km até Chuí}. A comparação de céu limpo variável com orientação
+fixa chega em \GeoClearChui\ dias; a operação final com orientação 0°/45°N
+\textbf{também completa a reconstituição ERA5}:7000 km em \ChegadaSeteMil\ dias
+e Chuí em \ChegadaChuiDias\ dias. A configuração que interrompia aos
+\GeoEraKm\ km é uma alternativa rejeitada, não o resultado final adotado.
 Portanto, a resposta é uma otimização numérica declarada e uma análise de
 sensibilidade da viagem, não uma promessa de autossuficiência em qualquer clima
 nem prova de ótimo global. O atendimento depende da interface solar de tração

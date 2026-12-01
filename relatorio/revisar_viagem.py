@@ -109,7 +109,7 @@ def powers(cache,nodes,step,weather):
     return t,np.array(roof),np.array(port)
 
 
-def replay(t,roof,port,nodes,speed,step,weekly=False,threshold=.38,eta=.9,target=7511.282108637341):
+def replay(t,roof,port,nodes,speed,step,weekly=False,threshold=.38,eta=.9,target=7511.282108637341,extra_service_kw=0,portable_horizontal=None,service_profile_kw=None):
     dt=step/60;T=98.;S=14.4;d=0.;rt=9.8;rs=2.88
     c=json.loads((ROOT/'entregas/integrado_maxeon1560_cfd_modificado/parametros_resolvidos.json').read_text())
     p={k:v['value'] for k,v in c['parameters'].items()}
@@ -121,7 +121,7 @@ def replay(t,roof,port,nodes,speed,step,weekly=False,threshold=.38,eta=.9,target
     base=mean-weekly_cycle/7
     totals=dict.fromkeys(['pv','traction_in','service_in','traction_out','service_out','loss','curtail','drive_h'],0.)
     trace=[];drives={};milestone=None;status='horizonte';unserved=0.;max_res=0.
-    distances=nodes.distance_km.to_numpy()
+    distances=nodes.distance_km.to_numpy(); minimum_service_soc=1.;minimum_traction_soc=1.
     for k,stamp in enumerate(t):
         hour=stamp.hour+stamp.minute/60+stamp.second/3600
         day=int((stamp.normalize()-t[0].normalize()).days)
@@ -133,12 +133,25 @@ def replay(t,roof,port,nodes,speed,step,weekly=False,threshold=.38,eta=.9,target
         f=np.clip((d-distances[j])/(distances[j+1]-distances[j]),0,1)
         r=roof[j,k]*(1-f)+roof[j+1,k]*f
         po=port[j,k]*(1-f)+port[j+1,k]*f
+        if portable_horizontal is not None:
+            latitude=nodes.latitude_deg.iloc[j]*(1-f)+nodes.latitude_deg.iloc[j+1]*f
+            declination=23.45*np.sin(np.deg2rad(360*(284+stamp.day_of_year)/365))
+            # Select one physically achievable orientation at the current
+            # position, never interpolate two different support settings.
+            if declination-latitude<=22.5:
+                po=portable_horizontal[j,k]*(1-f)+portable_horizontal[j+1,k]*f
         pv=(r+(po if deployed and not moving else 0))*dt
         need=mean*dt/24
         if weekly:
             # Explicit weekly pulse of the existing assumed energy. This is an
             # energy stress test, not proof of appliance instantaneous power.
             need=base*dt/24+(weekly_cycle/3*dt if day%7==6 and 12<=hour<15 else 0)
+        if service_profile_kw is not None:
+            need=float(service_profile_kw[stamp.hour])*dt
+            if weekly and day%7==6:
+                need+=(.29/p['eta_inverter']*dt if 12<=hour<13
+                       else (1/p['eta_inverter']*dt if 13<=hour<15 else 0))
+        need+=extra_service_kw*dt
         service_pv=min(pv,max(0,14.4-S+need)/.95)
         service_in=service_pv*.95
         extra=pv-service_pv
@@ -151,6 +164,8 @@ def replay(t,roof,port,nodes,speed,step,weekly=False,threshold=.38,eta=.9,target
         consumed=min(need,max(0,S+service_in-rs))
         before=T+S
         T+=accepted-drive*e;S+=service_in-consumed;d+=drive
+        minimum_service_soc=min(minimum_service_soc,S/14.4)
+        minimum_traction_soc=min(minimum_traction_soc,T/98)
         residual=before+pv-T-S-drive*e-consumed-loss-curtail
         max_res=max(max_res,abs(residual))
         for key,val in [('pv',pv),('traction_in',accepted),('service_in',service_in),('traction_out',drive*e),
@@ -168,7 +183,8 @@ def replay(t,roof,port,nodes,speed,step,weekly=False,threshold=.38,eta=.9,target
     assert abs(closed)<1e-6 and max_res<1e-8
     assert T>=rt-1e-9 and S>=rs-1e-9 and max(drives.values())<=8+1e-8
     return {'speed_kmh':speed,'weekly_energy_pulse':weekly,'min_dc_output_kw':threshold,'eta_dc':eta,
-            'status':status,'elapsed_days':(k+1)*dt/24,'distance_km':d,'date_end':stamp.isoformat(),
+            'extra_service_kw':extra_service_kw,'hourly_services':service_profile_kw is not None,'minimum_service_soc':minimum_service_soc,
+            'minimum_traction_soc':minimum_traction_soc,'status':status,'elapsed_days':(k+1)*dt/24,'distance_km':d,'date_end':stamp.isoformat(),
             'milestone_7000':milestone,'soc_t_end':T/98,'soc_s_end':S/14.4,'max_driving_h_day':max(drives.values()),
             'energy_residual_kwh':closed,'max_step_residual_kwh':max_res,'unserved_last_step_kwh':unserved,
             'totals_kwh_except_drive_h':totals,'trace':trace}

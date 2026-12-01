@@ -176,7 +176,7 @@
     "tests/test_bateria_carga.py": "2071c570e9c73c02a4ce7c1def957c617812cd279b0e77e96752032b30e82276",
     "tests/test_primeira_reserva_i29.py": "a3f57ececf42ad67082a421cb34fbea416d893033ec0f05ba0622e9bc71c1133",
     "tests/test_aliasing_limiar_dc.py": "6d7d939d40bef0dbbd503d88820b4a0dd570f94d906ce0d7c068d55d52de1813",
-    "tests/test_revisao_relatorio.py": "b6677d929f8c146e074e2fcc7ac1a96c3f5889c83f65285405e444b1a3ac8aba",
+    "tests/test_revisao_relatorio.py": "07a4fa829f30c046f35938058d18e70f7161469b5bfa765b1a81209aac2825b9",
     "tests/test_indice_tecnico_35.py": "012f1621539dba3f471641e790e94130b56a24bd768f9640dfb82cea467c4620",
     "tests/test_fixacoes_espaciais.py": "b7c7077af4c59b0c7f2427da6818f2427e718780b3b1abd235d5d0f7e6d3ecb6",
     "tests/test_adaptacao_geometrica.py": "344c85d4168575a42d72480ef2c2a5928529e228589514a1472357ad0f60945e",

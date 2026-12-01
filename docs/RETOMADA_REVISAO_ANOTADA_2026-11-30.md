@@ -1,3 +1,13 @@
+# Estado mais recente — fechamento solicitado pelo usuário
+
+Continuar por [FECHAMENTO_MONTAGEM_E_CHEGADA_2026-11-30.md](FECHAMENTO_MONTAGEM_E_CHEGADA_2026-11-30.md).
+As três seleções foram resolvidas e a operação finalERA5 chega a Chuí228,8dias,
+7000km217,9dias,SOCmín37,9%,perfil horário/mesma energia. PDF140p,38códigos.
+Registros de131p e interrupção abaixo são da etapa anterior. Mesma PR14,
+sem merge adicional nem alteração do PR12/CFD/deck.
+
+---
+
 # Retomada da revisão anotada —30/11/2026
 
 Tarefa: usuário autorizou mergePR13 e atendimento integral às notas transcritas

@@ -19,6 +19,7 @@ def build(destination):
     recorder = REPORT / 'relatorio.fls'
     if not recorder.exists():
         raise FileNotFoundError('Compile primeiro: latexmk -cd -pdf relatorio/relatorio.tex')
+    code_index = json.loads((REPORT / 'dados_revisao/indice_codigos_anexo.json').read_text())
     files = {}
     mapping = []
     for line in recorder.read_text().splitlines():
@@ -45,7 +46,7 @@ def build(destination):
             text, count = re.subn(
                 r'(\\lstinputlisting\[[^\n]*?\]\{)\.\./',
                 lambda match: match[1] + 'codigos/', text)
-            assert count == 36, f'Esperadas 36 listagens, encontradas {count}'
+            assert count == len(code_index), f'Listagens: {count}; índice: {len(code_index)}'
             content = text.encode()
         elif path.name == 'relatorio.tex':
             text = content.decode()
@@ -71,6 +72,9 @@ def build(destination):
         ('entregas/integrado_maxeon1560_cfd_modificado/parametros_resolvidos.json',
          'dados/parametros_resolvidos.json'),
         ('relatorio/dados_revisao/indice_codigos_anexo.json', 'dados/indice_codigos_anexo.json'),
+        ('relatorio/dados_revisao/fechamento_montagem/entradas.json','dados/fechamento_montagem/entradas.json'),
+        ('relatorio/dados_revisao/fechamento_montagem/resultados.json','dados/fechamento_montagem/resultados.json'),
+        ('relatorio/dados_revisao/fechamento_viagem/resultados.json','dados/fechamento_viagem/resultados.json'),
     ]:
         files[target] = (ROOT / source).read_bytes()
         mapping.append({'source': source, 'target': target,
@@ -95,7 +99,7 @@ ONDE EDITAR
 - apendice_memorias.tex e anexo_codigos.tex: apêndices.
 - tabela_*.tex e valores_*.tex: tabelas e números já calculados.
 - figuras/: todas as imagens utilizadas, inclusive logotipos.
-- codigos/: os 36 arquivos completos lidos pelo apêndice de códigos.
+- codigos/: os arquivos completos lidos pelo apêndice de códigos.
 - dados/: cópia das configurações e índice SHA-256 para consulta.
 
 Este pacote é editorial: as figuras e tabelas estão prontas. Recompilar o

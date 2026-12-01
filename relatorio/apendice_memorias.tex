@@ -1,6 +1,6 @@
 \clearpage\section{Memórias complementares de montagem e cálculo}\label{ap:memorias}
-Os detalhes a seguir complementam as decisões do corpo do relatório. Mantêm-se
-as hipóteses e as pendências de montagem; os valores não representam ensaios físicos.
+Os detalhes a seguir complementam as decisões do corpo do relatório. São reunidos
+os componentes e as verificações adotados; os valores não representam ensaios físicos.
 
 \subsection{Portáteis: comparação, compatibilidade e retenção}
 Como as massas publicadas das alternativas não incluem acessórios, adota-se
@@ -17,10 +17,107 @@ $I_{sc}$ abaixo de 50 A. Os envelopes dobrados cabem no espaço de
 acessórios exigem conferência. Uma fileira leste--oeste ocupa 3,7--4,6 m por 1,7--2,2 m;
 para duas fileiras, a distância contra sombra às 9h é 3,7--4,8 m.
 
-A retenção dos \SI{84}{kg} usa $F=5mg=\SI{4,12}{kN}$: duas cintas independentes de pelo
-menos \SI{5}{kN} cada e contenção positiva. A resistência dos olhais OEM não foi demonstrada.
+A fixação especificada utiliza dois trilhos allsafe Airline Standard 71206
+com 1,2 m cada e quatro engates KERL 1000 (511228), com quatro cintas SpanSet
+Spannfix RL1804 LC1000/35 de 4 m \cite{allsafe500,spanset500}.
+A combinação trilho/engate é publicada com 1000 daN pela EN 12640; adota-se
+limite de projeto de 800 daN por ponto e LC 1000 daN para cada cinta.
+Não se dobra a LC por tratar a cinta como cesto, nem se confunde LC com STF.
+A resistência da instalação depende também do apoio: o projeto especifica
+contraplacas S235 de 200×100×8 mm ligadas aos elementos estruturais do piso,
+com dois M8 classe 8.8 e porcas travantes por região de ancoragem.
+Revestimento e compensado não são tratados como o apoio resistente.
 
+No referencial global, o centro do grupo de bolsas é
+$(-2,750;-0,4895;1,045)$ m. Os pontos no piso combinam
+$x=-3,23/-2,27$ m, $y=-0,28/-0,84$ m e $z=0,68$ m, dentro do compartimento.
+A força no cesto é idealizada por sua resultante no CG; trata-se de grupo
+contido e rígido para o cálculo, com proteção nas zonas de contato.
+O modelo não utiliza ângulos pequenos arbitrários: calcula cada direção
+$\mathbf u_i$ a partir dessas coordenadas. A inspeção dos envelopes dos
+ramais, com reserva de20 mm, não encontra outro equipamento no caminho,
+excluídos o próprio volume contido e as ligações previstas no piso.
 
+São 24 direções de uma aceleração horizontal de módulo 5g e duas hipóteses
+de distribuição de rigidez dos ramais: iguais ou inversamente proporcionais
+aos comprimentos. As cintas só tracionam,
+\[
+ T_i=k_i\max(0,-\mathbf u_{i,xy}\!\cdot\!\boldsymbol\Delta),\qquad
+ \sum_iT_i\mathbf u_{i,xy}+\mathbf F_{xy}=0,
+ \quad |\mathbf F_{xy}|=5mg=4,119\ \mathrm{kN}.
+\]
+A escala comum de $k_i$ cancela na divisão de forças; não se atribui módulo
+elástico fictício à cinta. A reação vertical é fornecida pelo piso, sem crédito
+de atrito. Nos 48 casos, a maior tração é de 6,81 kN: utilização de 0,85 no
+limite próprio de 8 kN e 0,68 na cinta de 10 kN. Essa divisão de esforços
+pressupõe montagem sem folga livre dos ramais que resistem ao movimento.
+
+A contraplaca é dimensionada para os 8 kN completos, com excentricidade de
+25 mm e fator 1,5:
+\[
+ \sigma_d=\frac{1{,}5F(0{,}025)}{bt^2/6}=140,6\ \mathrm{MPa}
+ <235\ \mathrm{MPa},\qquad b=200\ \mathrm{mm},\ t=8\ \mathrm{mm}.
+\]
+Cada M8 tem resistência de cálculo ao cisalhamento de 14,05 kN e à tração de
+21,08 kN. Contando conservadoramente os 8 kN completos tanto no cisalhamento
+quanto na força normal, além do momento com braço de 60 mm entre os parafusos,
+a interação fica em 0,54, abaixo de 1. As quatro contraplacas somam 5,02 kg.
+Assim ficam definidos acessórios, implantação e resistência local da fixação.
+O cálculo não é ensaio de arrancamento da carroceria; os apoios estruturais
+especificados fazem parte da solução e a capacidade comercial do engate não
+é apresentada como certificação automática de uma instalação qualquer.
+
+\subsection{Ventilação e orçamento de montagem}
+A seleção adota dois 4418 N em paralelo, com alimentação no banco de 48 V,
+um fusível CC de 1 A por ramal, condutores de 0,75 mm² e proteção de contato
+nas hélices. O caminho externo, separado da cabine, contém 2 m de dutos de
+200 mm, duas curvas, plenum e duas grelhas 250×250 mm com área livre mínima
+de 0,0375 m² cada. A tela é removível para limpeza.
+O cálculo usa $\rho=1,1$ kg/m³, $\mu=1,85\times10^{-5}$ Pa\,s e fator de Darcy
+$f=0,3164\,Re^{-1/4}$ no regime turbulento:
+\[
+ \Delta p=\left(f\frac{L}{D}+\sum K\right)\frac{\rho V^2}{2}
+ +\Delta p_{tela},\qquad \sum K=8{,}5,\quad\Delta p_{tela}=10(\dot V/\dot V_{req})^2\ \mathrm{Pa}.
+\]
+As perdas locais são hipóteses conservadoras da rede escolhida. A perda da tela varia com o quadrado da vazão, com 10 Pa na referência térmica.
+A pressão da curva é corrigida da densidade de referência assumida de 1,2 para
+1,1 kg/m³. A curva é lida da ficha e reduzida em 5 Pa; os pontos calculados, acima de 190 m³/h,
+superam os \VentRequisito\ m³/h necessários, incluindo os 18 W em vazio
+e o calor provisionado dos ventiladores. A estimativa a 43,5 V usa as leis de
+semelhança, não uma curva ensaiada nessa tensão.
+
+\begin{table}[htbp]\centering\small
+\caption{Desdobramento do orçamento CC sem reduzir o consumo usado nas simulações.}
+\label{tab:orcamento_dc}
+\begin{tabularx}{\linewidth}{Xrr}\toprule
+Uso diário especificado & Aparelho [kWh/dia] & Banco [kWh/dia]\\\midrule
+Dois ventiladores, reserva de 16 W por 24 h & 0,384 & 0,384\\
+LED, 10 W por 4 h & 0,040 & 0,044\\
+Bomba, reserva de 50 W por 30 min & 0,025 & 0,028\\
+Eletrônicos: até 0,15 kWh/dia & 0,150 & 0,167\\\midrule
+Total detalhado & 0,599 & 0,623\\
+Limite previamente usado: 0,60 kWh e conversão de 90\% & 0,600 & 0,667\\
+\bottomrule\end{tabularx}\end{table}
+Os eletrônicos correspondem, por exemplo, a dois notebooks a 30 W por duas
+horas (120 Wh) e telefones (30 Wh); são hipóteses de rotina, não potência
+medida de aparelhos definidos. A bomba tem margem de tempo para uso diário.
+Os ventiladores estão no barramento de 48 V, portanto não recebem outra
+perda de conversão para 12 V. O simulador conserva os 0,667 kWh/dia no banco
+para essa parcela e os 7,23 kWh/dia da habitação completa: o desdobramento
+não cria energia nem retira as cargas CA já adotadas.
+
+Os 18 kg de suportes elétricos e os 8 kg de boiler/dutos/grelhas são
+mantidos como envelope conjunto de 26 kg. O detalhamento aloca 4,53 kg ao
+pedestal, 4,50 kg aos MPPT/conversor, 5,02 kg às contraplacas, 3 kg aos dois
+trilhos/engates/parafusos e 4,80 kg às cintas. Os trilhos têm 0,80 kg/m de ficha;
+para engates, parafusos e cintas, usam-se provisões de massa identificadas,
+não medições. Os ventiladores têm 0,50 kg de ficha; dutos de alumínio de 0,5 mm
+somam 1,70 kg e plenum/grelhas/tela recebem 1,50 kg de provisão. A soma é de
+25,55 kg, dentro dos 26 kg já contados; não há acréscimo duplicado ao inventário.
+Na estimativa de custo, ventilação e retenção são alocadas em até R\$1500 e
+R\$2500 das rubricas existentes de acessórios e montagem; são provisões,
+não cotações de compra. A distribuição das reservas continua estimada, como
+já considerado no estudo de carga por eixo.
 
 \subsection{Envelopes dos equipamentos}
 \begin{table}[htbp]\centering\small
@@ -64,9 +161,15 @@ sua utilização é 0,41 no aço e 0,31 nos parafusos a 5g.
 A elevação de 0,320 m e o avanço de 6 mm do banco, além do recuo de 60 mm do
 cooktop, foram transferidos aos momentos do inventário. O CG vertical passa de
 0,942 para 0,951 m, sem mudança de massa. A conferência dos envelopes também
-identifica invasão de 15 mm da viga da cama no espaço de serviço do inversor,
-embora não haja contato com sua carcaça. O detalhe exige reposicionar a viga ou
-o inversor antes de interpretar a montagem como solução de instalação.
+mostrava invasão de 15 mm da longarina no espaço de serviço do inversor.
+A solução adotada rebaixa somente o inversor em 25 mm: o topo passa da cota
+global 1,525 para 1,500 m, enquanto a face inferior da longarina fica em 1,610 m.
+Há 110 mm entre as peças e o envelope de 100 mm fica livre. A inspeção AABB
+de todas as peças do layout não aponta outra colisão do envelope de serviço.
+O arquivo \path{dados_revisao/fechamento_montagem/layoutA_acesso_corrigido.glb}
+e o gerador da montagem incorporam a mudança; a cama, o banco e o deck permanecem
+nas posições adotadas. A massa fica igual e o CG vertical diminui 0,192 mm.
+
 
 A cama utiliza compensado de 30 mm, quadro S235 50×50×3 mm e quatro postes 45×45×4 mm.
 Foram verificados duas pessoas de 80 kg, ajoelhamento com fator 2, 3g vertical sem

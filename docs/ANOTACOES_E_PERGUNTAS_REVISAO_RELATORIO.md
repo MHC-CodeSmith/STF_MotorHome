@@ -92,10 +92,12 @@ os destinos abaixo são seções/rótulos das fontes LaTeX. Revisão sobre main
 | 68 | 56/63: horas divergentes | Conclusão usa\MissaoVolante=312,50h;313h é arredondamento;209,8dias inclui espera. |
 | 69 | Grifos sem comentário | Tratados como localizadores; argumentos válidos, figuras e ressalvas não retirados apenas por grifo. |
 
-## Pendências de engenharia mantidas explícitas
+## Fechamento posterior solicitado pelo grupo
 
-A revisão das anotações está implementada; não se alega que escrita resolve montagem.
-Permanecem a comprovação dos olhais, a seleção do conjunto ventilador/dutos e a
-correção física da interferência de15mm. Alterar a meta de recarga exigiria outra
-execução e não foi feito. CFD continua preliminar não convergida, aceita para o
-escopo acadêmico, sem novas campanhas ou promessa de desempenho rodoviário.
+As três decisões foram detalhadas depois desta revisão:trilhos allsafe71206/KERL1000
+com cintasLC1000 e contraplacas dimensionadas;par4418N e dutos200mm;
+rebaixamento25mm do inversor com110mm até a viga e envelope100mm sem colisão.
+A operação geográfica final usa0°/45°N por calendário e chega a Chuí.
+Resultados e limites:docs/FECHAMENTO_MONTAGEM_E_CHEGADA_2026-11-30.md.
+Capacidade comercial e verificação local não são homologação da carroceria.
+CFD permanece preliminar;meta de recarga100% e PR12 preservados.

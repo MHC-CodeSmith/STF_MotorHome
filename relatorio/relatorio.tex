@@ -59,6 +59,8 @@
 \input{valores_missao_explicados}
 \input{valores_arrasto_missao}
 \input{valores_referencia_unica}
+\input{valores_chegada}
+\input{valores_montagem}
 
 \begin{document}
 
@@ -425,9 +427,16 @@ acessórios: com a hipótese adicional de 1 kg por unidade, os conjuntos
 Lightweight, ZOUPW e Renogy passam a 44,8/52,6/58,8 kg. Mantêm-se os EcoFlow atuais.
 A verificação por ficha admite os quatro candidatos no MPPT 150/60 em 2S2P;
 as tensões, correntes e os envelopes de abertura e guarda constam do
-Apêndice~\ref{ap:memorias}. \textbf{A retenção dos 84 kg transportados depende
-da verificação dos olhais e da montagem das cintas}; o cálculo de força a 5g
-é apenas uma solicitação de projeto, não uma certificação da ancoragem.
+Apêndice~\ref{ap:memorias}. Para o transporte, adotam-se quatro cintas SpanSet
+Spannfix de 35 mm e LC 1000 daN, dois trilhos allsafe Airline Standard 71206
+e quatro engates KERL 1000. A combinação publicada tem capacidade de 1000 daN
+pela EN 12640; no projeto, limita-se cada ponto a 800 daN e dimensionam-se
+contraplacas próprias, sem depender dos olhais OEM de capacidade desconhecida
+\cite{spanset500,allsafe500}. O grupo de 84 kg é contido por um cesto de cintas
+com proteção das bolsas. A análise da geometria de implantação, em 48 casos de
+força horizontal e distribuição de rigidez, fornece tração máxima de 6,81 kN,
+abaixo dos limites de 8 kN da fixação dimensionada e 10 kN da cinta.
+
 
 Como sensibilidade, inclinar o teto para norte em 5/10/20° eleva sua energia de 5,94
 para 6,43/6,89/7,65 kWh. A 20° para sul são 3,61 kWh; para leste/oeste a variação fica
@@ -628,19 +637,40 @@ precisa rejeitar $\dot Q=4000(1/0{,}90-1)=444$ W. Pelo balanço de energia do ar
  =\frac{444}{1{,}1\times1005\times10}
  \simeq0{,}0402\ \mathrm{m^3/s}=145\ \mathrm{m^3/h}.
 \]
-O limite de 10 K define a elevação admitida entre entrada e saída; a vazão
-é o alvo térmico no ponto de 4 kW, não a vazão nominal livre de um ventilador.
-O ventilador e seus dutos ainda não foram selecionados; massa/custo ficam nas reservas
-de montagem/elétrica. O FreshWell da habitação é independente do circuito da bateria.
-Prevê-se um caminho de ar externo pelo armário e descarga para fora, separado da
-renovação da cabine. Assim, os 444 W são carga da ventilação do armário, não um
-ganho integral do ar-condicionado da habitação. Se a admissão fosse pela cabine,
-a exaustão exigiria ar de reposição e novo balanço sensível/latente. Os 145 m³/h
-são vazão térmica para o ponto de 4 kW e 10 K; selecionar o ventilador exige também
-a perda de pressão de grelhas e dutos e a curva do ventilador nesse ponto de
-operação. \textbf{Modelo de ventilador, seção/comprimento dos dutos e grelhas
-permanecem pendentes}; o caminho externo está definido apenas conceitualmente.
-A dissipação varia com a carga elétrica.
+O limite de 10 K define a elevação admitida entre entrada e saída. Selecionam-se
+\textbf{dois ebm-papst 4418 N de 48 V em paralelo}, não em série: cada um tem
+119×119×38 mm, 0,25 kg e potência nominal de 5,4 W. A faixa publicada de
+36--60 V é compatível com o banco de serviços \cite{ebm4418}. O ar entra por
+uma tomada externa baixa, atravessa o armário e sai para fora por tomada alta;
+o caminho é vedado em relação à cabine. O FreshWell da habitação permanece
+independente do circuito da bateria e desta ventilação.
+
+O projeto utiliza dutos de 200 mm, comprimento total de 2 m, duas grelhas
+250×250 mm com pelo menos 60\% de área livre, duas curvas e tela removível.
+Darcy--Weisbach, perdas locais ($\sum K=8,5$) e uma reserva de 10 Pa para a tela
+levam a \VentPerdaReq\ Pa na vazão mínima final de \VentRequisito\ m³/h.
+O balanço soma os 444 W de perdas, os 18 W em vazio considerados separadamente
+no orçamento e os 16 W dos ventiladores: \VentCalor\ W no total. A leitura conservadora da curva do
+fabricante, reduzida em 5 Pa, fornece \VentNominal\ m³/h a 48 V.
+A pressão da curva é ajustada de uma densidade de referência assumida de 1,2
+para 1,1 kg/m³. Uma estimativa pelas leis de semelhança a 43,5 V fornece \VentBaixaTensao\ m³/h e elevação
+calculada de \VentAquecimento\ K, ainda abaixo de 10 K. Essa extrapolação e os coeficientes
+locais são hipóteses de dimensionamento, não medições do conjunto instalado.
+A tela é acessível para limpeza; 10 Pa é o limite de perda adicional na vazão de referência,
+não autorização para operar com filtro obstruído.
+
+No orçamento diário, reservam-se 16 W contínuos para o par, acima dos 10,8 W
+nominais de ficha. Essa energia cabe no limite CC já adotado de 0,60 kWh/dia,
+conforme o desdobramento da Tabela~\ref{tab:orcamento_dc}; não é acrescentada
+novamente aos 7,23 kWh/dia usados na missão. A seleção e o dimensionamento
+estão definidos na Figura~\ref{fig:montagem_fechada}.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{fechamento_montagem.png}
+\caption{À esquerda, interseção das curvas do par de ventiladores com a rede de
+ar; curva de ficha lida aproximadamente e reduzida em 5 Pa. À direita, correção
+geométrica do inversor: rebaixamento de 25 mm libera o acesso de 100 mm e deixa
+10 mm adicionais até a longarina. São verificações do projeto, sem ensaio físico.}
+\label{fig:montagem_fechada}\end{figure}
 
 \itemmark{12}
 O veículo não utiliza óleo de motor. Permanecem o óleo do redutor/diferencial,
@@ -735,7 +765,7 @@ Ar-condicionado FreshWell & CA & \SI{1,15}{kW} elétricos (item 32) & 2,6\,h/dia
 Boiler Quick B3 & CA & \SI{500}{W} & \SI{40}{L/dia} de 25 para \SI{38}{\celsius} & 0,72 \\
 Lavagem, referência energética & CA & \SI{290}{W} médios/ciclo & 1 h/ciclo; 1 ciclo/semana & 0,04 \\
 Secagem, referência energética & CA & \SI{1000}{W} médios/ciclo & 2 h/ciclo; 1 ciclo/semana & 0,29 \\
-LED, eletrônicos e bombas & CC & \SI{75}{W} médios no uso & 8 h/dia distribuídas & 0,60 \\
+LED, eletrônicos, bombas e ventilação & CC & orçamento por rotina & desdobramento na Tabela~\ref{tab:orcamento_dc} & 0,60 \\
 \midrule
 \multicolumn{4}{l}{Energia nos aparelhos (CA 5,52 + CC 0,60)} & 6,12 \\
 \multicolumn{4}{l}{Perdas de conversão (inversor e conversor de \SI{12}{V}, rendimento 0,90)} & 0,68 \\
@@ -927,10 +957,13 @@ O banco de serviços fica sob a cama, apoiado no pedestal e na caixa de roda.
 A verificação da cama resulta em utilização máxima de \UtilCama\ no modelo;
 as propriedades assumidas, casos de carga e contas constam do
 Apêndice~\ref{ap:memorias}. Soldas, bases e arrancamento na carroceria
-não foram validados. \textbf{A viga da cama invade em 15 mm o espaço livre
-necessário ao serviço do inversor}, embora não toque sua carcaça. É necessário
-reposicionar a viga ou o inversor e conferir novamente o acesso: a montagem
-por envelopes ainda não é uma solução pronta para fabricação.
+não foram ensaiados. O inversor foi rebaixado em 25 mm na montagem detalhada,
+sem alterar a cama ou o banco. A distância de sua carcaça à longarina passa
+a 110 mm; o envelope de serviço de 100 mm fica livre, com 10 mm adicionais.
+A verificação de todas as caixas do layout não identifica interseção desse
+envelope com outro equipamento. Os momentos do inventário incorporam o
+deslocamento: a variação do CG vertical do veículo é de apenas $-0,192$ mm,
+sem mudança de massa ou de carga estática por eixo.
 
 \itemmark{18}
 A massa calculada é \textbf{\SI{\MassaNom}{kg}}, incluindo duas pessoas de 80 kg,
@@ -1764,7 +1797,7 @@ Item & Grandeza & Resultado & p. \\
 26 & Consumo & \DistanciaEnergiaQuarenta\ km/kWh a 40 km/h; \DistanciaEnergiaOitenta\ km/kWh a 80 km/h  & \pageref{item:26} \\
 27 & Autonomia diária & sem solar: \AlcanceDia\ km a \VelocidadeDia\ km/h; com solar: \DiaSolarKm\ km na política testada a \DiaSolarVel\ km/h, SOC final \DiaSolarSoc\%  & \pageref{item:27} \\
 28 & Vmax, 0--100 & 90 km/h (limitador de fábrica); 0--90 em \AcelNoventa\ s; 0--100 teórico, sem limitador, em \AcelCem\ s  & \pageref{item:28} \\
-29 & 7000 km & céu limpo repetido: \MissaoDias\ dias; céu limpo variável: \GeoClearDias\ dias a \MissaoV\ km/h. ERA5: política interrompida em \GeoEraKm\ km por reserva dos serviços; cadeia CC idealizada  & \pageref{item:29} \\
+29 & 7000 km & céu limpo repetido: \MissaoDias\ dias; céu limpo variável: \GeoClearDias\ dias a \MissaoV\ km/h. ERA5 com orientação 0°/45°N:7000km em\ChegadaSeteMil\ dias e Chuí em\ChegadaChuiDias\ dias; cadeia CC idealizada  & \pageref{item:29} \\
 30 & Cabos & 489 A no pico; campo permanente: 217,5/149,6 °C em 120/185 mm²; a 382 A: 158/118 °C no cofre; 185 mm² atende 125 °C no normal  & \pageref{item:30} \\
 31 & Cabine fechada & 49,1 °C (zona única); 50,3 °C médio no CFD 3D  & \pageref{item:31} \\
 32 & A/C & 1 pessoa/30 m³/h: 2,52 kW; 2 pessoas/62 m³/h: 2,87 kW sem cortina e 2,31 kW com cortina  & \pageref{item:32} \\
@@ -1778,9 +1811,12 @@ Item & Grandeza & Resultado & p. \\
 O Aurora Solar reúne habitação para duas pessoas e geração fotovoltaica sobre uma base
 comercial. A massa nominal de \SI{\MassaNom}{kg} atende ao PBT; as verificações locais
 não substituem a confirmação das ancoragens e dos limites por eixo.
-Permanecem três pendências de montagem: comprovar a retenção dos portáteis nos
-olhais, selecionar ventilador e dutos do armário pelo ponto de operação e
-eliminar a invasão de 15 mm no espaço de serviço do inversor.
+A retenção dos portáteis utiliza cintas de 1000 daN e fixações dimensionadas para 800 daN com contraplacas
+reforçadas; a ventilação do armário utiliza dois 4418 N e rede
+de dutos de 200 mm. O inversor foi rebaixado em 25 mm, liberando os 100 mm de
+espaço de serviço. As três decisões passam a ter componentes, dimensões e
+verificações explícitas. O alcance dessas verificações é o dimensionamento
+acadêmico dos elementos descritos, sem afirmar ensaio ou homologação da carroceria.
 
 A revisão bibliográfica situa o projeto entre uma conversão de base comercial
 e um protótipo concebido para alta eficiência solar. O balanço próprio do Aurora
@@ -1802,13 +1838,18 @@ com janela 18--02h e prazo de \MissaoDias\ dias para 7000 km no dia claro repeti
 São \MissaoVolante\ h ao volante ($7000/\MissaoV$), equivalentes às 313 h arredondadas
 na comparação de velocidades: a maior parte do calendário é espera pela reposição
 solar. No traçado geográfico de 7511,3 km, o céu limpo variável permite chegar
-a Chuí em \GeoClearChui\ dias com a mesma política. Ao variar
-data e localização, a geração muda; na reconstituição histórica, a política
-de referência atinge a reserva dos serviços antes de completar 7000 km.
-Assim, o dimensionamento apresentado não demonstra autossuficiência em qualquer
-condição meteorológica. A principal decisão de integração é compatibilizar
-consumo habitável, interface de recarga e gestão das reservas; otimizar apenas
-a velocidade não resolve essa dependência.
+a Chuí em \GeoClearChui\ dias com a orientação fixa usada nessa comparação.
+Para a reconstituição ERA5, a operação final alterna os portáteis entre a posição
+horizontal e 45° norte conforme data e latitude, com o perfil horário dos
+serviços e o jantar preparado antes da partida. Com essa operação, o simulador
+\textbf{completa os 7000 km em \ChegadaSeteMil\ dias e chega a Chuí, após 7511,3 km,
+em \ChegadaChuiDias\ dias}, sem energia externa ou demanda habitável não atendida.
+O menor SOC dos serviços é de \ChegadaSocMin\%, acima da reserva de 20\%; a
+condução permanece limitada a oito horas por dia. A comparação anterior de
+orientação fixa é mantida para mostrar por que a operação foi alterada.
+O resultado demonstra a chegada no histórico solar e nas condições modeladas,
+com o consumo e as reservas declarados; não constitui garantia para qualquer
+clima ou rota com relevo, nem demonstra a interface de tração em equipamento real.
 
 \begin{thebibliography}{99}\footnotesize
 \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
@@ -1870,6 +1911,11 @@ a velocidade não resolve essa dependência.
 \bibitem{ieavipv} IEA PVPS, TASK 17. \emph{Vehicle-Integrated PV: Status and Perspectives}, fact sheet, ago. 2025. \url{https://iea-pvps.org/wp-content/uploads/2025/08/Fact-Sheet-Task-17-PV-Powered-Vehicles.pdf}. Acesso em: 30 nov. 2026.
 \bibitem{osrm} PROJECT OSRM. \emph{Open Source Routing Machine}. Traçado rodoviário arquivado pelo projeto em 28 out. 2026. \url{https://project-osrm.org/}. Documentação consultada em: 30 nov. 2026.
 \bibitem{osm} OPENSTREETMAP CONTRIBUTORS. Dados cartográficos sob Open Database License (ODbL). \url{https://www.openstreetmap.org/copyright}. Acesso em: 30 nov. 2026.
+
+\bibitem{ebm4418} EBM-PAPST. \emph{4418 N: Product data sheet}, aprovado em 22/06/2016, p. 1--4. Dimensões, tensão, consumo e curva pressão--vazão. \url{https://img.ebmpapst.com/products/datasheets/DC-axial-fan-4418N-ENU.pdf}. Acesso em: 30 nov. 2026.
+\bibitem{spanset500} SPANSET. \emph{Spannfix 1000daN 35mm: Technical Datasheet, RL1804 LC1000/35 2pc4m}. \url{https://www.spanset.com/uploads/default/PIMTree/spannfix1000dan35mm-tds-12283-en-uk-13.pdf}. Acesso em: 30 nov. 2026.
+\bibitem{allsafe500} ALLSAFE. \emph{Standard Airline track71206; KERL1000, art.511228}. Capacidade dos acessórios e dependência da instalação. \url{https://shop.allsafe-group.com/en/products/kerl-fitting/lashing-point-fittings/kerl-1000}; \url{https://shop.allsafe-group.com/en/products/rails/airline-tracks/standard-airline-tracks}. Acesso em: 30 nov. 2026.
+\bibitem{ecoflowmanual} ECOFLOW. \emph{400W Portable Solar Panel: User Manual V1.0}, 2024, instruções de posicionamento e suporte de 40--80°. \url{https://www.ecoflow.com/us/400w-solar-panel}. Manual do fabricante consultado em 30 nov. 2026.
 \end{thebibliography}
 \appendix
 \input{apendice_memorias}

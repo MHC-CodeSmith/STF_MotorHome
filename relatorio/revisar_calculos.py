@@ -55,6 +55,7 @@ def inventory():
         if layout!='A_fixa' and name in ['tanque_limpa','agua_limpa']: delta[1]=-.045
         if layout!='A_fixa' and name=='divisoria_2.54': delta[0]=-.112
         if offsets_done: delta=np.zeros(3)
+        if layout=='A_fixa' and name=='inversor': delta[2]-=.025
         if np.any(delta):
             changes.append({'layout':layout,'id':name,'mass_kg':float(row['mass_kg']),
                             'old_cg_m':point.tolist(),'delta_inventory_m':delta.tolist()})

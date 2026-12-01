@@ -1,0 +1,17 @@
+{
+  "reason": "Somente o arquivo de testes recebeu quatro verificações físicas novas e a correção do momento do inversor. Não é entrada de geração dos resultados históricos. Geradores, configurações e todos os hashes de saída são preservados; auditorias completas executadas novamente.",
+  "previous_test_sha256": "b6677d929f8c146e074e2fcc7ac1a96c3f5889c83f65285405e444b1a3ac8aba",
+  "current_test_sha256": "07a4fa829f30c046f35938058d18e70f7161469b5bfa765b1a81209aac2825b9",
+  "files": [
+    {
+      "path": "entregas/integrado_maxeon1560/manifesto.json",
+      "output_hashes_unchanged": 451,
+      "only_changed_key": "inputs/tests/test_revisao_relatorio.py"
+    },
+    {
+      "path": "entregas/desenvolvimento_2026-11-09/manifesto.json",
+      "output_hashes_unchanged": 1535,
+      "only_changed_key": "inputs_sha256/tests/test_revisao_relatorio.py"
+    }
+  ]
+}
