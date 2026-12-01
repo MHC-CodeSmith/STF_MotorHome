@@ -143,11 +143,12 @@
   "ci_main_after_pr13": "https://github.com/MHC-CodeSmith/STF_MotorHome/actions/runs/46527670050",
   "publication_revision": {
     "branch": "fix/fechamento-texto-final",
-    "status": "verified_ready_for_publication",
+    "status": "published_pull_request",
     "author": "MHC-CodeSmith",
     "pr12_modified": false,
     "merged_to_main": false,
-    "report_commit": "13ad118080bbd03a793abffaffcb6c90d689b57b"
+    "report_commit": "13ad118080bbd03a793abffaffcb6c90d689b57b",
+    "pull_request": "https://github.com/MHC-CodeSmith/STF_MotorHome/pull/15"
   },
   "additional_simulations": "768combinações de potência;504patamares horários;mesma viagemERA5 reexecutada com lavanderia9–12h. Sem campanhaCFD nova.",
   "installation_closure": {

@@ -31,3 +31,6 @@ Recibo:[validacao_overleaf.json](../relatorio/dados_revisao/validacao_overleaf.j
 Reprodução:`python relatorio/empacotar_overleaf.py`após compilação comrecorder.
 Recompilar oLaTeX não executa os modelos nem atualiza resultados numéricos.
 Bibliotecas e dados completos de simulação permanecem no repositório.
+
+Publicação desta rodada: [PR15](https://github.com/MHC-CodeSmith/STF_MotorHome/pull/15),
+branch`fix/fechamento-texto-final`. OPR14 está mesclado; esta nova revisão ainda não.

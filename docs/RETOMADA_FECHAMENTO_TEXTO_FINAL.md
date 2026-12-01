@@ -28,5 +28,7 @@
   Não rodar compilar.sh para edição. Exportar:python relatorio/empacotar_overleaf.py.
 - ZIP final161arquivos/9178767bytes,fonte13ad118. Compilado isoladamente:136p,
   texto idêntico,0warnings/anotações;40originais e24excertos comSHA conferido.
-  Recibo:dados_revisao/validacao_overleaf.json. Restante:push e abrir novaPR;
-  sem merge adicional e sem novos recálculos necessários.
+  Recibo:dados_revisao/validacao_overleaf.json. Publicado:PR15
+  https://github.com/MHC-CodeSmith/STF_MotorHome/pull/15 . Sem merge adicional.
+  CI acompanhar peloPR;313testes e auditorias locais aprovados.
+  Trabalho solicitado concluído;nenhum novo recálculo necessário.
