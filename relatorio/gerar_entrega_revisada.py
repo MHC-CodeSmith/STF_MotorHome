@@ -75,6 +75,15 @@ ANNOTATED_CHANGES=[
  ('Anexos e rastreabilidade','Memórias de montagem ocupavam o corpo; códigos de35arquivos.','Apêndice técnico para cotas e contas; anexo de38arquivos e4579linhas inclui os cálculos de fechamento e da chegada. Checklist dos69apontamentos acompanha as fontes.','Manter todo o conteúdo técnico acessível, com uma leitura principal mais direta.')]
 
 
+FINAL_CHANGES = [
+ ('Redação final e hipóteses', 'Persistiam frases de tarefa futura e de revisão em objetivos, seleção de componentes e aerodinâmica.', 'Texto factual: decisões adotadas, origem dos dados e alcance das hipóteses. Não se atribuem ensaios, compatibilidade OEM ou convergência não demonstrados.', 'Entregar um memorial conclusivo sem apagar as condições de validade dos cálculos.'),
+ ('Lavanderia: potência e agenda', 'Faltava envelope de potência; o teste histórico bloqueava todas as solicitações de lavagem.', 'Modelo funcional de220V:1500W/1875VA; sensibilidades1300/2000W.768combinações e504patamares da agenda. Todas as cargas programadas são admitidas no estágio normal. Lavagem9–10h e secagem10–12h no dia7.', 'Separar o atendimento efetivo da rotina da proteção por intertravamento. O comparávelRV120V fundamenta a ordem de grandeza, sem ser declarado instalado em220V.'),
+ ('Viagem geográfica ERA5', 'Perfil horário com lavanderia12–15h:7000km em217,9dias eChuí em228,8dias.', 'Mesma energia semanal, agora nas janelas9–12h, sem simultaneidade com grandes cargas. Reexecução:7000km em218,8dias;Chuí7511,3km em230,8dias, em06/02/2026. Reserva mínima de serviços37,9%;nenhuma carga cortada, zero recarga externa.', 'A mudança do horário altera o despacho solar e exige recalcular o calendário; não é apenas uma edição dos números.'),
+ ('Síntese e conclusão', 'Frases condicionais sobre instalação e dados dispersos podiam sugerir que o trabalho ainda estava em revisão.', 'Soluções de retenção, ventilação e acesso ao inversor mantidas; síntese e conclusão usam os mesmos resultados calculados. CFD continua explicitamente preliminar, sem ensaio físico reivindicado.', 'Distinguir o fechamento do projeto acadêmico das validações físicas que não foram realizadas.'),
+ ('Apêndice de códigos', '38arquivos e4579linhas integrais, com rotinas auxiliares extensas.', '40originais,4823linhas.24arquivos de apoio apresentados com...;4117linhas exibidas.13núcleos numéricos e3dicionáriosCFD integrais. Os40originais completos também acompanham oZIP.', 'Concentrar a leitura nos modelos sem perder os arquivos completos, os caminhos e a rastreabilidadeSHA-256.'),
+ ('Comparação em amarelo', 'O PDF marcado comparavaPR13→PR14.', 'Nova marcação parte do PDF limpo de main11e8bfc, apósPR14. Apenas palavras inseridas/substituídas e imagens novas/regeneradas desta rodada; exclusões resumidas neste quadro e no diff.', 'Evitar acumular destaques antigos. A comparação textual ignora cabeçalho, sumário, paginação e passagens apenas deslocadas.')]
+
+
 def words(doc):
     out=[]
     for p,page in enumerate(doc):
@@ -123,16 +132,16 @@ def highlight(original,revised,destination):
     return {'changed_words':len(changed),'highlighted_lines':len(lines),'highlight_annotations':len(blocks),'figure_frames':frames,'pages':len(new)}
 
 
-def comparison(destination, *, annotated=False):
+def comparison(destination, *, annotated=False, base_pages=126, final=False):
     styles=getSampleStyleSheet()
     pdfmetrics.registerFont(TTFont('DejaVuSans','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
     style=ParagraphStyle('body',fontName='DejaVuSans',fontSize=8.5,leading=11.5,alignment=TA_LEFT)
     title=ParagraphStyle('title',parent=styles['Title'],fontSize=16,leading=19)
     p=lambda s:Paragraph(html.escape(s),style)
     doc=SimpleDocTemplate(str(destination),pagesize=landscape(A4),leftMargin=1.2*cm,rightMargin=1.2*cm,topMargin=1.3*cm,bottomMargin=1.3*cm)
-    story=[Paragraph('Aurora Solar — quadro antes/depois',title),p('Revisão das anotações do grupo, comparada à edição anterior de126p. As páginas das notas seguem a edição de referência; as fontes e o checklist identificam os destinos atuais. As frases resumem as mudanças, sem transcrição literal.' if annotated else 'Revisão de 29–30/11/2026. Comparação com o PDF original de 41 páginas, incluindo ajustes das versões intermediárias. As frases abaixo resumem as mudanças e não são transcrições literais.'),Spacer(1,.35*cm)]
+    story=[Paragraph('Aurora Solar — quadro antes/depois',title),p(f'Revisão do relatório, comparada à edição anterior de{base_pages}p. As páginas das notas seguem a edição de referência; as fontes e o checklist identificam os destinos atuais. As frases resumem as mudanças, sem transcrição literal.' if annotated else 'Revisão de 29–30/11/2026. Comparação com o PDF original de 41 páginas, incluindo ajustes das versões intermediárias. As frases abaixo resumem as mudanças e não são transcrições literais.'),Spacer(1,.35*cm)]
     rows=[[p('Onde'),p('Como estava'),p('Como ficou'),p('Por quê')]]
-    rows += [[p(x) for x in row] for row in (ANNOTATED_CHANGES if annotated else CHANGES)]
+    rows += [[p(x) for x in row] for row in (FINAL_CHANGES if final else ANNOTATED_CHANGES if annotated else CHANGES)]
     t=Table(rows,colWidths=[3.1*cm,6.1*cm,11.2*cm,6.8*cm],repeatRows=1,hAlign='LEFT')
     t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dde6ee')),('BACKGROUND',(2,1),(2,-1),colors.HexColor('#fff5b0')),('VALIGN',(0,0),(-1,-1),'TOP'),('GRID',(0,0),(-1,-1),.3,colors.HexColor('#b6b6b6')),('LEFTPADDING',(0,0),(-1,-1),7),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),7),('BOTTOMPADDING',(0,0),(-1,-1),7)]))
     story.append(t)

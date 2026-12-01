@@ -194,7 +194,8 @@
     "tests/test_guardas_eletricas.py": "e67612b21d802373ce24c5f037c0dac09e01f216d94c60edfe89605d557774b7",
     "tests/test_prioridades_servicos.py": "042b5671ef7e8b0de12a57663e7de8872815e618f8f8d56dd8eba4d0578df40e",
     "tests/test_auditoria.py": "849a6d9e0dd3f6e4a446c4967dcfcb8289be3e76247352297445f9515c76f3cf",
-    "tests/test_ocupacao.py": "e4d2ff4d6abdfd5c513a562023ab578a4633f80cfa89a35f325a5fcdd63a6ebf"
+    "tests/test_ocupacao.py": "e4d2ff4d6abdfd5c513a562023ab578a4633f80cfa89a35f325a5fcdd63a6ebf",
+    "tests/test_agenda_servicos_final.py": "77ef3e9dae6c31e43af9d4367bfd87b20674d8d9e7a8e96f35f60483250eb608"
   },
   "outputs": {
     "entregas/integrado_maxeon1560/reexecucao_pos_pr11.json": "78d96efc8f9035a119ed98303dbfa429199ae4534e4973a8985f9f9e91c578e2",

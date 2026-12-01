@@ -98,8 +98,8 @@ avaliam freios, cabos, bateria, cabine e arrefecimento, relacionando os resultad
 
 Para a viagem de Belém a Chuí, busca-se o menor prazo entre as estratégias
 avaliadas para percorrer \SI{7000}{km}, apenas com a carga inicial e o sol,
-com até oito horas diárias de condução. O estudo também identifica as condições
-de integração e montagem que precisam ser resolvidas para executar a proposta.
+com até oito horas diárias de condução. O memorial reúne as especificações,
+as soluções de montagem e as hipóteses adotadas para essa avaliação.
 
 \clearpage
 \input{revisao_bibliografica}
@@ -232,16 +232,17 @@ Massa de rodas e pneus & Incluída na tara OEM; massa individual do conjunto nã
 As pressões vêm do manual E-Ducato 2021 \cite{ducatomanual}. As cargas nominais
 por eixo, aproximadamente 1997/2046 kg, são divididas igualmente entre os pneus
 de cada lado e ficam abaixo das capacidades tabuladas \cite{conti}.
-\textit{Compatibilidade a confirmar:} a variante MY25, as rodas e os limites
-originais por eixo precisam ser conferidos na documentação e na etiqueta do veículo.
+As rodas e os eixos originais são preservados. As pressões da geração 2021
+são referências de cálculo; as capacidades dos pneus não são tomadas como
+limites estruturais dos eixos nem como homologação da variante MY25.
 O diâmetro externo do pneu é distinto do raio equivalente de rolamento.
 
 \itemmark{3}
 A conversão preserva o sistema de freios OEM, com discos dianteiros ventilados,
 discos traseiros e os controles ABS/ESC. O disco dianteiro Brembo 09.D018.11 fornece
-apenas a referência dimensional de \qtyproduct{300 x 32}{mm} \cite{brembo}; sua
-compatibilidade com a variante escolhida, assim como as pinças, pastilhas e peças
-traseiras, ainda precisa de identificação pelo veículo.
+a referência dimensional de \qtyproduct{300 x 32}{mm} para o modelo térmico
+\cite{brembo}. O código Brembo não é especificado como peça de reposição da
+variante MY25: pinças, pastilhas e discos originais são mantidos na conversão.
 \begin{figure}[htbp]\centering
 \includegraphics[width=.29\linewidth]{produtos/brembo.png}
 \caption{Disco ventilado Brembo 09.D018.11, referência de diâmetro e espessura
@@ -492,9 +493,10 @@ com a capacidade de interrupção do fusível. Com essa resistência assumida,
 o envelope de \SIrange{2,75}{16,05}{kA} fica abaixo dos \SI{20}{kA} do fusível.
 O limite publicado do US5000, $<\SI{2000}{A}/\SI{1}{ms}$ por módulo, reduz 63 casos \cite{pylontech}.
 A varredura de referência de \SIrange{1}{50}{m\ohm}, mais ampla, produz 56 casos
-acima de 20 kA antes da atuação do BMS; a conclusão depende, portanto, da resistência real dos módulos. A capacidade
-de condução de corrente na instalação e a coordenação das curvas I²t ainda precisam
-ser verificadas.
+acima de 20 kA antes da atuação do BMS; a conclusão é condicionada à faixa de resistência assumida. A triagem abrange
+queda de tensão, perdas e capacidade de interrupção; não equivale à avaliação
+de ampacidade em qualquer instalação ou à coordenação tempo--corrente do
+conjunto de proteções. Esses limites definem o alcance dos resultados apresentados.
 \begin{figure}[htbp]
 \centering\includegraphics[width=0.85\linewidth]{cad_rotas.png}
 \caption{Rotas reservadas de cabos de \SI{48}{V} (positivo em vermelho, retorno em preto) e de água (azul) no layout A; equipamentos em cinza translúcido. A linha da pia corre sob o piso e sobe atrás do gabinete da cozinha.}
@@ -621,7 +623,7 @@ dimensões, propriedades e vazões indicadas como hipóteses não são dados da 
 \begin{tabularx}{\linewidth}{lXr}
 \toprule Componente / quantidade & Material, dimensão e origem & Massa \\\midrule
 Bomba, 1 & Bosch PCE2-XL, 12 V; corpo de Ø77,2 mm, comprimento cotado de 109 mm, conexão Ø20 mm \cite{bosch} & 0,46 kg \\
-Radiador, 1 & tubos e aletas de alumínio, hipótese; núcleo estimado 650×500×65 mm; $UA$ deve ser verificado & OEM \\
+Radiador, 1 & tubos e aletas de alumínio, hipótese; núcleo estimado 650×500×65 mm; $UA=1000$ W/K adotado no item 35 & OEM \\
 Ventilador, 1 & conjunto axial OEM; vazão de ar de 1 kg/s assumida; curva/dimensões não obtidas & OEM \\
 Fluido & água/MEG 50/50; $\rho=1050$ kg/m³, $c_p=3500$ J/(kgK), $\mu=1{,}5$ mPa·s; volume OEM desconhecido & OEM \\
 Mangueiras, 6 m & elastômero compatível, hipótese; diâmetro interno de 20 mm & OEM \\
@@ -683,7 +685,7 @@ Em regime, precisam seguir para o circuito líquido pela carcaça ou por trocado
 
 
 \begin{table}[htbp]\centering\small
-\caption{Lubrificantes típicos; confirmar cada produto e volume pelo VIN.}
+\caption{Lubrificantes típicos: aplicações e volumes de referência do modelo.}
 \begin{tabularx}{\linewidth}{lXX}
 \toprule Aplicação & Tipo de referência & Quantidade / massa \\\midrule
 Redutor/diferencial & fluido de baixa viscosidade para VE, em banho & 1--2 L típicos; não é volume OEM confirmado \\
@@ -723,7 +725,7 @@ Sanitário/chuveiro & Porta Potti 365,21 L; box & Coleta removível; reservatór
 Água & Limpa 100 L, cinza 70 L; Shurflo 4008; Quick B3 de 15 L,500 W & Separar capacidades e estado inicial; uso de 60 L/dia assumido & 17,3 + água \\
 Fogão & Electrolux IE3TP,220 V,2 kW & Compatibilidade de tensão; uso de 30 min/dia & 2,3 \\
 Geladeira & Midea MRC10B2,93 L,14,1 kWh/mês & Volume para duas pessoas; energia de ficha como referência & 20,8 \\
-Lavanderia & Reserva de envelope LG VC2 & Rotina semanal assumida; uso móvel excluído pelo manual & 73,0 \\
+Lavanderia & Modelo de carga de 220 V & Envelope e energia de projeto; comparação RV, 1,5 kW/1875 VA no nominal & 73,0 \\
 Eletrônicos & LED, USB, monitor GX & Orçamento de energia estimado por rotina & em cabos \\
 Climatização & Dometic FreshWell 3000 & Carga térmica verificada no item 32; uso diário assumido & 21,0 \\
 \bottomrule\end{tabularx}
@@ -780,37 +782,64 @@ Consumo do frigobar, potência da indução e dados de lavagem/boiler vêm das f
 \cite{midea,inducao,lavadora,boiler}. Tempos de uso, secagem e eletrônicos são hipóteses;
 os ciclos semanais são rateados. O boiler usa $Q=mc_p\Delta T/\eta$, não 500 W durante 24 h.
 
-A VC2 serviu como referência de volume, massa e energia de lavagem; seu manual
-exclui instalações móveis \cite{lgmanual}. Por isso ela deixa de ser apresentada
-como aparelho aprovado para o motorhome. Como comparação funcional existente,
+A VC2 fornece referências de volume, massa e energia de lavagem; seu manual
+exclui instalações móveis \cite{lgmanual}. O modelo não especifica esse produto
+como aparelho instalado no motorhome. Como comparação funcional existente,
 a Splendide WDV2200XCD é projetada para RV/Marine, tem cerca de 67 kg, alimentação
 120 V/60 Hz e secagem ventilada \cite{splendide}. O manual especifica circuito
 dedicado de 15 A e duto de exaustão de 102 mm; a integração exige um ramal de
 120 V e não pode ser feita ligando-a diretamente ao barramento de 220 V.
 
-O conjunto RV demonstra que a função pedida é realizável nessa classe de veículo;
-a reserva de 73 kg e o envelope LG permanecem apenas como provisão de cálculo.
-A massa líquida do ramal de alimentação, do duto e das fixações precisa substituir
-essa provisão quando a alternativa for detalhada. Não se transfere o consumo LG
-de 0,29 kWh/ciclo nem a hipótese de 2 kWh de secagem à Splendide. A missão usa esse
-orçamento energético explicitamente como cenário de uso, não como previsão do
-consumo de uma lavadora RV selecionada.
+No Aurora, a lavanderia é representada por uma modelo de carga de 220 V,
+com envelope de instalação e provisão global de 73 kg para aparelho, apoio e
+interfaces. Os 73 kg e as cotas são dados do modelo de integração, não a massa
+publicada da Splendide. A unidade comercial de 120 V permanece como comparável
+tecnológico; não se liga esse produto à rede de 220 V nem se atribui a ele o
+consumo usado na missão. A lavagem de 0,29 kWh e a secagem de 2 kWh por semana
+são hipóteses de uso do modelo, declaradas na Tabela~\ref{tab:cargas}.
 
-Com perdas e vazio separados, o banco fornece \SI{7,23}{kWh/dia}, média de \SI{0,301}{kW}.
-O perfil horário prevê refeições às 8h/12h/19h, climatização à tarde e banho à noite.
-Os itens 25/29 usam a média; a agenda horária pode alterar SOC e cortes de carga.
-Sem ratear a lavanderia, são 6,865 kWh num dia comum e 9,410 kWh no dia com o
-ciclo semanal. A mesma energia semanal é preservada no replay concentrado da
-Seção~\ref{item:29}; agrupar o ciclo em três horas testa a reserva dos serviços,
-sem modelar o transitório elétrico do aparelho.
+\paragraph{Potência e execução da lavanderia.}
+A ficha da Splendide informa 1300 W máximos absorvidos; seu manual indica
+120 V e 12,5 A \cite{splendide}. Com essa ordem de grandeza, o modelo funcional
+adota envelope nominal de 1500 W e fator de potência mínimo assumido de 0,8,
+ou 1875 VA. Também se verificam 1300 e 2000 W com o mesmo fator. São
+hipóteses de potência de projeto, não medições do transitório de partida.
+O envelope elétrico é distinto da energia de ciclo: 1500 W não são mantidos
+durante as três horas para calcular o consumo.
 
-A verificação elétrica de 256 combinações aceita no máximo 2461 W e 2536 VA,
-mas recusa a lavagem nas 128 solicitações que a incluem porque falta sua potência
-de pico. Portanto, ela demonstra proteção por bloqueio, não atendimento da
-rotina completa. Prevê-se lavanderia com o veículo parado, fora do uso de
-indução, boiler e climatização; habilitar o ciclo requer especificar sua carga
-instantânea. A programação semanal só é considerada atendida quando o ciclo
-adiado aparece efetivamente na agenda e no balanço, não apenas quando é recusado.
+A verificação usa as seis cargas e as prioridades já definidas. Para cada um
+dos três envelopes, combinam-se 64 pedidos liga/desliga e quatro estágios de
+permissão: 768 casos. Mantêm-se os limites de 3700 W a 40 °C e 5000 VA do
+inversor. Comandos simultâneos incompatíveis são bloqueados pelo intertravamento
+de grandes cargas. Isso define a operação do controlador; a rotina semanal
+é verificada separadamente para demonstrar que os serviços são executados.
+
+Na agenda adotada, a lavagem ocorre no sétimo dia das 9--10h e a secagem das
+10--12h, com o veículo parado. Essas janelas não coincidem com indução,
+boiler ou climatização. Nos 504 patamares horários (sete dias, 24 horas e
+três envelopes), no estágio normal de permissão, todas as cargas programadas
+são admitidas. O maior valor
+ativo é 2461 W; no cenário de 2000 W e fator 0,8, a maior potência aparente
+é 3036 VA. Ambos ficam abaixo dos limites do inversor. Assim, os três
+patamares semanais da lavanderia aparecem na agenda e no balanço, em vez de
+serem contabilizados apenas como solicitações recusadas.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{servicos_potencia_agenda.png}
+\caption{Verificação de potência da agenda no dia de lavanderia. As curvas
+representam envelopes instantâneos de projeto, não potências médias usadas
+para integrar a energia. A faixa destaca lavagem e secagem efetivamente
+programadas; os limites do inversor permanecem fixos.}
+\label{fig:potencias_servicos_finais}\end{figure}
+
+Com perdas e vazio separados, a energia média do banco permanece em
+\SI{7,23}{kWh/dia}. O dia comum exige 6,865 kWh e o dia com lavanderia,
+9,410 kWh. Os comparativos dos itens 25/29 usam essa média; o caso geográfico
+final do item 29 usa o perfil horário e o ciclo semanal concentrado nas
+janelas acima. As refeições são preparadas às 8/12/17h, o ar-condicionado
+opera à tarde e o boiler entre 18--20h. O horário da lavagem é uma decisão
+operacional do projeto; ele não modifica a energia semanal assumida.
+
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.9\linewidth]{i13_perfil_habitacao.png}
 \caption{Perfil horário estimado da habitação e a aproximação por potência média.
@@ -829,12 +858,11 @@ As cotas dos envelopes estão no Apêndice~\ref{ap:memorias}.
 A WDV2200XCD é uma lava e seca declarada para RV/marine, com massa publicada de
 148 lb (67,1 kg) e alimentação de 120 V. Ela demonstra a existência de um
 produto adaptado ao uso móvel, com suspensões próprias do tambor e secagem
-ventilada. Sua alimentação e exaustão diferem da referência doméstica de
-220 V do inventário; a fotografia não implica troca silenciosa de equipamento,
-consumo ou massa. A comparação exige especificar a interface elétrica e o
-caminho do ar de secagem antes de uma aplicação equivalente.
+ventilada. Sua alimentação e exaustão diferem da modelo de carga de 220 V do
+modelo. A fotografia ilustra o produto comercial comparável, sem transferir
+para ele as hipóteses de energia, massa ou alimentação do Aurora.
 \end{minipage}
-\caption{Comparável real para a função lavanderia, não seleção elétrica definitiva.
+\caption{Comparável comercial RV de 120 V para a função lavanderia, distinto do modelo funcional de 220 V.
 Fotografia e características: Splendide/Westland Sales \cite{splendide}.}
 \label{fig:foto_lavanderia}\end{figure}
 
@@ -974,8 +1002,8 @@ O referencial tem origem no eixo dianteiro, $x$ positivo para trás e altura
 medida a partir do solo. Como o CG da base OEM não foi publicado, o nominal
 adota 42\% da tara no eixo traseiro e altura de 0,78 m. Esses valores são
 estimativas da base, não medições; as faixas usadas no envelope de cargas
-por eixo estão no Apêndice~\ref{ap:memorias}. O estepe é considerado incluído
-na tara, premissa a confirmar na pesagem e na documentação.
+por eixo estão no Apêndice~\ref{ap:memorias}. O inventário considera o estepe incluído na tara; essa é a premissa adotada
+para a massa-base, sem contá-lo novamente como carga da conversão.
 \input{tabela_massa}
 O inventário evita duplicar a reserva anterior da cama e conserva 100 L de água
 entre os reservatórios. Cumprir o PBT não confirma os limites por eixo,
@@ -1206,9 +1234,10 @@ e 150 mm² em rota protegida. O pico de 205 kW por 180 s acrescenta cerca de 1--
 no cabo de 185 mm² do cofre, pode durar aproximadamente sete minutos antes de 125 °C.
 Esse transitório usa capacitância térmica concentrada, partindo do equilíbrio
 a 382 A; não é a evolução transiente do campo multidimensional.
-As seções 185/240 mm² são derivadas por geometria calibrada e exigem ficha específica.
-Não se altera o chicote OEM: o cálculo é requisito para conferi-lo. Contornos, bitolas
-derivadas de catálogo e terminais precisam de validação da instalação.
+As seções 185/240 mm² são extrapolações da geometria calibrada usadas no
+modelo térmico. O chicote OEM é preservado. A conclusão de 185 mm² vale para
+os contornos e propriedades declarados, sem atribuir a essa geometria teórica
+a certificação de um cabo comercial ou de seus terminais.
 \begin{figure}[H]
 \centering\includegraphics[width=\linewidth]{i30_cabos.png}
 \caption{Temperatura máxima em função da bitola, no modo normal e no pico
@@ -1512,7 +1541,8 @@ Já o pior caso
 de equilíbrio na grade resistiva, de \DemandaEnvelope\ kW nas rodas, corresponde
 a aproximadamente \MotorEnvelope\ kW no motor. Esse ponto paramétrico
 não demonstra capacidade contínua OEM. O pico contínuo de 205 kW é,
-assim, um envelope conservador; a ligação hidráulica do redutor ainda precisa ser confirmada.
+assim, um envelope conservador; a participação do redutor no circuito compartilhado é uma hipótese
+desse caso, sem atribuição ao circuito OEM.
 
 A estimativa de cavitação usa pressão atmosférica de 91,5 kPa, pressão de vapor
 hipotética de 55 kPa a 90 °C e perda na sucção de 10 kPa. A altura líquida positiva de sucção disponível (NPSH) é
@@ -1781,7 +1811,7 @@ Item & Grandeza & Resultado & p. \\
 10 & Resfriamento & água-glicol, radiador frontal; 10,9--36,3 kW a 205 kW  & \pageref{item:10} \\
 11 & HVAC & FreshWell 3000 (2,7 kW frio, 3 kW calor); ventilação natural; cortina refletiva no para-brisa  & \pageref{item:11} \\
 12 & Lubrificação & sem óleo de motor; óleo do redutor, graxas  & \pageref{item:12} \\
-13 & Interior & cama fixa, cassete, chuveiro, indução, frigobar 93 L; lavanderia com reserva e comparação RV, LG excluída como instalação móvel  & \pageref{item:13} \\
+13 & Interior & cama fixa, cassete, chuveiro, indução, frigobar 93 L; lavanderia: modelo de carga 220 V, 1500 W/1875 VA e agenda semanal executada  & \pageref{item:13} \\
 14 & Suspensão/direção & McPherson / eixo rígido com feixe; EPS; eixos \FrenteMinA--\FrenteMaxA / \TrasMinA--\TrasMaxA\ kg (sensibilidade); indicador geométrico nominal $\approx0{,}94$ g  & \pageref{item:14} \\
 15 & Chassi & monobloco 5,998$\times$2,050$\times$2,592 m, entre-eixos 4,035 m  & \pageref{item:15} \\
 16 & Carenagem & aço OEM, janela lateral prevista, teto sem claraboia, $U = 0{,}746$ W/(m²K)  & \pageref{item:16} \\
@@ -1830,7 +1860,8 @@ de 65 °C na entrada fria do inversor sob a sequência hidráulica adotada.
 As comparações com motores comerciais, lavanderia RV, EVSE e materiais
 fundamentam a plausibilidade das funções propostas. Elas também delimitam as
 escolhas: o mapa autoral não caracteriza o motor Fiat, o piso CC de 0,38 kW
-não caracteriza um carregador comercial e o envelope LG não autoriza uso móvel.
+não caracteriza um carregador comercial e o modelo da lavanderia usa hipóteses de projeto, distinta do
+produto RV de 120 V utilizado como comparação.
 Essas aproximações são separadas das especificações de fabricante, de modo que
 a análise possa ser defendida como estudo acadêmico de modelagem.
 
@@ -1898,7 +1929,7 @@ clima ou rota com relevo, nem demonstra a interface de tração em equipamento r
 \bibitem{emrax} EMRAX. \emph{EMRAX 228 Datasheet}, versão 1.6, 2025. \url{https://emrax.com/wp-content/uploads/2025/03/EMRAX_228_datasheet_v1.6.pdf}. Acesso em: 29 nov. 2026.
 \bibitem{evcs} VICTRON ENERGY. \emph{EV Charging Station NS}, manual, seção 6.3.6: mínimo de corrente para recarga solar. \url{https://www.victronenergy.com/media/pg/EV_Charging_Station_NS_V2/en/troubleshooting.html}. Acesso em: 29 nov. 2026.
 \bibitem{lgmanual} LG. \emph{Manual CV9011*C4A}, Rev.09: exclusão de aplicações móveis. \url{https://gscs-b2c.lge.com/open/downloadFile?fileId=oERSXn2h4HplpC687qHZKA}. Acesso e conferência visual em: 26 nov. 2026.
-\bibitem{splendide} SPLENDIDE. \emph{WDV2200XCD: Instructions for Use}, p. 3--5, e página de produto RV/Marine. \url{https://www.splendide.com/downloads/WDV2200XCD_IOM.pdf}; \url{https://www.splendide.com/portfolio-details_WDV2200XCD.html}. Acesso em: 29 nov. 2026.
+\bibitem{splendide} SPLENDIDE. \emph{WDV2200XCD: Instructions for Use}, p. 3--5, e página de produto RV/Marine. \url{https://www.splendide.com/downloads/WDV2200XCD_IOM.pdf}; \url{https://www.splendide.com/downloads/WDV2200XCD_DataSheet.pdf}; \url{https://www.splendide.com/portfolio-details_WDV2200XCD.html}. Acesso em: 30 nov. 2026.
 \bibitem{nedkab} NEDKAB. \emph{Factsheet Copper--Aluminium}, 01/09/2021, propriedades a 20 °C. \url{https://nedkab.nl/sites/default/files/2021-09/Aluminium%20vs%20Copper%2001092021.pdf}. Acesso em: 29 nov. 2026.
 \bibitem{pybamm} PYBAMM. \emph{Thermal models}, documentação v25.10.2. Referência de formulação, sem uso do solver neste trabalho. \url{https://docs.pybamm.org/en/v25.10.2/source/examples/notebooks/models/thermal-models.html}. Acesso em: 29 nov. 2026.
 \bibitem{openmeteo} OPEN-METEO. \emph{Historical Weather API}, dados horários ERA5, radiação média na hora precedente. Consultas e hashes dos 14 nós no manifesto da revisão. \url{https://open-meteo.com/en/docs/historical-weather-api}. Dados ERA5/Copernicus via Open-Meteo, CC BY 4.0. Acesso em: 29 nov. 2026.

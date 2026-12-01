@@ -2,8 +2,12 @@
 
 Referência das páginas: `relatorio_v2_261130_222322.pdf`, conforme a transcrição
 completa fornecida pelo usuário na conversa. A paginação muda nesta edição;
-os destinos abaixo são seções/rótulos das fontes LaTeX. Revisão sobre main
-`6bdea39` (PR13 mesclado, CI da main verde). PR12/roteiro não alterados.
+os destinos abaixo são seções/rótulos das fontes LaTeX. Revisão iniciada sobre main`6bdea39` (PR13). Fechamento mais recente sobre
+main`11e8bfc`, apósPR14: [retomada](RETOMADA_FECHAMENTO_TEXTO_FINAL.md).
+PR12/roteiro não alterados. Lavanderia9–12h:7000km218,8dias;Chuí230,8dias.
+Apêndice40originais,24excertos com`...`, sem retirar os núcleos numéricos.
+Os69pedidos abaixo continuam rastreados; hipóteses físicas são explicitadas,
+sem apresentá-las como ensaios ou homologações.
 
 ## Decisões e conferências centrais
 
@@ -13,7 +17,7 @@ os destinos abaixo são seções/rótulos das fontes LaTeX. Revisão sobre main
   `relatorio/revisar_viagem.py` e recibos da missão.
 - 7000/22,4=312,50h ao volante; a conclusão agora usa a mesma macro do corpo.
 - A operação final ERA5, com portáteis0°/45°N e rotina horária, chega a Chuí
-  em228,8dias, com SOCmín37,9% e toda a demanda atendida. A política fixa45°N
+  em230,8dias, com SOCmín37,9% e toda a demanda atendida. A política fixa45°N
   que parava em24/10/2025 é somente comparação rejeitada, com causa explicada.
 - CFD/deck/cenário nominal preservados. O fechamento posterior recalculou a
   implantação do inversor, retenção, ventilação e operação da viagem; fontes

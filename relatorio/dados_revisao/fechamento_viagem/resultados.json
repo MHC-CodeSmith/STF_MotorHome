@@ -109,31 +109,31 @@
       "eta_dc": 0.9,
       "extra_service_kw": 0,
       "hourly_services": true,
-      "minimum_service_soc": 0.3793157706297757,
+      "minimum_service_soc": 0.3788583153512509,
       "minimum_traction_soc": 0.1,
       "status": "chegada_chui",
-      "elapsed_days": 228.8298611111111,
+      "elapsed_days": 230.76041666666666,
       "distance_km": 7511.282108637341,
-      "date_end": "2026-02-04T19:52:30-03:00",
+      "date_end": "2026-02-06T18:12:30-03:00",
       "milestone_7000": {
-        "elapsed_days": 217.85069444444443,
-        "date": "2026-01-24T20:22:30-03:00"
+        "elapsed_days": 218.8298611111111,
+        "date": "2026-01-25T19:52:30-03:00"
       },
-      "soc_t_end": 0.11325786946536665,
-      "soc_s_end": 0.9338800076231843,
+      "soc_t_end": 0.13398196861029435,
+      "soc_s_end": 0.9929931180098256,
       "max_driving_h_day": 7.9999999999999885,
-      "energy_residual_kwh": 1.383909875585232e-09,
+      "energy_residual_kwh": 1.3836825019097887e-09,
       "max_step_residual_kwh": 1.8540724511240114e-14,
       "unserved_last_step_kwh": 0.0,
       "totals_kwh_except_drive_h": {
-        "pv": 3314.048222412295,
-        "traction_in": 1367.1791550993803,
-        "service_in": 1652.3317123872168,
-        "traction_out": 1454.0798838917667,
-        "service_out": 1653.2838402764175,
-        "loss": 239.49176457288755,
-        "curtail": 55.04559035245981,
-        "drive_h": 335.3250941355765
+        "pv": 3342.8893939771424,
+        "traction_in": 1369.2101168155932,
+        "service_in": 1668.5252745100886,
+        "traction_out": 1454.0798838917692,
+        "service_out": 1668.6261736097388,
+        "loss": 240.5697197291124,
+        "curtail": 64.58428292198838,
+        "drive_h": 335.32509413557653
       },
       "policy": "adotado_0_45"
     }
@@ -206,10 +206,10 @@
   "hourly_profile_base_kwh_day": 6.865333333333333,
   "weekly_laundry_kwh": 2.5444444444444443,
   "daily_mean_services_kwh": 7.228825396825396,
-  "weekly_laundry_hours": "wash12-13,dry13-15 on day7",
+  "weekly_laundry_hours": "adopted:wash09-10,dry10-12 on day7;comparisons:uniform weekly pulse12-15",
   "dinner_prepared_before_driving": true,
   "dc_usage_budget": "cabinet fan16W24h,LED40Wh,pump25Wh,electronics150Wh; within previous600Wh/day LV allocation",
   "source_configuration_sha256": "762e0fd47adc68fc21d42fb7efb8bfd97bbadbcaeead359508844d432d27e048",
-  "replay_code_sha256": "1401aaac36ce39750c1f5ea90d8bd78b5590b75f159f2c591894896d979c5b04",
-  "script_sha256": "2b582b55a2bc8a221c3899943986b649182c3de08709f4a5204a6e280ea33102"
+  "replay_code_sha256": "02c55eaaf88b4330adbb7729568891b6d538b97d0d925643688f09ccbc34cb64",
+  "script_sha256": "b57b889e1e60a7be3203e5026cde89492a1adec6e285dfbf64cd06c6baba538b"
 }

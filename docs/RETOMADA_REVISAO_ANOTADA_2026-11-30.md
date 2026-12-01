@@ -1,3 +1,7 @@
+> Estado vigente: [RETOMADA_FECHAMENTO_TEXTO_FINAL.md](RETOMADA_FECHAMENTO_TEXTO_FINAL.md).
+> Rodada posterior àPR14:136p;40códigos,24excertos;agenda de lavanderia9–12h.
+> ReexecuçãoERA5:7000km218,8dias;Chuí230,8dias. Os228,8dias abaixo são históricos.
+
 # Estado mais recente — fechamento solicitado pelo usuário
 
 Continuar por [FECHAMENTO_MONTAGEM_E_CHEGADA_2026-11-30.md](FECHAMENTO_MONTAGEM_E_CHEGADA_2026-11-30.md).
