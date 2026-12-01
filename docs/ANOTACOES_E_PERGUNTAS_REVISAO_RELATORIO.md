@@ -12,11 +12,12 @@ os destinos abaixo são seções/rótulos das fontes LaTeX. Revisão sobre main
   meta inferior nessa entrega. Fontes: `src/motorhome/reconciliacao.py`,
   `relatorio/revisar_viagem.py` e recibos da missão.
 - 7000/22,4=312,50h ao volante; a conclusão agora usa a mesma macro do corpo.
-- ERA5 para ao não atender a demanda habitável preservando a reserva. No caso
-  22,4km/h:24/10/2025, intervalo05h05–05h10;SOC20%,faltam9,92Wh.
-  Histórico mostra queda do SOC e baixa reposição, sem permitir atribuir à chuva.
-- Sem modificar parâmetros, estratégia, dados CFD ou cálculos válidos. As novas
-  curvas/diagnósticos reapresentam o mesmo modelo e traços arquivados.
+- A operação final ERA5, com portáteis0°/45°N e rotina horária, chega a Chuí
+  em228,8dias, com SOCmín37,9% e toda a demanda atendida. A política fixa45°N
+  que parava em24/10/2025 é somente comparação rejeitada, com causa explicada.
+- CFD/deck/cenário nominal preservados. O fechamento posterior recalculou a
+  implantação do inversor, retenção, ventilação e operação da viagem; fontes
+  e resultados em`FECHAMENTO_MONTAGEM_E_CHEGADA_2026-11-30.md`.
 
 ## Checklist de edição
 
@@ -47,14 +48,14 @@ os destinos abaixo são seções/rótulos das fontes LaTeX. Revisão sobre main
 | 23 | 13: comparação Bosch/EMRAX | Bloco detalhado retirado das especificações; distinção pico/contínua/eficiência mantida. |
 | 24 | 15: comparação de portáteis | Comparação concentrada na tabela; acessórios como hipótese explícita. |
 | 25 | 16: compatibilidade/guarda/abertura | Conclusão curta no corpo; tensão/corrente e dimensões preservadas no apêndice técnico. |
-| 26 | 16: retenção84kg | Memória5g/cintas no apêndice; olhais pendentes visíveis no corpo e conclusão. |
+| 26 | 16: retenção84kg | Quatro cintasLC1000/35, trilhos71206/KERL1000 e contraplacas especificados;48casos5g no apêndice, sem depender dos olhaisOEM. |
 | 27 | 18:324/144 casos | Produtos cartesianos, níveis variados, entradas fixas e critérios de triagem descritos. |
 | 28 | 18: recarga parado | Interface externa/hipótese operacional diferenciada da geração de teto para serviços em movimento. |
 | 29 | 20: limiar e fronteiras |0,38kW na saída;0,422kW excedente na entrada a90%; perdas FV distintas; Figura de fluxos referida. |
 | 30 | 20: prioridades | Demanda → reposição dos serviços até100% → excedente CC; bloqueios e reservas separados. |
 | 31 | 21: tabela térmica | Bomba de referência documentada diferenciada de OEM preservado e geometrias/propriedades assumidas. |
-| 32 | 21:145m³/h | Balanço com444W,ρ,cp eΔT10K destacado; alvo térmico, não vazão livre. |
-| 33 | 21: ventilador/dutos | Caminho externo conceitual; seleção pela curva versus perda de pressão, ainda pendente. |
+| 32 | 21:145m³/h | Balanço inicial444W/145m³/h explicado; dimensionamento final soma18+16W, requer155,8m³/h e compara com a curva da rede. |
+| 33 | 21: ventilador/dutos | Dois4418N e dutos200mm selecionados; curva versus perda de pressão, vazão mínima e consumo dimensionados. |
 | 34 | 22: interior organizado | Quadro por sistema, dado de referência, critério/hipótese e massa. |
 | 35 | 22–23: água/capacidades | Tabela de capacidades, estados iniciais e fluxos diários/lavagem; layout A identificado. |
 | 36 | 24: tabela dimensional | Transferida ao apêndice técnico, com remissão. |
@@ -64,7 +65,7 @@ os destinos abaixo são seções/rótulos das fontes LaTeX. Revisão sobre main
 | 40 | 25–26: requadro/claraboia | Histórico detalhado retirado; configuração final sem claraboia e passagens vedadas mantidas. |
 | 41 | 28: cassete | Definição de reservatório removível na tabela e legenda do layout. |
 | 42 | 29: tabela13 | “Parcela”→“Tipo”; legenda sem “cama redimensionada”; gerador corrigido. |
-| 43 | 26–28: cotas/histórico | Memórias transferidas; escolha do A e interferência15mm mantidas no corpo. |
+| 43 | 26–28: cotas/histórico | Memórias no apêndice; layoutA mantido, inversor rebaixado25mm;100mm de serviço livres e10mm adicionais. |
 | 44 | 28: cama | Conclusão e ressalvas no corpo; fórmulas/cargas/tabela no apêndice. |
 | 45 | 29: CG/sensibilidade | Origem estimada do CG da tara no corpo; níveis e memória no apêndice. |
 | 46 | 29: ajuste do inventário | Condensado; dupla contagem evitada e limites por eixo explicitados. |
@@ -88,7 +89,7 @@ os destinos abaixo são seções/rótulos das fontes LaTeX. Revisão sobre main
 | 64 | 56: “seta da IA” | Travessão tipográfico das legendas do item29 substituído por dois-pontos; títulos institucionais e originais preservados. |
 | 65 | 58: coluna Tempo | “Dia da chegada ou interrupção [dias]”; evento preservado e gerador ajustado. |
 | 66 | 59: Final/não atingiu | Mesma distinção dia final versus marco7000; evento de encerramento explícito. |
-| 67 | 59: por que interrompe? | Inequação da demanda/reserva, diferença de pausa da tração, gráfico e valores do histórico ERA5; sem alegação de chuva. |
+| 67 | 59: por que interrompe? | Causa de parada da política rejeitada explicada sem atribuir à chuva; operação final recalculada chega a Chuí sem demanda não atendida. |
 | 68 | 56/63: horas divergentes | Conclusão usa\MissaoVolante=312,50h;313h é arredondamento;209,8dias inclui espera. |
 | 69 | Grifos sem comentário | Tratados como localizadores; argumentos válidos, figuras e ressalvas não retirados apenas por grifo. |
 

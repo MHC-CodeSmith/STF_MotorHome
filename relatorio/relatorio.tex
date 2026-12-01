@@ -1759,7 +1759,7 @@ Pneus & capacidades 2380/2590 kg por eixo & cargas 1997/2046 kg; margens 383/544
 Cabo 185 mm² & meta 125 °C & 118 °C a 382 A; cerca de 7 K & no cofre modelado; não atende ao pico permanente de 489 A \\
 Habitação & carga até 2700 W & 2311 W com cortina; 389 W & IAC=0,5 e capacidade nominal; em IAC=0,7, margem 166 W \\
 Radiador & entrada do inversor até 65 °C & 55,1 °C; 9,9 K & com redutor no mesmo circuito, 63,2 °C e 1,8 K \\
-Serviços & reserva SOC 20\% na viagem & interrupção ERA5 na política de referência & requer outra gestão para manter a demanda completa nos períodos críticos \\
+Serviços & reserva SOC 20\% na viagem & mínimo de \ChegadaSocMin\% no caso final ERA5 & chegada a Chuí em \ChegadaChuiDias\ dias; demanda habitável integralmente atendida \\
 \bottomrule
 \end{tabularx}\end{table}
 
@@ -1809,8 +1809,9 @@ Item & Grandeza & Resultado & p. \\
 
 \section{Conclusão}
 O Aurora Solar reúne habitação para duas pessoas e geração fotovoltaica sobre uma base
-comercial. A massa nominal de \SI{\MassaNom}{kg} atende ao PBT; as verificações locais
-não substituem a confirmação das ancoragens e dos limites por eixo.
+comercial. A massa nominal de \SI{\MassaNom}{kg} fica abaixo do PBT de 4250 kg.
+A distribuição por eixo foi calculada a partir do inventário e das hipóteses de
+centro de gravidade apresentadas no memorial.
 A retenção dos portáteis utiliza cintas de 1000 daN e fixações dimensionadas para 800 daN com contraplacas
 reforçadas; a ventilação do armário utiliza dois 4418 N e rede
 de dutos de 200 mm. O inversor foi rebaixado em 25 mm, liberando os 100 mm de

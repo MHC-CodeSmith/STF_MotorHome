@@ -63,3 +63,8 @@ Recibo:relatorio/dados_revisao/validacao_overleaf.json. Publicar na mesmaPR14,
 não mesclar. Fontes:d398e90;pacote:5954a1c,ambosMHC-CodeSmith.
 CI disparado no GitHub; conferir antes de qualquer merge.
 Artefatos anteriores de131p são históricos.
+
+Conferência final pedida pelo usuário: síntese dos serviços atualizada para o caso
+adotado (37,9%/chegada), retirando a frase antiga “requer outra gestão”. Conclusão
+relata as soluções; checklist69 sincronizado, sem seleções ainda pendentes.
+Hipóteses de modelo e ausência de ensaio/homologação permanecem explícitas.
