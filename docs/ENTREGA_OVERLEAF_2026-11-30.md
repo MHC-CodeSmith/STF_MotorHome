@@ -1,35 +1,33 @@
-# Entrega editável para Overleaf — fechamento de montagem e viagem
+# Overleaf — fechamento posterior àPR14
 
-[Baixar Aurora_Solar_Overleaf.zip](../relatorio/Aurora_Solar_Overleaf.zip).
+[Baixar o projeto limpo](../relatorio/Aurora_Solar_Overleaf.zip).
 Importar como novo projeto, selecionar **main.tex** e compilar com **pdfLaTeX**.
-Versão limpa, sem destaques. Mantém a organização própria, capa USP, Computer
-Modern 12 pt, referências, figuras, resultados e apêndices da revisão do PR14.
+Organização própria, capaUSP, Computer Modern12pt, revisão bibliográfica, figuras,
+35itens e apêndices preservados. Sem grifos amarelos nem comentários de revisão.
 
-Pacote: **133 arquivos, 9.059.518 bytes** (~9,1 MB): 31 fontes TeX, 56 imagens,
-38 códigos, seis arquivos de configuração/índices/resultados, LEIA_ME e manifesto.
-Os caminhos das listagens foram ajustados para `codigos/`, preservando os bytes,
-nomes de origem exibidos e hashes. Bibliografia no ambiente `thebibliography` em
-`main.tex`; não é necessário BibTeX. Sem auxiliares, logs ou PDFs de comparação.
+**161arquivos,9.178.767bytes**,31fontesTeX,57imagens,40códigos originais,
+24excertos,7arquivos de dados e2arquivos de orientação/manifesto.
+Bibliografia em`thebibliography`; não requerBibTeX,shell-escape ouPython.
+As24listagens auxiliares usam`...`;13núcleos físicos e3dicionáriosCFD integrais.
+Os40originais completos também estão em`codigos/`,combytes eSHA-256 preservados.
+O índice distingue o hash original do hash do excerto. `...`é omissão editorial,
+portanto o excerto não é um programa autossuficiente.
 
-Inclui o fechamento da retenção dos portáteis, seleção dos ventiladores/dutos e
-acesso livre do inversor. O caso geográfico final tem rotina horária e chega a
-Chuí em 228,8 dias, com 7000 km em 217,9 dias e SOC mínimo dos serviços de 37,9%.
-Os arquivos de dados registram as hipóteses e distinguem o caso adotado das
-comparações rejeitadas. Não implica ensaio físico nem homologação.
+Rotina de lavanderia9–12h,verificada em potência e energia;viagemERA5 reexecutada:
+7000km218,8dias,Chuí7511,3km230,8dias,SOCmín37,9%,sem cargas cortadas nem energia
+externa. O caso idealizado do dia prescrito permanece209,8dias. Hipóteses e limites
+dos modelos continuam descritos, sem atribuir ensaios físicos ou homologação.
 
-Conferência: ZIP extraído em pasta temporária independente e compilado do zero
-com latexmk/pdfLaTeX (TeX Live 2023 Debian), sem TEXINPUTS/BIBINPUTS externos.
-Resultado: **140 páginas**, texto idêntico ao relatório limpo página a página,
-zero avisos de LaTeX/overfull e zero anotações. O recorder `.fls` confirmou apenas
-arquivos do pacote e da distribuição TeX. CRC do ZIP e todos os SHA-256 do
-manifesto, incluindo os 38 códigos, conferidos. Teste local; nenhum projeto foi
-criado na conta Overleaf do usuário.
+ZIP extraído e compilado do zero em pasta independente,semTEXINPUTS/BIBINPUTS:
+**136páginas**,texto idêntico ao PDF limpo página a página,zeroavisos/overfull,
+zeroanotações. Recorder apenas com entradas doZIP e distribuiçãoTeX.
+CRC,todos os hashes do manifesto,40originais e24excertos conferidos.
+Teste local emTeXLive2023Debian;nenhum projeto criado na contaOverleaf.
 
-Recibo: `relatorio/dados_revisao/validacao_overleaf.json`.
-Fontes: commit **58ac3266ce8cfe2ddb3df8a862c419666dfc6481**, PR14.
-SHA-256 do ZIP: `689939413f0988aa958f1e3d96e98629095d1fdb37b763a63d60bf4c36471979`.
+Fontes:commit`13ad118080bbd03a793abffaffcb6c90d689b57b`.
+SHA-256ZIP:`f5c107c7ed9530a482740e8a62365e4e0b6523a2feb485b0c382d5a70a987e36`.
+Recibo:[validacao_overleaf.json](../relatorio/dados_revisao/validacao_overleaf.json).
 
-Reprodução: `python relatorio/empacotar_overleaf.py` após uma compilação válida
-com recorder (`relatorio/relatorio.fls`). Este é um pacote editorial: números e
-figuras já estão calculados. Recompilar o LaTeX não executa os modelos. Bibliotecas
-e dados completos para recalcular permanecem no repositório.
+Reprodução:`python relatorio/empacotar_overleaf.py`após compilação comrecorder.
+Recompilar oLaTeX não executa os modelos nem atualiza resultados numéricos.
+Bibliotecas e dados completos de simulação permanecem no repositório.

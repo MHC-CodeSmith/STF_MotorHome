@@ -117,5 +117,32 @@
   "canonical_yaml_modified": false,
   "pr12_or_video_modified": false,
   "editorial_future_task_notes_in_body": false,
-  "scope": "Fechamento acadêmico de modelagem; hipóteses e limitações físicas/numéricas preservadas. Não se reivindica homologação, ensaio ou instalação física dos componentes."
+  "scope": "Fechamento acadêmico de modelagem; hipóteses e limitações físicas/numéricas preservadas. Não se reivindica homologação, ensaio ou instalação física dos componentes.",
+  "all_pages_contact_sheet_reviewed": true,
+  "overleaf": {
+    "source_commit": "13ad118080bbd03a793abffaffcb6c90d689b57b",
+    "zip_sha256": "f5c107c7ed9530a482740e8a62365e4e0b6523a2feb485b0c382d5a70a987e36",
+    "zip_bytes": 9178767,
+    "tex_files": 31,
+    "figures": 57,
+    "code_files": 40,
+    "excerpt_files": 24,
+    "excerpt_bytes_sha256_verified": true,
+    "source_code_lines": 4823,
+    "display_code_lines": 4117,
+    "total_files": 161,
+    "compiler": "pdfTeX 1.40.25 / TeX Live 2023 Debian",
+    "clean_compilation": "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex",
+    "compile_exit_code": 0,
+    "pages": 136,
+    "text_identical_to_clean_report": true,
+    "yellow_annotations": 0,
+    "warnings": 0,
+    "external_project_inputs": [],
+    "tested_on_overleaf_server": false,
+    "zip_crc_verified": true,
+    "all_manifest_hashes_verified": true,
+    "code_bytes_sha256_verified": true,
+    "clean_report_sha256": "61c7f453ae050959825e5da2dece4e964d4cfc785f63c59eaf379d8c4b426dc6"
+  }
 }

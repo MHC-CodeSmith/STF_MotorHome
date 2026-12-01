@@ -26,5 +26,7 @@
   Compilar:python relatorio/gerar_anexo_codigos.py;latexmk -cd -pdf
   -interaction=nonstopmode -halt-on-error relatorio/relatorio.tex.
   Não rodar compilar.sh para edição. Exportar:python relatorio/empacotar_overleaf.py.
-- Restante editorial de entrega: exportarZIP comcommit atual,compilar isolado,
-  atualizarreciboOverleaf/publicação,push e novaPR. Sem novos recálculos necessários.
+- ZIP final161arquivos/9178767bytes,fonte13ad118. Compilado isoladamente:136p,
+  texto idêntico,0warnings/anotações;40originais e24excertos comSHA conferido.
+  Recibo:dados_revisao/validacao_overleaf.json. Restante:push e abrir novaPR;
+  sem merge adicional e sem novos recálculos necessários.
